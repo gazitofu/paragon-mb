@@ -1,4 +1,5 @@
 import Foundation
+import os
 import XCTest
 @testable import PMCore
 
@@ -40,7 +41,14 @@ final class KISWebSocketClientTests: XCTestCase {
     func testAC01_AC02_sendAlwaysFails_stopsAtCapAndClosesEachConnection() async throws {
         let connector = FakeConnector([.failOnSend])
         let approval = FakeApproval()
-        let client = makeClient(connector, approval: approval)
+        let gaveUpEmissions = OSAllocatedUnfairLock(initialState: [(connectionCount: Int, lastConnectionClosed: Bool)]())
+        let client = makeClient(connector, approval: approval, onEmit: { event in
+            guard case .gaveUp = event else { return }
+            gaveUpEmissions.withLock { emissions in
+                let connections = connector.created
+                emissions.append((connections.count, connections.last?.isClosed ?? false))
+            }
+        })
         let events = EventRecorder(await client.events)
 
         await client.connect(codes: codes)
@@ -51,6 +59,12 @@ final class KISWebSocketClientTests: XCTestCase {
         assertAlternation(approvals: approval.calledAt, creations: connector.createdAt)
         XCTAssertLessThanOrEqual(connector.maxConcurrentOpen, 1)
         XCTAssertTrue(connector.created.allSatisfy(\.isClosed), "송신에 실패한 연결이 모두 닫혀야 합니다")
+
+        let emissions = gaveUpEmissions.withLock { $0 }
+        XCTAssertEqual(emissions.count, 1, "재연결 정지는 한 번만 방출되어야 합니다")
+        let emission = try XCTUnwrap(emissions.first, "재연결 정지의 방출 기록이 필요합니다")
+        XCTAssertEqual(emission.connectionCount, 4, "재연결 정지 방출 순간에 연결이 네 개 생성되어 있어야 합니다")
+        XCTAssertTrue(emission.lastConnectionClosed, "재연결 정지 방출 순간에 마지막 연결은 닫혀 있어야 합니다")
     }
 
     func testAC02_receiveAlwaysFails_createsOneConnectionPerAttempt() async {
@@ -489,10 +503,11 @@ final class KISWebSocketClientTests: XCTestCase {
 
     private func makeClient(
         _ connector: FakeConnector, approval: FakeApproval = FakeApproval(),
-        random: @escaping @Sendable () -> Double = { 0.5 }
+        random: @escaping @Sendable () -> Double = { 0.5 },
+        onEmit: (@Sendable (KISWebSocketClient.Event) -> Void)? = nil
     ) -> KISWebSocketClient {
         let client = KISWebSocketClient(connector: connector.connector, policy: WebSocketFixture.policy,
-                                        random: random, approvalKeyProvider: approval.provider)
+                                        random: random, approvalKeyProvider: approval.provider, onEmit: onEmit)
         addTeardownBlock { await client.disconnect() }
         return client
     }

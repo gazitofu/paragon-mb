@@ -1,4 +1,5 @@
 import Foundation
+import os
 import XCTest
 @testable import PMCore
 
@@ -10,8 +11,20 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         let policy = KISReconnectPolicy(baseDelay: 0.02, maxDelay: 0.05, jitter: 0,
                                         maxConsecutiveFailures: 3, stableConnection: 0.15)
         let approval = FakeApproval()
-        let client = KISWebSocketClient(connector: { tracker.make() }, policy: policy,
-                                        random: { 0.5 }, approvalKeyProvider: approval.provider)
+        let gaveUpEmissions = OSAllocatedUnfairLock(initialState: [(
+            emittedAt: ContinuousClock.Instant, connectionCount: Int, thirdClosedAt: ContinuousClock.Instant?
+        )]())
+        let client = KISWebSocketClient(
+            connector: { tracker.make() }, policy: policy, random: { 0.5 }, approvalKeyProvider: approval.provider,
+            onEmit: { event in
+                guard case .gaveUp = event else { return }
+                gaveUpEmissions.withLock { emissions in
+                    let emittedAt = ContinuousClock.now
+                    let connections = tracker.created
+                    emissions.append((emittedAt, connections.count, connections.dropFirst(2).first?.closedAt))
+                }
+            }
+        )
         addTeardownBlock {
             await client.disconnect()
             session.invalidateAndCancel()
@@ -44,6 +57,17 @@ final class KISWebSocketIntegrationTests: XCTestCase {
             "재연결 정지 이벤트의 수신 시각이 필요합니다"
         )
         XCTAssertGreaterThanOrEqual(gaveUp, lastClose, "세 번째 연결을 닫은 뒤에 재연결 정지를 수신해야 합니다")
+
+        let emissions = gaveUpEmissions.withLock { $0 }
+        XCTAssertEqual(emissions.count, 1, "재연결 정지는 한 번만 방출되어야 합니다")
+        let emission = try XCTUnwrap(emissions.first, "재연결 정지의 방출 기록이 필요합니다")
+        XCTAssertEqual(emission.connectionCount, 3, "재연결 정지 방출 순간에 연결이 세 개 생성되어 있어야 합니다")
+        let thirdClosedAt = try XCTUnwrap(
+            emission.thirdClosedAt, "재연결 정지 방출 순간에 세 번째 연결의 닫힘 시각이 있어야 합니다"
+        )
+        XCTAssertGreaterThanOrEqual(
+            emission.emittedAt, thirdClosedAt, "세 번째 연결을 닫은 뒤에 재연결 정지를 방출해야 합니다"
+        )
     }
 
     private final class ConnectionTracker: @unchecked Sendable {
