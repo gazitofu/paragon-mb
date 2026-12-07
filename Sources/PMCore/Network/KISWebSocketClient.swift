@@ -118,7 +118,8 @@ public actor KISWebSocketClient {
 
     /// 누적 연결 시도 수(진단·테스트 관측용).
     public private(set) var attemptCount = 0
-    /// 재연결 루프가 살아 있는지(진단·테스트 관측용).
+    /// 현재 세대의 재연결 루프가 있는지(진단·테스트 관측용). 취소된 옛 루프는 진행 중인 I/O가 끝나는 대로
+    /// 상태 변경·재시도·연결 생성 없이 끝나며 여기에 세지 않는다.
     public var isLoopActive: Bool { loop != nil }
 
     public let events: AsyncStream<Event>
@@ -273,14 +274,15 @@ public actor KISWebSocketClient {
 
     private func sendSubscriptionChange(added: Set<String>, removed: Set<String>,
                                         conn: KISWebSocketConnection, gen: Int) async {
+        // 교체·해제된 연결로는 발급도 송신도 하지 않는다(송신마다 재확인 — Q-1 F-02).
+        func stillCurrent() -> Bool { gen == generation && connection === conn }
+        guard stillCurrent() else { return }
+        let changes = added.sorted().map { ($0, "1") } + removed.sorted().map { ($0, "2") }
         do {
             let approvalKey = try await approvalKeyProvider()
-            guard gen == generation, connection === conn else { return }
-            for code in added.sorted() {
-                try await conn.send(Self.subscribeEnvelope(approvalKey: approvalKey, code: code, trType: "1"))
-            }
-            for code in removed.sorted() {
-                try await conn.send(Self.subscribeEnvelope(approvalKey: approvalKey, code: code, trType: "2"))
+            for (code, trType) in changes {
+                guard stillCurrent() else { return }
+                try await conn.send(Self.subscribeEnvelope(approvalKey: approvalKey, code: code, trType: trType))
             }
         } catch {
             // 실패는 무시: 연결이 죽었다면 수신이 끊김을 감지하고, 재연결 시 subscribed 전체를 구독한다.
