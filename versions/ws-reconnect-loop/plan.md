@@ -2,9 +2,9 @@
 unit: ws-reconnect-loop
 branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
-status: building  # planning → ready-to-build → building → built → released
+status: built  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: Q-1 r3 FAIL (AC-08 만) 반영 seam 커밋됨 → T-05d 테스트 (GPT-6.2-sol) → Q-1 r4 (AC-08 · 영향 범위만) → 게이트 ②
+resume: Q-1 PASS (r4) · AC-01–13 체크 → 게이트 ② AC-14 (장중 실기기 · 사용자) 대기 → /ship GO 별도
 ---
 
 ## 근거
@@ -53,20 +53,20 @@ resume: Q-1 r3 FAIL (AC-08 만) 반영 seam 커밋됨 → T-05d 테스트 (GPT-6
 - 화면 변경은 이 배너 1종 · 진단 보고의 수정안 («연결 끊김 + 다시 시도 배너») 승인으로 게이트 ① 갈음 · 게이트 ② 에서 실물 확인.
 
 ## 수용 기준
-- [ ] AC-01 연속 실패 (approval 실패 · 송신 실패 각각) 시 시도 수 = 상한에서 정지 · `.gaveUp` 1회 · 이후 대기 총합 3배 관측 동안 추가 시도 0 · 활성 루프 0.
-- [ ] AC-02 시도 1회당 connector 호출 ≤ 1 (approval 실패 시 0 · 시도별로 approval_i ≤ 생성_i < approval_{i+1} 교대) · 동시에 열린 (close 안 된) 연결 ≤ 1.
-- [ ] AC-03 시도 간 간격 ≥ 정책 대기 (지터 0 · 허용 오차 −10 ms · 시도 시작 = approval 호출 시각 기준).
-- [ ] AC-04 대기 중 (첫 실패 확인 뒤) `disconnect()` → 즉시 `connect()` 를 50회 반복해도 동시 연결 ≤ 1 · 회차마다 새 루프 첫 재시도 간격 ≥ 정책 대기 · 마지막 `connect()` 이후 시도 수 = 상한에서 정지 · 마지막 루프 시도 간격 AC-03 충족 (취소 경로 대기 0 회귀 방지).
-- [ ] AC-05 `disconnect()` 후 추가 시도 0 (`attemptCount` · approval 호출 · 연결 생성 모두 불변) · `.gaveUp` · `.disconnected` 방출 0.
-- [ ] AC-06 정상 경로: 구독 성공 응답 → `.connected` · 체결 raw (46필드 × N) → `.quote` N건 · PINGPONG 원문 echo · 구독 envelope 에 approval_key · tr_type "1" · tr_key · `setSubscriptions` 추가 "1" / 제거 "2" · 연결 없을 때 송신 0.
-- [ ] AC-07 안정 연결 (≥ 안정 연결 시간) 뒤 끊김은 실패 계수 리셋 (상한 넘는 총 시도에도 `.gaveUp` 없음) · 구독 성공 후 곧 끊기는 반복은 실패로 세어 상한에서 정지.
-- [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일 · `.gaveUp` 방출 순간 (`onEmit` seam) 시각 ≥ 마지막 연결 close 시각 · 방출 순간 연결 생성 수 = 상한 = 조기 방출 없음).
-- [ ] AC-09 QuoteService: 실시간 시작 → `.connection(true)` 수신 → `stop()` → 다시 실시간 시작 → `.connection(true)` 다시 수신. `.gaveUp` → `.error(.realtimeGaveUp)`. 장중 `start()` 의 REST 대기 중 `stop()` → 연결 생성 0 · 장 외 `start()` 가 REST 대기 중일 때 더 새 장중 `start()` 가 연 연결을 옛 호출이 닫지 않음.
-- [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. `refresh()` 직후 (`.loading`) 정지 → `.wsDisconnected`. REST 조회 실패 (`loadFailed`) 와 겹치면 기존 배너 우선순위 (인증 > 네트워크 > WS 끊김) 대로 «네트워크 연결을 확인해 주세요» + «다시 시도» (같은 refresh 경로 · 선택 함수 `MarketStatusHeader.bannerKind` 표 검사). 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
-- [ ] AC-11 정책 순수 함수: 지터 0 수열 n=1…9 = 2 · 4 · 8 · 16 · 30 · 30 · 30 · 30 · 30 · random 0/1 = ×0.8 / ×1.2 (상한 30) · n=1000 = 30 (유한).
-- [ ] AC-12 ThrottleQueue: 취소된 Task 에서 (진입 전 취소 · 대기 중 취소 · sleep 정상 완료 뒤 복귀 전 취소 각각) `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
-- [ ] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (변경 작업 진입 전 교체 · 발급 대기 중 교체 · 송신 사이 교체 각각).
-- [ ] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
+- [x] AC-01 연속 실패 (approval 실패 · 송신 실패 각각) 시 시도 수 = 상한에서 정지 · `.gaveUp` 1회 · 이후 대기 총합 3배 관측 동안 추가 시도 0 · 활성 루프 0.
+- [x] AC-02 시도 1회당 connector 호출 ≤ 1 (approval 실패 시 0 · 시도별로 approval_i ≤ 생성_i < approval_{i+1} 교대) · 동시에 열린 (close 안 된) 연결 ≤ 1.
+- [x] AC-03 시도 간 간격 ≥ 정책 대기 (지터 0 · 허용 오차 −10 ms · 시도 시작 = approval 호출 시각 기준).
+- [x] AC-04 대기 중 (첫 실패 확인 뒤) `disconnect()` → 즉시 `connect()` 를 50회 반복해도 동시 연결 ≤ 1 · 회차마다 새 루프 첫 재시도 간격 ≥ 정책 대기 · 마지막 `connect()` 이후 시도 수 = 상한에서 정지 · 마지막 루프 시도 간격 AC-03 충족 (취소 경로 대기 0 회귀 방지).
+- [x] AC-05 `disconnect()` 후 추가 시도 0 (`attemptCount` · approval 호출 · 연결 생성 모두 불변) · `.gaveUp` · `.disconnected` 방출 0.
+- [x] AC-06 정상 경로: 구독 성공 응답 → `.connected` · 체결 raw (46필드 × N) → `.quote` N건 · PINGPONG 원문 echo · 구독 envelope 에 approval_key · tr_type "1" · tr_key · `setSubscriptions` 추가 "1" / 제거 "2" · 연결 없을 때 송신 0.
+- [x] AC-07 안정 연결 (≥ 안정 연결 시간) 뒤 끊김은 실패 계수 리셋 (상한 넘는 총 시도에도 `.gaveUp` 없음) · 구독 성공 후 곧 끊기는 반복은 실패로 세어 상한에서 정지.
+- [x] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일 · `.gaveUp` 방출 순간 (`onEmit` seam) 시각 ≥ 마지막 연결 close 시각 · 방출 순간 연결 생성 수 = 상한 = 조기 방출 없음).
+- [x] AC-09 QuoteService: 실시간 시작 → `.connection(true)` 수신 → `stop()` → 다시 실시간 시작 → `.connection(true)` 다시 수신. `.gaveUp` → `.error(.realtimeGaveUp)`. 장중 `start()` 의 REST 대기 중 `stop()` → 연결 생성 0 · 장 외 `start()` 가 REST 대기 중일 때 더 새 장중 `start()` 가 연 연결을 옛 호출이 닫지 않음.
+- [x] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. `refresh()` 직후 (`.loading`) 정지 → `.wsDisconnected`. REST 조회 실패 (`loadFailed`) 와 겹치면 기존 배너 우선순위 (인증 > 네트워크 > WS 끊김) 대로 «네트워크 연결을 확인해 주세요» + «다시 시도» (같은 refresh 경로 · 선택 함수 `MarketStatusHeader.bannerKind` 표 검사). 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
+- [x] AC-11 정책 순수 함수: 지터 0 수열 n=1…9 = 2 · 4 · 8 · 16 · 30 · 30 · 30 · 30 · 30 · random 0/1 = ×0.8 / ×1.2 (상한 30) · n=1000 = 30 (유한).
+- [x] AC-12 ThrottleQueue: 취소된 Task 에서 (진입 전 취소 · 대기 중 취소 · sleep 정상 완료 뒤 복귀 전 취소 각각) `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
+- [x] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (변경 작업 진입 전 교체 · 발급 대기 중 교체 · 송신 사이 교체 각각).
+- [x] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
 - [ ] AC-14 실기기 (게이트 ② · 장중 · 사용자): 앱 실행 → 시세 수신 · ESTABLISHED WS 소켓 (ops.koreainvestment.com:21000) ≤ 1 · 새로고침 10회 연타 뒤 소켓 ≤ 1 · 5분 관측 CPU 평균 < 5% · footprint 증가 추세 없음.
 
 ## 작업 분해
@@ -81,6 +81,7 @@ resume: Q-1 r3 FAIL (AC-08 만) 반영 seam 커밋됨 → T-05d 테스트 (GPT-6
 - Q-1 r1 (2026-12-07 · `qa/q1-verdict.md`): FAIL · F-01–07. 수정 = F-02 · F-03 · F-04 · F-05 (제품) + F-06 (T-05b 테스트 보강). F-01 = 계약 문언 정정 + Follow-up. F-07 = 변경 없음 (SECTION/MARK 영어 표제는 repo 기존 관례 `git show main:Sources/PMCore/Network/KISWebSocketClient.swift` · 생성자는 기본 인자로 기존 호출 호환). r2 범위 = F-01–07 과 영향 범위만.
 - Q-1 r2 (2026-12-07 · `qa/q1-r2-verdict.md`): FAIL · F-01 · F-03 · F-07 PASS. F-04 = 기존 배너 우선순위 유지로 계약 해석 (AC-10 문언 보강 · `bannerKind` 분리 · `AlertBanner` internal). F-05 = `sleep` 주입 seam + 결정적 테스트. F-02 = 진입 전 교체 순서를 테스트 타깃 actor 확장으로 강제. F-06 (AC-08) = `.gaveUp` 수신 ≥ 마지막 close 단정. 의도 절 · 클래스 요약의 «즉시» 문언 정정. 테스트는 T-05c 위임. r3 범위 = r2 FAIL 축 (F-02 · F-04 · F-05 · AC-08) 과 영향 범위만.
 - Q-1 r3 (2026-12-07 · `qa/q1-r3-verdict.md`): FAIL · F-02 · F-04 · F-05 · 영향 범위 PASS. AC-08 = 수신 시각으로는 «방출 → close → 수신» 순서를 못 거름 → 테스트 init 전용 `onEmit` 방출 관측 seam (모든 방출을 `publish` 단일 경로로) · 테스트는 T-05d 위임. r4 범위 = AC-08 과 seam 영향 범위만.
+- Q-1 r4 (2026-12-07 · `qa/q1-r4-verdict.md`): **PASS** · AC-08 · seam 영향 범위. 최종 실행 증거 `qa/evidence/r4/` (PMCore 104/0 · 반복 3회 30/0 · AppTests 28/0). 남은 미검증 = AC-14 (게이트 ②).
 - 태스크마다: `swift build` (T-01–03) · `swift test` 전수.
 - 여정 묶음 Q-1 (자동 · 수탁 실행 + 메인 샌드박스 밖 층): `swift test` 전수 (AC-01–09 · 11–13) · AC-08 실소켓 · `xcodebuild test` AppTests (AC-10 · 13) 는 메인.
 - QA 판정: GPT-6.2-sol (`gpt-6.2-sol`) · 입력 = 이 plan · `git diff main...` · 테스트 로그 · 결과 = `versions/ws-reconnect-loop/qa/q1-verdict.md`.
