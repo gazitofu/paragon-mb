@@ -1,0 +1,2 @@
+Test Case '-[PMCoreTests.KISWebSocketIntegrationTests testAC08_closedLoopbackPort_stopsAtThreeRealConnections]' started.
+Test Case '-[PMCoreTests.KISWebSocketIntegrationTests testAC08_closedLoopbackPort_stopsAtThreeRealConnections]' passed (0.294 seconds).
