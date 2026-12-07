@@ -81,6 +81,61 @@ final class WatchlistViewModelRealtimeTests: XCTestCase {
         XCTAssertFalse(viewModel.isRefreshing)
     }
 
+    func testAC10c_loadFailureThenGaveUp_duringRefreshShowsNetworkError() async throws {
+        let (viewModel, service) = try await startNormal()
+        service.emit(.connection(false))
+        let disconnected = await drainTasks { viewModel.state == .wsDisconnected }
+        XCTAssertTrue(disconnected, "정상 상태에서 끊김 상태로 전환되어야 합니다")
+
+        viewModel.refresh()
+        XCTAssertEqual(viewModel.state, .loading)
+        XCTAssertFalse(viewModel.loadFailed)
+        XCTAssertTrue(viewModel.isRefreshing)
+
+        service.emit(.error(.loadFailed))
+        let loadFailed = await drainTasks { viewModel.loadFailed }
+        XCTAssertTrue(loadFailed, "재연결 정지 전에 조회 실패가 반영되어야 합니다")
+        await deliverGaveUp(to: viewModel, through: service)
+
+        XCTAssertEqual(viewModel.state, .wsDisconnected)
+        XCTAssertTrue(viewModel.realtimeGaveUp)
+        XCTAssertTrue(viewModel.loadFailed)
+        XCTAssertFalse(viewModel.isRefreshing)
+        XCTAssertEqual(MarketStatusHeader.bannerKind(state: viewModel.state, loadFailed: viewModel.loadFailed,
+                                                     realtimeGaveUp: viewModel.realtimeGaveUp), .networkError)
+    }
+
+    func testAC10c_bannerKind_matchesAllTwentyInputs() {
+        let rows: [(WatchlistViewModel.ScreenState, Bool, Bool, AlertBanner.Kind?)] = [
+            (.empty, false, false, nil),
+            (.empty, false, true, nil),
+            (.empty, true, false, .networkError),
+            (.empty, true, true, .networkError),
+            (.loading, false, false, nil),
+            (.loading, false, true, nil),
+            (.loading, true, false, .networkError),
+            (.loading, true, true, .networkError),
+            (.normal, false, false, nil),
+            (.normal, false, true, nil),
+            (.normal, true, false, .networkError),
+            (.normal, true, true, .networkError),
+            (.wsDisconnected, false, false, .wsDisconnected),
+            (.wsDisconnected, false, true, .wsGaveUp),
+            (.wsDisconnected, true, false, .networkError),
+            (.wsDisconnected, true, true, .networkError),
+            (.authFailed, false, false, .authFailed),
+            (.authFailed, false, true, .authFailed),
+            (.authFailed, true, false, .authFailed),
+            (.authFailed, true, true, .authFailed),
+        ]
+
+        for (state, loadFailed, realtimeGaveUp, expected) in rows {
+            XCTAssertEqual(MarketStatusHeader.bannerKind(state: state, loadFailed: loadFailed,
+                                                         realtimeGaveUp: realtimeGaveUp), expected,
+                           "화면 상태 \(state), 조회 실패 \(loadFailed), 재연결 정지 \(realtimeGaveUp)의 배너가 다릅니다")
+        }
+    }
+
     func testAC10_bannerSnapshots_writeBothPNGs() async throws {
         let (stopped, stoppedService) = try await startNormal()
         await deliverGaveUp(to: stopped, through: stoppedService)

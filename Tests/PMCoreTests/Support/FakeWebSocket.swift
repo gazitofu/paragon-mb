@@ -187,21 +187,23 @@ func assertAlternation(
 
 final class StreamRecorder<Value: Sendable>: @unchecked Sendable {
     private let lock = NSLock()
-    private var values: [Value] = []
+    private var receptions: [(value: Value, receivedAt: ContinuousClock.Instant)] = []
     private var consumer: Task<Void, Never>?
 
     init(_ stream: AsyncStream<Value>) {
         consumer = Task { [weak self] in
             for await value in stream {
+                let receivedAt = ContinuousClock.now
                 guard let self else { return }
-                self.lock.withLock { self.values.append(value) }
+                self.lock.withLock { self.receptions.append((value, receivedAt)) }
             }
         }
     }
 
     deinit { consumer?.cancel() }
 
-    var recorded: [Value] { lock.withLock { values } }
+    var recorded: [Value] { lock.withLock { receptions.map(\.value) } }
+    var recordedWithTimes: [(value: Value, receivedAt: ContinuousClock.Instant)] { lock.withLock { receptions } }
 
     func waitFor(_ predicate: ([Value]) -> Bool, timeout: Duration = .seconds(3)) async -> Bool {
         await waitForCondition(timeout: timeout) { predicate(recorded) }

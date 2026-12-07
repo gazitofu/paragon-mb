@@ -77,4 +77,46 @@ final class ThrottleQueueTests: XCTestCase {
         try await queue.waitIfNeeded()
         XCTAssertLessThan(clock.now - normalStarted, .milliseconds(50), "취소 뒤 정상 호출은 바로 통과해야 합니다")
     }
+
+    func testAC12c_cancelAfterSleep_throwsAndDoesNotAdvanceThrottle() async throws {
+        let calls = CallCounter()
+        let queue = KISRESTClient.ThrottleQueue(minInterval: 0.3) { nanoseconds in
+            let cancelAfterSleep = calls.current == 2
+            try await Task.sleep(nanoseconds: nanoseconds)
+            if cancelAfterSleep {
+                withUnsafeCurrentTask { $0?.cancel() }
+            }
+        }
+        let wait: @Sendable () async throws -> Void = {
+            calls.advance()
+            try await queue.waitIfNeeded()
+        }
+        let clock = ContinuousClock()
+
+        try await wait()
+        let t0 = clock.now
+        let cancelledCall = Task { try await wait() }
+        do {
+            try await cancelledCall.value
+            XCTFail("대기를 정상 완료한 직후 취소된 호출은 취소 오류를 던져야 합니다")
+        } catch is CancellationError {
+            // 대기 함수가 정상 반환한 뒤 큐에서 취소 오류가 전파됐다.
+        }
+
+        try await clock.sleep(until: t0 + .milliseconds(310))
+        let normalStarted = clock.now
+        try await wait()
+        XCTAssertLessThan(clock.now - normalStarted, .milliseconds(50), "취소된 두 번째 호출이 세 번째 호출을 지연하면 안 됩니다")
+    }
+
+    private final class CallCounter: @unchecked Sendable {
+        private let lock = NSLock()
+        private var count = 0
+
+        var current: Int { lock.withLock { count } }
+
+        func advance() {
+            lock.withLock { count += 1 }
+        }
+    }
 }

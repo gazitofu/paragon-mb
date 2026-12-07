@@ -282,6 +282,48 @@ final class KISWebSocketClientTests: XCTestCase {
         XCTAssertEqual(approval.calls, 3)
     }
 
+    func testAC06d_entry_disconnectBeforeSubscriptionChange_doesNotIssueOrSend() async throws {
+        let connector = FakeConnector([liveScript()])
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
+        let events = EventRecorder(await client.events)
+        let first = try await connectLive(client, connector: connector, events: events)
+        let sendCalls = first.sendCalls
+        let approvalCalls = approval.calls
+
+        await client.setSubscriptionsThenDisconnect(["005930", "000660"])
+        try await Task.sleep(for: .milliseconds(300))
+
+        XCTAssertTrue(first.isClosed, "앞 연결이 해제되어야 합니다")
+        XCTAssertEqual(first.sendCalls, sendCalls, "해제된 앞 연결에 송신을 호출하면 안 됩니다")
+        XCTAssertEqual(approval.calls, approvalCalls, "해제 뒤 진입한 구독 변경은 승인 키를 발급하면 안 됩니다")
+    }
+
+    func testAC06d_entry_reconnectBeforeSubscriptionChange_onlyIssuesForNewConnection() async throws {
+        let connector = FakeConnector([liveScript()])
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
+        let events = EventRecorder(await client.events)
+        let first = try await connectLive(client, connector: connector, events: events)
+        let sendCalls = first.sendCalls
+        let approvalCalls = approval.calls
+        let replacementCode = "035420"
+
+        await client.setSubscriptionsThenReconnect(["005930", "000660"], codes: [replacementCode])
+        try await Task.sleep(for: .milliseconds(300))
+
+        XCTAssertTrue(first.isClosed, "앞 연결이 닫혀야 합니다")
+        XCTAssertEqual(first.sendCalls, sendCalls, "교체된 앞 연결에 송신을 호출하면 안 됩니다")
+        XCTAssertEqual(approval.calls - approvalCalls, 1, "새 연결의 초기 구독에만 승인 키를 발급해야 합니다")
+        XCTAssertEqual(connector.created.count, 2)
+        let second = try XCTUnwrap(connector.created.dropFirst().first, "새 연결이 필요합니다")
+        let initial = try XCTUnwrap(second.sent.first, "새 연결의 첫 송신이 필요합니다")
+        let envelope = try JSONDecoder().decode(Envelope.self, from: Data(initial.utf8))
+        XCTAssertEqual(envelope.header.tr_type, "1")
+        XCTAssertEqual(envelope.body.input.tr_id, "H0STCNT0")
+        XCTAssertEqual(envelope.body.input.tr_key, replacementCode, "새 연결의 첫 송신은 자기 종목의 초기 구독이어야 합니다")
+    }
+
     func testAC06d_reconnectDuringSubscriptionApproval_keepsOldConnectionQuiet() async throws {
         let connector = FakeConnector([liveScript()])
         let approval = FakeApproval(delays: [2: .milliseconds(300)])
@@ -517,5 +559,18 @@ final class KISWebSocketClientTests: XCTestCase {
             guard let envelope = try? JSONDecoder().decode(Envelope.self, from: Data(message.utf8)) else { return false }
             return envelope.header.tr_type == type && envelope.body.input.tr_id == "H0STCNT0" && envelope.body.input.tr_key == code
         }
+    }
+}
+
+private extension KISWebSocketClient {
+    // 같은 액터에서 중단 없이 호출해 구독 변경 작업이 진입하기 전에 연결을 해제하거나 교체한다.
+    func setSubscriptionsThenDisconnect(_ subscriptions: Set<String>) {
+        setSubscriptions(subscriptions)
+        disconnect()
+    }
+
+    func setSubscriptionsThenReconnect(_ subscriptions: Set<String>, codes: Set<String>) {
+        setSubscriptions(subscriptions)
+        connect(codes: codes)
     }
 }

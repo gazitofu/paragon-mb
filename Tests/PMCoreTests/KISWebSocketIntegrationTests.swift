@@ -37,6 +37,13 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         XCTAssertFalse(active)
         XCTAssertEqual(events.count(of: .gaveUp), 1)
         XCTAssertEqual(events.count(of: .connected), 0)
+
+        let lastClose = try XCTUnwrap(tracker.created.dropFirst(2).first?.closedAt, "세 번째 연결의 닫힘 시각이 필요합니다")
+        let gaveUp = try XCTUnwrap(
+            events.recordedWithTimes.first { WebSocketEventKind($0.value) == .gaveUp }?.receivedAt,
+            "재연결 정지 이벤트의 수신 시각이 필요합니다"
+        )
+        XCTAssertGreaterThanOrEqual(gaveUp, lastClose, "세 번째 연결을 닫은 뒤에 재연결 정지를 수신해야 합니다")
     }
 
     private final class ConnectionTracker: @unchecked Sendable {
@@ -70,13 +77,14 @@ final class KISWebSocketIntegrationTests: XCTestCase {
     private final class TrackedConnection: KISWebSocketConnection, @unchecked Sendable {
         private let underlying: URLSessionKISWebSocketConnection
         private let lock = NSLock()
-        private var closed = false
+        private var closeTime: ContinuousClock.Instant?
 
         init(_ underlying: URLSessionKISWebSocketConnection) {
             self.underlying = underlying
         }
 
-        var isClosed: Bool { lock.withLock { closed } }
+        var isClosed: Bool { closedAt != nil }
+        var closedAt: ContinuousClock.Instant? { lock.withLock { closeTime } }
 
         func send(_ text: String) async throws {
             try await underlying.send(text)
@@ -89,7 +97,7 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         func close() {
             lock.withLock {
                 underlying.close()
-                closed = true
+                if closeTime == nil { closeTime = .now }
             }
         }
     }
