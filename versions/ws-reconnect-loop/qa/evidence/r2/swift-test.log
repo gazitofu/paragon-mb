@@ -1,0 +1,263 @@
+Building for debugging...
+[1 / 1]
+[2 / 7] PMCoreTests-product
+[8 / 13] PMCoreTests-product
+[12 / 15] PMCoreTests-product
+[14 / 18] PMCoreTests-product
+[15 / 18] PMCoreTests-product
+Build complete! (2.73 sec)
+Test Suite 'All tests' started at 2026-12-07 13:41:50.790.
+Test Suite 'PMCoreTests.xctest' started at 2026-12-07 13:41:50.794.
+Test Suite 'KISQuoteParserTests' started at 2026-12-07 13:41:50.794.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_Count11_Produces11Records]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_Count11_Produces11Records]' passed (0.002 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_InsufficientFields_ReturnsEmpty]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_InsufficientFields_ReturnsEmpty]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_MultiRecord_SecondRecordCorrect]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_MultiRecord_SecondRecordCorrect]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_ZeroCount_Empty]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseExecutionChunked_ZeroCount_Empty]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_MissingPrice_ReturnsNil]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_MissingPrice_ReturnsNil]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_NoSdpr_FallsBackToChange]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_NoSdpr_FallsBackToChange]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_WithSdpr_005930]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParsePrice_WithSdpr_005930]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_BadPrice_ReturnsNil]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_BadPrice_ReturnsNil]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_ChangeRate_SignedDirect]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_ChangeRate_SignedDirect]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_Flat]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_Flat]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_PoC_005930]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_PoC_005930]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_SignContradiction_SignedWins]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_SignContradiction_SignedWins]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_TooFewFields_ReturnsNil]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_TooFewFields_ReturnsNil]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_UpSign_ChangePositive]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseRecord_UpSign_ChangePositive]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseSignedDouble_Formats]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseSignedDouble_Formats]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseSignedInt_Formats]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseSignedInt_Formats]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseStockInfo_TrailingSpaceTrimmed]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseStockInfo_TrailingSpaceTrimmed]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseStockInfo_WhitespaceOnlyName_ReturnsNil]' started.
+Test Case '-[PMCoreTests.KISQuoteParserTests testParseStockInfo_WhitespaceOnlyName_ReturnsNil]' passed (0.000 seconds).
+Test Suite 'KISQuoteParserTests' passed at 2026-12-07 13:41:50.798.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'KISRESTClientTests' started at 2026-12-07 13:41:50.798.
+Test Case '-[PMCoreTests.KISRESTClientTests testCommonHeaders_LookupName]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testCommonHeaders_LookupName]' passed (0.009 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueApprovalKey_EndpointAndBodyKey]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueApprovalKey_EndpointAndBodyKey]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_EndpointAndBodyKey]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_EndpointAndBodyKey]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_HTTP401_ThrowsHttp]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_HTTP401_ThrowsHttp]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_RtCdNonZero_ThrowsTokenRejected]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testIssueToken_RtCdNonZero_ThrowsTokenRejected]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_EmptyName_ThrowsLookupFailed]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_EmptyName_ThrowsLookupFailed]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_EndpointTrIdAndQuery]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_EndpointTrIdAndQuery]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_RtCdNonZero_ThrowsApiError]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_RtCdNonZero_ThrowsApiError]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_TrailingSpaceTrimmed]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupName_TrailingSpaceTrimmed]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_EndpointTrIdAndFields]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_EndpointTrIdAndFields]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_MissingPrice_ThrowsLookupFailed]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_MissingPrice_ThrowsLookupFailed]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_NoSdpr_FallsBackToChange]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_NoSdpr_FallsBackToChange]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_SignedPrdyVrss_NegativeNoSdpr]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_SignedPrdyVrss_NegativeNoSdpr]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_SignedPrdyVrss_NegativeWithSdpr]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testLookupPrice_SignedPrdyVrss_NegativeWithSdpr]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_BothNil_Returns23hFallback]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_BothNil_Returns23hFallback]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_EmptyExpiredAt_Returns23hFallback]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_EmptyExpiredAt_Returns23hFallback]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ExpiredAt_KST]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ExpiredAt_KST]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ExpiresIn_86400]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ExpiresIn_86400]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ZeroExpiresIn_FallsBackToExpiredAt]' started.
+Test Case '-[PMCoreTests.KISRESTClientTests testParseExpiry_ZeroExpiresIn_FallsBackToExpiredAt]' passed (0.000 seconds).
+Test Suite 'KISRESTClientTests' passed at 2026-12-07 13:41:50.814.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.015 (0.016) seconds
+Test Suite 'KISReconnectPolicyTests' started at 2026-12-07 13:41:50.815.
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_extremeFailureCounts_stayFiniteAndClampAtBothEnds]' started.
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_extremeFailureCounts_stayFiniteAndClampAtBothEnds]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_standardPolicyJitter_observesBothEndpointsAndCap]' started.
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_standardPolicyJitter_observesBothEndpointsAndCap]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_standardPolicyWithoutJitter_doublesThenCaps]' started.
+Test Case '-[PMCoreTests.KISReconnectPolicyTests testAC11_standardPolicyWithoutJitter_doublesThenCaps]' passed (0.000 seconds).
+Test Suite 'KISReconnectPolicyTests' passed at 2026-12-07 13:41:50.815.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'KISWebSocketClientTests' started at 2026-12-07 13:41:50.815.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_AC02_sendAlwaysFails_stopsAtCapAndClosesEachConnection]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_AC02_sendAlwaysFails_stopsAtCapAndClosesEachConnection]' passed (0.671 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_AC07_disconnected_deduplicatesFailuresAndAlternatesAfterSuccess]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_AC07_disconnected_deduplicatesFailuresAndAlternatesAfterSuccess]' passed (0.294 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_approvalAlwaysFails_stopsAtCap]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC01_approvalAlwaysFails_stopsAtCap]' passed (0.658 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC02_receiveAlwaysFails_createsOneConnectionPerAttempt]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC02_receiveAlwaysFails_createsOneConnectionPerAttempt]' passed (0.149 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC03_sendFailures_respectBackoffBetweenConnections]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC03_sendFailures_respectBackoffBetweenConnections]' passed (0.153 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC04_fiftyReplacements_keepLastLoopBoundedAndRespectBackoff]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC04_fiftyReplacements_keepLastLoopBoundedAndRespectBackoff]' passed (0.149 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC04_replacementDuringBackoff_doesNotLetOldLoopRetry]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC04_replacementDuringBackoff_doesNotLetOldLoopRetry]' passed (1.341 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC05_disconnectAfterSubscription_staysQuiet]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC05_disconnectAfterSubscription_staysQuiet]' passed (0.314 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_rejectedSubscription_doesNotEmitConnected]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_rejectedSubscription_doesNotEmitConnected]' passed (0.146 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_setSubscriptions_sendsOnlyChangesWhileConnected]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_setSubscriptions_sendsOnlyChangesWhileConnected]' passed (0.126 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_success_deliversTwoQuotesAndEchoesPingPong]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06_success_deliversTwoQuotesAndEchoesPingPong]' passed (0.007 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_disconnectDuringSubscriptionApproval_keepsOldConnectionQuiet]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_disconnectDuringSubscriptionApproval_keepsOldConnectionQuiet]' passed (0.669 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_reconnectDuringMultipleChanges_stopsSendingOnOldConnection]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_reconnectDuringMultipleChanges_stopsSendingOnOldConnection]' passed (0.628 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_reconnectDuringSubscriptionApproval_keepsOldConnectionQuiet]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC06d_reconnectDuringSubscriptionApproval_keepsOldConnectionQuiet]' passed (0.669 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC07_immediateDropsAfterSubscription_stopAtCap]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC07_immediateDropsAfterSubscription_stopAtCap]' passed (0.150 seconds).
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC07_stableConnections_resetFailureCount]' started.
+Test Case '-[PMCoreTests.KISWebSocketClientTests testAC07_stableConnections_resetFailureCount]' passed (1.040 seconds).
+Test Suite 'KISWebSocketClientTests' passed at 2026-12-07 13:41:57.980.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 7.164 (7.165) seconds
+Test Suite 'KISWebSocketIntegrationTests' started at 2026-12-07 13:41:57.980.
+Test Case '-[PMCoreTests.KISWebSocketIntegrationTests testAC08_closedLoopbackPort_stopsAtThreeRealConnections]' started.
+Test Case '-[PMCoreTests.KISWebSocketIntegrationTests testAC08_closedLoopbackPort_stopsAtThreeRealConnections]' passed (0.291 seconds).
+Test Suite 'KISWebSocketIntegrationTests' passed at 2026-12-07 13:41:58.271.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.291 (0.291) seconds
+Test Suite 'KeychainStoreTests' started at 2026-12-07 13:41:58.271.
+Test Case '-[PMCoreTests.KeychainStoreTests testDeleteMissingIsIdempotent]' started.
+Test Case '-[PMCoreTests.KeychainStoreTests testDeleteMissingIsIdempotent]' passed (0.006 seconds).
+Test Case '-[PMCoreTests.KeychainStoreTests testDeleteRemoves]' started.
+Test Case '-[PMCoreTests.KeychainStoreTests testDeleteRemoves]' passed (0.016 seconds).
+Test Case '-[PMCoreTests.KeychainStoreTests testGetMissingReturnsNil]' started.
+Test Case '-[PMCoreTests.KeychainStoreTests testGetMissingReturnsNil]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.KeychainStoreTests testSetThenGet]' started.
+Test Case '-[PMCoreTests.KeychainStoreTests testSetThenGet]' passed (0.012 seconds).
+Test Case '-[PMCoreTests.KeychainStoreTests testUpsertUpdatesInPlace]' started.
+Test Case '-[PMCoreTests.KeychainStoreTests testUpsertUpdatesInPlace]' passed (0.016 seconds).
+Test Suite 'KeychainStoreTests' passed at 2026-12-07 13:41:58.323.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.051 (0.051) seconds
+Test Suite 'MarketClockTests' started at 2026-12-07 13:41:58.323.
+Test Case '-[PMCoreTests.MarketClockTests testClosedAfter1530]' started.
+Test Case '-[PMCoreTests.MarketClockTests testClosedAfter1530]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.MarketClockTests testDefaultHolidaySeedNewYear]' started.
+Test Case '-[PMCoreTests.MarketClockTests testDefaultHolidaySeedNewYear]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.MarketClockTests testHolidayClosed]' started.
+Test Case '-[PMCoreTests.MarketClockTests testHolidayClosed]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.MarketClockTests testOpenBoundaries]' started.
+Test Case '-[PMCoreTests.MarketClockTests testOpenBoundaries]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.MarketClockTests testPreMarketBeforeOpen]' started.
+Test Case '-[PMCoreTests.MarketClockTests testPreMarketBeforeOpen]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.MarketClockTests testWeekendClosed]' started.
+Test Case '-[PMCoreTests.MarketClockTests testWeekendClosed]' passed (0.000 seconds).
+Test Suite 'MarketClockTests' passed at 2026-12-07 13:41:58.324.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'NetworkPathReachabilityTests' started at 2026-12-07 13:41:58.324.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testConsecutiveSatisfiedDoesNotFireRecovery]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testConsecutiveSatisfiedDoesNotFireRecovery]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testInitialSatisfiedDoesNotFireRecovery]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testInitialSatisfiedDoesNotFireRecovery]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testMultipleRecoveryCycles]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testMultipleRecoveryCycles]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testNoHandlerRegistered]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testNoHandlerRegistered]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testRequiresConnectionToSatisfiedFiresOnce]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testRequiresConnectionToSatisfiedFiresOnce]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testSatisfiedToUnsatisfiedDoesNotFire]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testSatisfiedToUnsatisfiedDoesNotFire]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testUnsatisfiedToSatisfiedFiresExactlyOnce]' started.
+Test Case '-[PMCoreTests.NetworkPathReachabilityTests testUnsatisfiedToSatisfiedFiresExactlyOnce]' passed (0.000 seconds).
+Test Suite 'NetworkPathReachabilityTests' passed at 2026-12-07 13:41:58.327.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PolicyTests' started at 2026-12-07 13:41:58.327.
+Test Case '-[PMCoreTests.PolicyTests testMaxWatchlistCount]' started.
+Test Case '-[PMCoreTests.PolicyTests testMaxWatchlistCount]' passed (0.000 seconds).
+Test Suite 'PolicyTests' passed at 2026-12-07 13:41:58.327.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'PriceDirectionTests' started at 2026-12-07 13:41:58.327.
+Test Case '-[PMCoreTests.PriceDirectionTests testDirectionFromChange]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testDirectionFromChange]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationDown]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationDown]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationFlat]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationFlat]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationUp]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteDerivationUp]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteZeroPreviousCloseNoCrash]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testQuoteZeroPreviousCloseNoCrash]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testSignPrefix]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testSignPrefix]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.PriceDirectionTests testSymbolMapping]' started.
+Test Case '-[PMCoreTests.PriceDirectionTests testSymbolMapping]' passed (0.000 seconds).
+Test Suite 'PriceDirectionTests' passed at 2026-12-07 13:41:58.328.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'QuoteServiceRealtimeTests' started at 2026-12-07 13:41:58.328.
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09_gaveUp_becomesRealtimeGaveUpError]' started.
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09_gaveUp_becomesRealtimeGaveUpError]' passed (0.024 seconds).
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09_stopThenBeginRealtime_deliversConnectedAgain]' started.
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09_stopThenBeginRealtime_deliversConnectedAgain]' passed (0.012 seconds).
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09b_stopDuringIntradayInitialLoad_doesNotOpenConnection]' started.
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09b_stopDuringIntradayInitialLoad_doesNotOpenConnection]' passed (0.513 seconds).
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09c_staleAfterHoursStart_doesNotCloseNewIntradayConnection]' started.
+Test Case '-[PMCoreTests.QuoteServiceRealtimeTests testAC09c_staleAfterHoursStart_doesNotCloseNewIntradayConnection]' passed (0.617 seconds).
+Test Suite 'QuoteServiceRealtimeTests' passed at 2026-12-07 13:41:59.496.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1.167 (1.168) seconds
+Test Suite 'ThrottleQueueTests' started at 2026-12-07 13:41:59.496.
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12_alreadyCancelledCall_throwsAndDoesNotAdvanceThrottle]' started.
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12_alreadyCancelledCall_throwsAndDoesNotAdvanceThrottle]' passed (0.312 seconds).
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12_consecutiveNormalCalls_preserveMinimumInterval]' started.
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12_consecutiveNormalCalls_preserveMinimumInterval]' passed (0.312 seconds).
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12b_cancelWhileWaiting_throwsPromptlyAndDoesNotAdvanceThrottle]' started.
+Test Case '-[PMCoreTests.ThrottleQueueTests testAC12b_cancelWhileWaiting_throwsPromptlyAndDoesNotAdvanceThrottle]' passed (0.317 seconds).
+Test Suite 'ThrottleQueueTests' passed at 2026-12-07 13:42:00.437.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.941 (0.941) seconds
+Test Suite 'TokenManagerTests' started at 2026-12-07 13:42:00.437.
+Test Case '-[PMCoreTests.TokenManagerTests testFetcherErrorPropagates]' started.
+Test Case '-[PMCoreTests.TokenManagerTests testFetcherErrorPropagates]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.TokenManagerTests testFetchesOnceWhenValid]' started.
+Test Case '-[PMCoreTests.TokenManagerTests testFetchesOnceWhenValid]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.TokenManagerTests testInvalidateForcesRefetch]' started.
+Test Case '-[PMCoreTests.TokenManagerTests testInvalidateForcesRefetch]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.TokenManagerTests testRefetchesWhenExpired]' started.
+Test Case '-[PMCoreTests.TokenManagerTests testRefetchesWhenExpired]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.TokenManagerTests testRefetchesWithinRefreshMargin]' started.
+Test Case '-[PMCoreTests.TokenManagerTests testRefetchesWithinRefreshMargin]' passed (0.000 seconds).
+Test Suite 'TokenManagerTests' passed at 2026-12-07 13:42:00.439.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WatchlistStoreTests' started at 2026-12-07 13:42:00.439.
+Test Case '-[PMCoreTests.WatchlistStoreTests testLoadCorruptFileReturnsEmpty]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testLoadCorruptFileReturnsEmpty]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.WatchlistStoreTests testLoadMissingFileReturnsEmpty]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testLoadMissingFileReturnsEmpty]' passed (0.000 seconds).
+Test Case '-[PMCoreTests.WatchlistStoreTests testOverwriteReplacesPrevious]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testOverwriteReplacesPrevious]' passed (0.002 seconds).
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveCreatesIntermediateDirectory]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveCreatesIntermediateDirectory]' passed (0.002 seconds).
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveEmptyThenLoad]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveEmptyThenLoad]' passed (0.001 seconds).
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveLoadRoundTripPreservesOrder]' started.
+Test Case '-[PMCoreTests.WatchlistStoreTests testSaveLoadRoundTripPreservesOrder]' passed (0.001 seconds).
+Test Suite 'WatchlistStoreTests' passed at 2026-12-07 13:42:00.447.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'PMCoreTests.xctest' passed at 2026-12-07 13:42:00.447.
+	 Executed 101 tests, with 0 failures (0 unexpected) in 9.644 (9.653) seconds
+Test Suite 'All tests' passed at 2026-12-07 13:42:00.447.
+	 Executed 101 tests, with 0 failures (0 unexpected) in 9.644 (9.657) seconds
+[KISQuoteParser] sign 모순: code=005930 signField=2 expected=5 change=-4500 → signed 채택
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.
