@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: T-01 착수 (KISWebSocketClient 재작성)
+resume: Q-1 QA 판정 (GPT-6.2-sol) 결과 반영 → AC 체크 → 게이트 ② (장중 실기기)
 ---
 
 ## 근거
@@ -30,7 +30,7 @@ resume: T-01 착수 (KISWebSocketClient 재작성)
 ## 확정안
 ### KISWebSocketClient (T-01)
 - 전송 seam: `protocol KISWebSocketConnection: AnyObject, Sendable { send(_:) async throws · receive() async throws -> String · close() }` + `typealias KISWebSocketConnector = @Sendable () -> KISWebSocketConnection`. 실구현 `URLSessionKISWebSocketConnection(session:url:)` (생성 시 `resume`). 기존 `init(session:approvalKeyProvider:)` 유지 (QuoteService 무변경 호출) + 테스트용 `init(connector:policy:random:approvalKeyProvider:)`.
-- 정책 `KISReconnectPolicy` (값 타입): `standard` = base 2s · max 30s · jitter ±20% · 연속 실패 상한 8 · 안정 연결 60s. `delay(afterFailure n:random:)` = min(base·2^(n−1) · (1 + jitter·(2r−1)), max) · 지수 30 상한 (pow 폭주 방지).
+- 정책 `KISReconnectPolicy` (값 타입): `standard` = base 2s · max 30s · jitter ±20% · 연속 실패 상한 8 · 안정 연결 60s. `delay(afterFailure n:random:)` = min(min(base·2^(n−1), max) · (1 + jitter·(2r−1)), max) · 상한 구간에서도 지터 유지 (24–30 s) · 지수 30 상한 (pow 폭주 방지). (T-05 결과 «구현 의심» AC-11 → 이 식으로 확정 · 2026-12-07)
 - `connect(codes:)` = 기존 루프·소켓 정리 (generation +1 · cancel · close) 후 새 루프 1개. 호출 횟수와 무관하게 활성 루프 ≤ 1. 새로고침이 죽은 소켓을 강제로 갈아끼우는 현행 의미 유지.
 - `disconnect()` = generation +1 · 루프 cancel · 소켓 close. 이벤트 방출 0.
 - 루프: `while isCurrent(gen)` { 시도 1회 = approval 발급 → connector() → 구독 envelope 순차 송신 → 같은 Task 안에서 receive 반복 } → 끊기면 `isCurrent` 재확인 (아니면 상태 변경 없이 return) → 연결 상태 방출 (`.disconnected` 는 직전 방출이 false 가 아닐 때 1회) → 실패 계수 (구독 성공 + 가동 ≥ 안정 연결 → 1 로 리셋, 그 외 +1) → 상한이면 `.gaveUp` 방출 · 루프 nil · return → `try await Task.sleep` (catch = return).

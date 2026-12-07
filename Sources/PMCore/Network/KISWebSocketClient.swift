@@ -69,12 +69,13 @@ public struct KISReconnectPolicy: Sendable {
         baseDelay: 2, maxDelay: 30, jitter: 0.2, maxConsecutiveFailures: 8, stableConnection: 60)
 
     /// n번째 연속 실패 뒤 대기(초). n ≥ 1, random ∈ [0, 1].
+    /// 상한을 먼저 적용한 뒤 지터를 곱하고 다시 상한으로 자른다 — 상한 구간(30초)에서도 흔들기가 남는다(24–30초).
     public func delay(afterFailure n: Int, random: Double) -> TimeInterval {
         let exponent = Double(min(max(n, 1) - 1, 30))           // pow 폭주 방지
-        let raw = baseDelay * pow(2.0, exponent)
+        let capped = min(baseDelay * pow(2.0, exponent), maxDelay)
         let r = min(max(random, 0), 1)
         let factor = 1 + jitter * (2 * r - 1)
-        return min(raw * factor, maxDelay)
+        return min(capped * factor, maxDelay)
     }
 }
 
