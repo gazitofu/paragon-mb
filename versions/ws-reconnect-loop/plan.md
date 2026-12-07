@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-sol) → Q-1 r2 (F-01–07 · 영향 범위만) → 게이트 ②
+resume: Q-1 r2 FAIL 반영 수정 커밋됨 → T-05c 테스트 보강 (GPT-6.2-sol) → Q-1 r3 (r2 FAIL 축 · 영향 범위만) → 게이트 ②
 ---
 
 ## 근거
@@ -25,7 +25,7 @@ resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-
 트리거 interleaving 은 샘플로 확정 불가 (취소된 수신 Task 가 `running == true` 로 살아남은 경로 · stop/start 겹침 추정). 확정안은 interleaving 에 의존하지 않는다.
 
 ## 의도
-재연결은 연결 시도마다 루프 1개가 소유하고 (재귀 · 별도 수신 Task 없음), 취소되면 즉시 끝나며, 연속 실패 상한에서 멈춘다. 멈추면 UI 가 «실시간 연결 끊김 + 다시 시도» 를 보이고, 새로고침 · 네트워크 복구 · 장 시작 전환이 루프를 다시 띄운다. 장 마감 뒤에도 다음 실시간 시작에서 이벤트가 다시 흐른다.
+재연결은 연결 시도마다 루프 1개가 소유하고 (재귀 · 별도 수신 Task 없음), 취소되면 진행 중 I/O 가 끝나는 대로 재시도 · 연결 생성 없이 끝나며, 연속 실패 상한에서 멈춘다. 멈추면 UI 가 «실시간 연결 끊김 + 다시 시도» 를 보이고, 새로고침 · 네트워크 복구 · 장 시작 전환이 루프를 다시 띄운다. 장 마감 뒤에도 다음 실시간 시작에서 이벤트가 다시 흐른다.
 
 ## 확정안
 ### KISWebSocketClient (T-01)
@@ -38,7 +38,7 @@ resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-
 - `Event` 에 `.gaveUp` 추가. `.connected` = H0STCNT0 rt_cd "0" (현행). PINGPONG echo · raw 파싱 · `setSubscriptions` (연결 있을 때만 · approval 1회 발급 · 추가 tr_type "1" · 제거 "2") 현행 유지 · 발급 전과 송신마다 세대 · 연결 재확인 (교체된 연결로 송신 0). 진단 계수 `attemptCount` (읽기 전용).
 
 ### KISRESTClient ThrottleQueue (T-02)
-- `waitIfNeeded() async throws` · 진입 시 · sleep 뒤 취소 확인 · `try await Task.sleep` · 취소면 throw 하고 `lastCallAt` 갱신 안 함. 호출 3곳 `try await`. 테스트용으로 actor 를 internal 로.
+- `waitIfNeeded() async throws` · 진입 시 · sleep 뒤 취소 확인 · `try await Task.sleep` (테스트용 `sleep` 주입 seam) · 취소면 throw 하고 `lastCallAt` 갱신 안 함. 호출 3곳 `try await`. 테스트용으로 actor 를 internal 로.
 
 ### QuoteService (T-03)
 - 이벤트 펌프 (`wsTask`) 는 서비스 수명 동안 1회만 생성 (`startEventPumpIfNeeded`) · `stop()` 은 `ws.disconnect()` 만 (펌프 취소 금지 · 근거 = AsyncStream 실측).
@@ -60,12 +60,12 @@ resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-
 - [ ] AC-05 `disconnect()` 후 추가 시도 0 (`attemptCount` · approval 호출 · 연결 생성 모두 불변) · `.gaveUp` · `.disconnected` 방출 0.
 - [ ] AC-06 정상 경로: 구독 성공 응답 → `.connected` · 체결 raw (46필드 × N) → `.quote` N건 · PINGPONG 원문 echo · 구독 envelope 에 approval_key · tr_type "1" · tr_key · `setSubscriptions` 추가 "1" / 제거 "2" · 연결 없을 때 송신 0.
 - [ ] AC-07 안정 연결 (≥ 안정 연결 시간) 뒤 끊김은 실패 계수 리셋 (상한 넘는 총 시도에도 `.gaveUp` 없음) · 구독 성공 후 곧 끊기는 반복은 실패로 세어 상한에서 정지.
-- [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일).
+- [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일 · `.gaveUp` 수신 시각 ≥ 마지막 연결 close 시각 = 조기 방출 없음).
 - [ ] AC-09 QuoteService: 실시간 시작 → `.connection(true)` 수신 → `stop()` → 다시 실시간 시작 → `.connection(true)` 다시 수신. `.gaveUp` → `.error(.realtimeGaveUp)`. 장중 `start()` 의 REST 대기 중 `stop()` → 연결 생성 0 · 장 외 `start()` 가 REST 대기 중일 때 더 새 장중 `start()` 가 연 연결을 옛 호출이 닫지 않음.
-- [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. `refresh()` 직후 (`.loading`) 정지 → `.wsDisconnected`. 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
+- [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. `refresh()` 직후 (`.loading`) 정지 → `.wsDisconnected`. REST 조회 실패 (`loadFailed`) 와 겹치면 기존 배너 우선순위 (인증 > 네트워크 > WS 끊김) 대로 «네트워크 연결을 확인해 주세요» + «다시 시도» (같은 refresh 경로 · 선택 함수 `MarketStatusHeader.bannerKind` 표 검사). 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
 - [ ] AC-11 정책 순수 함수: 지터 0 수열 n=1…9 = 2 · 4 · 8 · 16 · 30 · 30 · 30 · 30 · 30 · random 0/1 = ×0.8 / ×1.2 (상한 30) · n=1000 = 30 (유한).
-- [ ] AC-12 ThrottleQueue: 취소된 Task 에서 (진입 전 취소 · 대기 중 취소 각각) `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
-- [ ] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (발급 대기 중 교체 포함).
+- [ ] AC-12 ThrottleQueue: 취소된 Task 에서 (진입 전 취소 · 대기 중 취소 · sleep 정상 완료 뒤 복귀 전 취소 각각) `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
+- [ ] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (변경 작업 진입 전 교체 · 발급 대기 중 교체 · 송신 사이 교체 각각).
 - [ ] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
 - [ ] AC-14 실기기 (게이트 ② · 장중 · 사용자): 앱 실행 → 시세 수신 · ESTABLISHED WS 소켓 (ops.koreainvestment.com:21000) ≤ 1 · 새로고침 10회 연타 뒤 소켓 ≤ 1 · 5분 관측 CPU 평균 < 5% · footprint 증가 추세 없음.
 
@@ -79,6 +79,7 @@ resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-
 
 ## 검사 · QA
 - Q-1 r1 (2026-12-07 · `qa/q1-verdict.md`): FAIL · F-01–07. 수정 = F-02 · F-03 · F-04 · F-05 (제품) + F-06 (T-05b 테스트 보강). F-01 = 계약 문언 정정 + Follow-up. F-07 = 변경 없음 (SECTION/MARK 영어 표제는 repo 기존 관례 `git show main:Sources/PMCore/Network/KISWebSocketClient.swift` · 생성자는 기본 인자로 기존 호출 호환). r2 범위 = F-01–07 과 영향 범위만.
+- Q-1 r2 (2026-12-07 · `qa/q1-r2-verdict.md`): FAIL · F-01 · F-03 · F-07 PASS. F-04 = 기존 배너 우선순위 유지로 계약 해석 (AC-10 문언 보강 · `bannerKind` 분리 · `AlertBanner` internal). F-05 = `sleep` 주입 seam + 결정적 테스트. F-02 = 진입 전 교체 순서를 테스트 타깃 actor 확장으로 강제. F-06 (AC-08) = `.gaveUp` 수신 ≥ 마지막 close 단정. 의도 절 · 클래스 요약의 «즉시» 문언 정정. 테스트는 T-05c 위임. r3 범위 = r2 FAIL 축 (F-02 · F-04 · F-05 · AC-08) 과 영향 범위만.
 - 태스크마다: `swift build` (T-01–03) · `swift test` 전수.
 - 여정 묶음 Q-1 (자동 · 수탁 실행 + 메인 샌드박스 밖 층): `swift test` 전수 (AC-01–09 · 11–13) · AC-08 실소켓 · `xcodebuild test` AppTests (AC-10 · 13) 는 메인.
 - QA 판정: GPT-6.2-sol (`gpt-6.2-sol`) · 입력 = 이 plan · `git diff main...` · 테스트 로그 · 결과 = `versions/ws-reconnect-loop/qa/q1-verdict.md`.
@@ -88,6 +89,7 @@ resume: Q-1 r1 FAIL 반영 수정 커밋됨 → T-05b 테스트 보강 (GPT-6.2-
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인.
 
 ## Follow-ups
+- Q-1 r2: REST 대기 중이던 옛 `start()` 의 초기 시세 · 오류 방출은 epoch 검사보다 앞섬 (WS 열기 · 닫기와 무관 · 옛 `.authFailed` 1회가 새 화면에 닿을 수 있음).
 - Q-1 F-01: 취소에 응답하지 않는 approval 발급기 (현행 URLSession 은 응답함) 가 끼면 옛 루프 Task 가 그 I/O 시간만큼 남음 · 재시도 · 연결은 만들지 않음. 필요 시 `connect()` 가 옛 루프 종료를 기다리는 방식 검토.
 - ThrottleQueue 재진입: 대기 중 다른 호출이 같은 lastCallAt 을 보고 함께 통과할 수 있음 (현행 · 범위 밖 · EGW00201 관측 시 직렬화).
 - KIS 앱키 상태 확인 (루프가 approval 발급 요청을 실제로 얼마나 보냈는지 불명).

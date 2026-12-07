@@ -82,8 +82,8 @@ public struct KISReconnectPolicy: Sendable {
 // === SECTION: CLIENT ===
 
 /// KIS 실시간 체결 구독 WS 클라이언트.
-/// 재연결은 `connect()` 1회당 루프 Task 1개가 소유한다(재귀·별도 수신 Task 없음). 루프는 취소되면 즉시 끝나고,
-/// 연속 실패 상한에서 `.gaveUp`을 방출하고 멈춘다. 파싱은 KISQuoteParser 위임(경계 규칙 ②③).
+/// 재연결은 `connect()` 1회당 루프 Task 1개가 소유한다(재귀·별도 수신 Task 없음). 취소된 루프는 진행 중인 I/O가
+/// 끝나는 대로 상태 변경·재시도·연결 생성 없이 끝나고, 연속 실패 상한에서 `.gaveUp`을 방출하고 멈춘다. 파싱은 KISQuoteParser 위임(경계 규칙 ②③).
 /// ⚠️ approval_key 발급 로직은 이 타입 외부(approvalKeyProvider 주입) — 조립 루트(AppDelegate)가 담당.
 public actor KISWebSocketClient {
 
