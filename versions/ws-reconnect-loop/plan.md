@@ -61,7 +61,7 @@ resume: T-01 착수 (KISWebSocketClient 재작성)
 - [ ] AC-07 안정 연결 (≥ 안정 연결 시간) 뒤 끊김은 실패 계수 리셋 (상한 넘는 총 시도에도 `.gaveUp` 없음) · 구독 성공 후 곧 끊기는 반복은 실패로 세어 상한에서 정지.
 - [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립.
 - [ ] AC-09 QuoteService: 실시간 시작 → `.connection(true)` 수신 → `stop()` → 다시 실시간 시작 → `.connection(true)` 다시 수신. `.gaveUp` → `.error(.realtimeGaveUp)`.
-- [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. 배너 Kind 매핑 (`.wsGaveUp` 문구 · 버튼).
+- [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
 - [ ] AC-11 정책 순수 함수: 지터 0 수열 n=1…9 = 2 · 4 · 8 · 16 · 30 · 30 · 30 · 30 · 30 · random 0/1 = ×0.8 / ×1.2 (상한 30) · n=1000 = 30 (유한).
 - [ ] AC-12 ThrottleQueue: 취소된 Task 에서 `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
 - [ ] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
