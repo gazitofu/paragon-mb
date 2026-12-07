@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: Q-1 r2 FAIL 반영 수정 커밋됨 → T-05c 테스트 보강 (GPT-6.2-sol) → Q-1 r3 (r2 FAIL 축 · 영향 범위만) → 게이트 ②
+resume: Q-1 r3 FAIL (AC-08 만) 반영 seam 커밋됨 → T-05d 테스트 (GPT-6.2-sol) → Q-1 r4 (AC-08 · 영향 범위만) → 게이트 ②
 ---
 
 ## 근거
@@ -60,7 +60,7 @@ resume: Q-1 r2 FAIL 반영 수정 커밋됨 → T-05c 테스트 보강 (GPT-6.2-
 - [ ] AC-05 `disconnect()` 후 추가 시도 0 (`attemptCount` · approval 호출 · 연결 생성 모두 불변) · `.gaveUp` · `.disconnected` 방출 0.
 - [ ] AC-06 정상 경로: 구독 성공 응답 → `.connected` · 체결 raw (46필드 × N) → `.quote` N건 · PINGPONG 원문 echo · 구독 envelope 에 approval_key · tr_type "1" · tr_key · `setSubscriptions` 추가 "1" / 제거 "2" · 연결 없을 때 송신 0.
 - [ ] AC-07 안정 연결 (≥ 안정 연결 시간) 뒤 끊김은 실패 계수 리셋 (상한 넘는 총 시도에도 `.gaveUp` 없음) · 구독 성공 후 곧 끊기는 반복은 실패로 세어 상한에서 정지.
-- [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일 · `.gaveUp` 수신 시각 ≥ 마지막 연결 close 시각 = 조기 방출 없음).
+- [ ] AC-08 실소켓: `URLSessionKISWebSocketConnection` 으로 닫힌 로컬 포트 (`ws://127.0.0.1:1`) 에 붙이면 AC-01 · AC-02 성립 (`.gaveUp` 시점과 관측창 끝의 시도 수 동일 · `.gaveUp` 방출 순간 (`onEmit` seam) 시각 ≥ 마지막 연결 close 시각 · 방출 순간 연결 생성 수 = 상한 = 조기 방출 없음).
 - [ ] AC-09 QuoteService: 실시간 시작 → `.connection(true)` 수신 → `stop()` → 다시 실시간 시작 → `.connection(true)` 다시 수신. `.gaveUp` → `.error(.realtimeGaveUp)`. 장중 `start()` 의 REST 대기 중 `stop()` → 연결 생성 0 · 장 외 `start()` 가 REST 대기 중일 때 더 새 장중 `start()` 가 연 연결을 옛 호출이 닫지 않음.
 - [ ] AC-10 VM: `.error(.realtimeGaveUp)` → state `.wsDisconnected` · `realtimeGaveUp` true · isRefreshing false · `.connection(true)` · `refresh()` 로 false. `refresh()` 직후 (`.loading`) 정지 → `.wsDisconnected`. REST 조회 실패 (`loadFailed`) 와 겹치면 기존 배너 우선순위 (인증 > 네트워크 > WS 끊김) 대로 «네트워크 연결을 확인해 주세요» + «다시 시도» (같은 refresh 경로 · 선택 함수 `MarketStatusHeader.bannerKind` 표 검사). 배너는 `MarketStatusHeader` ImageRenderer 스냅숏 2장 (재연결 중 · 정지) 으로 문구 «실시간 연결 끊김» + «다시 시도» 버튼 · 경고 색 확인 (`versions/ws-reconnect-loop/qa/`).
 - [ ] AC-11 정책 순수 함수: 지터 0 수열 n=1…9 = 2 · 4 · 8 · 16 · 30 · 30 · 30 · 30 · 30 · random 0/1 = ×0.8 / ×1.2 (상한 30) · n=1000 = 30 (유한).
@@ -80,6 +80,7 @@ resume: Q-1 r2 FAIL 반영 수정 커밋됨 → T-05c 테스트 보강 (GPT-6.2-
 ## 검사 · QA
 - Q-1 r1 (2026-12-07 · `qa/q1-verdict.md`): FAIL · F-01–07. 수정 = F-02 · F-03 · F-04 · F-05 (제품) + F-06 (T-05b 테스트 보강). F-01 = 계약 문언 정정 + Follow-up. F-07 = 변경 없음 (SECTION/MARK 영어 표제는 repo 기존 관례 `git show main:Sources/PMCore/Network/KISWebSocketClient.swift` · 생성자는 기본 인자로 기존 호출 호환). r2 범위 = F-01–07 과 영향 범위만.
 - Q-1 r2 (2026-12-07 · `qa/q1-r2-verdict.md`): FAIL · F-01 · F-03 · F-07 PASS. F-04 = 기존 배너 우선순위 유지로 계약 해석 (AC-10 문언 보강 · `bannerKind` 분리 · `AlertBanner` internal). F-05 = `sleep` 주입 seam + 결정적 테스트. F-02 = 진입 전 교체 순서를 테스트 타깃 actor 확장으로 강제. F-06 (AC-08) = `.gaveUp` 수신 ≥ 마지막 close 단정. 의도 절 · 클래스 요약의 «즉시» 문언 정정. 테스트는 T-05c 위임. r3 범위 = r2 FAIL 축 (F-02 · F-04 · F-05 · AC-08) 과 영향 범위만.
+- Q-1 r3 (2026-12-07 · `qa/q1-r3-verdict.md`): FAIL · F-02 · F-04 · F-05 · 영향 범위 PASS. AC-08 = 수신 시각으로는 «방출 → close → 수신» 순서를 못 거름 → 테스트 init 전용 `onEmit` 방출 관측 seam (모든 방출을 `publish` 단일 경로로) · 테스트는 T-05d 위임. r4 범위 = AC-08 과 seam 영향 범위만.
 - 태스크마다: `swift build` (T-01–03) · `swift test` 전수.
 - 여정 묶음 Q-1 (자동 · 수탁 실행 + 메인 샌드박스 밖 층): `swift test` 전수 (AC-01–09 · 11–13) · AC-08 실소켓 · `xcodebuild test` AppTests (AC-10 · 13) 는 메인.
 - QA 판정: GPT-6.2-sol (`gpt-6.2-sol`) · 입력 = 이 plan · `git diff main...` · 테스트 로그 · 결과 = `versions/ws-reconnect-loop/qa/q1-verdict.md`.
