@@ -35,6 +35,9 @@ public actor QuoteService: QuoteServicing {
 
     private var codes: [String] = []
     private var wsTask: Task<Void, Never>?
+    /// start/stop마다 +1. REST 대기 뒤 옛 start가 WS를 다시 열거나 닫지 않게 한다(Q-1 F-03).
+    private var runEpoch = 0
+    private let now: @Sendable () -> Date
 
     public let updates: AsyncStream<QuoteUpdate>
     private let emit: AsyncStream<QuoteUpdate>.Continuation
@@ -56,24 +59,27 @@ public actor QuoteService: QuoteServicing {
         self.appKey = appKey
         self.appSecret = appSecret
         self.ws = KISWebSocketClient(session: session, approvalKeyProvider: approvalKeyProvider)
+        self.now = { Date() }
         var cont: AsyncStream<QuoteUpdate>.Continuation!
         self.updates = AsyncStream<QuoteUpdate> { cont = $0 }
         self.emit = cont
     }
 
-    /// 테스트 seam: WS 클라이언트 주입(@testable).
+    /// 테스트 seam: WS 클라이언트·현재 시각 주입(@testable).
     init(rest: KISRESTClient,
          tokenManager: TokenManager,
          ws: KISWebSocketClient,
          appKey: String,
          appSecret: String,
-         marketClock: MarketClock = MarketClock()) {
+         marketClock: MarketClock = MarketClock(),
+         now: @escaping @Sendable () -> Date = { Date() }) {
         self.rest = rest
         self.tokenManager = tokenManager
         self.marketClock = marketClock
         self.appKey = appKey
         self.appSecret = appSecret
         self.ws = ws
+        self.now = now
         var cont: AsyncStream<QuoteUpdate>.Continuation!
         self.updates = AsyncStream<QuoteUpdate> { cont = $0 }
         self.emit = cont
@@ -82,10 +88,14 @@ public actor QuoteService: QuoteServicing {
     // MARK: - 섹션 1: start/stop · REST 초기값 · 장 상태별 WS on/off
 
     public func start(codes: [String]) async {
+        runEpoch += 1
+        let epoch = runEpoch
         self.codes = codes
-        let status = marketClock.status(at: Date())
+        let status = marketClock.status(at: now())
         emit.yield(.marketStatus(status))
         await loadInitial(codes)
+        // REST 대기 중 stop()이나 더 새 start()가 왔으면 WS는 그쪽 몫 — 옛 호출은 WS를 건드리지 않는다.
+        guard epoch == runEpoch else { return }
         if status.isLive {
             await beginRealtime(Set(codes))
         } else {
@@ -97,7 +107,7 @@ public actor QuoteService: QuoteServicing {
         let added = Array(Set(newCodes).subtracting(codes))
         codes = newCodes
         if !added.isEmpty { await loadInitial(added) }
-        if marketClock.status(at: Date()).isLive {
+        if marketClock.status(at: now()).isLive {
             await ws.setSubscriptions(Set(newCodes))
         }
     }
@@ -105,6 +115,7 @@ public actor QuoteService: QuoteServicing {
     /// WS만 끊는다. 이벤트 펌프(wsTask)는 취소하지 않는다 — 소비 Task를 취소하면 AsyncStream이 영구 종료되어
     /// 다음 실시간 시작부터 이벤트가 오지 않는다(실측 2026-12-07, versions/ws-reconnect-loop/plan.md §근거).
     public func stop() async {
+        runEpoch += 1
         await ws.disconnect()
     }
 
