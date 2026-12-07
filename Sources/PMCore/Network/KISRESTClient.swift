@@ -89,6 +89,7 @@ public struct KISRESTClient {
             if elapsed < minInterval {
                 let delay = minInterval - elapsed
                 try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                try Task.checkCancellation()        // sleep 완료 뒤 복귀 전 취소도 통과시키지 않는다(Q-1 F-05)
             }
             lastCallAt = Date()
         }
