@@ -133,7 +133,8 @@ final class WatchlistViewModel: ObservableObject {
             case .loadFailed: loadFailed = true                  // 배너 + 캐시값 유지(빈 화면 금지)
             case .realtimeGaveUp:
                 realtimeGaveUp = true                            // 재연결 정지 → «다시 시도» 배너(마지막값 유지)
-                if state == .normal || state == .wsDisconnected { state = .wsDisconnected }
+                // .loading = 새로고침 직후 시세·구독 성공 없이 다시 정지한 경우(Q-1 F-04). authFailed·empty는 유지.
+                if state == .normal || state == .wsDisconnected || state == .loading { state = .wsDisconnected }
             }
         }
     }
