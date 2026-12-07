@@ -124,6 +124,8 @@ public actor KISWebSocketClient {
 
     public let events: AsyncStream<Event>
     private let emit: AsyncStream<Event>.Continuation
+    /// 테스트 seam: 방출 순간(yield 직전 · actor 위 동기)에 호출. 운영 init 은 nil.
+    private let onEmit: (@Sendable (Event) -> Void)?
 
     // === SECTION: INIT ===
 
@@ -138,11 +140,13 @@ public actor KISWebSocketClient {
                   approvalKeyProvider: approvalKeyProvider)
     }
 
-    /// 테스트 seam: 전송·정책·난수 주입.
+    /// 테스트 seam: 전송·정책·난수·방출 관측 주입.
     public init(connector: @escaping KISWebSocketConnector,
                 policy: KISReconnectPolicy,
                 random: @escaping @Sendable () -> Double,
-                approvalKeyProvider: @escaping ApprovalKeyProvider) {
+                approvalKeyProvider: @escaping ApprovalKeyProvider,
+                onEmit: (@Sendable (Event) -> Void)? = nil) {
+        self.onEmit = onEmit
         self.connector = connector
         self.policy = policy
         self.random = random
@@ -154,6 +158,12 @@ public actor KISWebSocketClient {
     }
 
     // === SECTION: CONNECTION ===
+
+    /// 모든 이벤트 방출의 단일 경로(방출 순간 관측 seam 포함).
+    private func publish(_ event: Event) {
+        onEmit?(event)
+        emit.yield(event)
+    }
 
     /// 재연결 루프 (재)시작. 기존 루프·소켓은 정리하고 새 루프 1개만 남긴다(호출 횟수와 무관하게 활성 루프 ≤ 1).
     /// 새로고침이 죽은 소켓을 새 소켓으로 갈아끼우는 경로이기도 하다.
@@ -202,7 +212,7 @@ public actor KISWebSocketClient {
 
             if lastEmittedConnected != false {
                 lastEmittedConnected = false
-                emit.yield(.disconnected)
+                publish(.disconnected)
             }
 
             if outcome.subscribed && outcome.uptime >= policy.stableConnection {
@@ -213,7 +223,7 @@ public actor KISWebSocketClient {
 
             if failures >= policy.maxConsecutiveFailures {
                 loop = nil
-                emit.yield(.gaveUp)
+                publish(.gaveUp)
                 return
             }
 
@@ -320,7 +330,7 @@ public actor KISWebSocketClient {
             let rt = (body?["rt_cd"] as? String) ?? ""
             guard rt == "0" else { return false }
             lastEmittedConnected = true
-            emit.yield(.connected)
+            publish(.connected)
             return true
 
         default:
@@ -341,7 +351,7 @@ public actor KISWebSocketClient {
         let records = KISQuoteParser.parseExecutionChunked(body: body, count: count)
         // 길이 불일치(46 배수 아님) 시 KISQuoteParser가 빈 배열 반환 — 해당 메시지 drop.
         for record in records {
-            emit.yield(.quote(code: record.code, quote: record.quote))
+            publish(.quote(code: record.code, quote: record.quote))
         }
     }
 
