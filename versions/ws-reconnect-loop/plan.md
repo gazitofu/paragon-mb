@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: built  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: Q-1 PASS (r4) · AC-01–13 체크 → 게이트 ② AC-14 (장중 실기기 · 사용자) 대기 → /ship GO 별도
+resume: 게이트 ② AC-14 = 2026-12-08 장중 (사용자 지정) · 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
 ---
 
 ## 근거
@@ -88,12 +88,12 @@ resume: Q-1 PASS (r4) · AC-01–13 체크 → 게이트 ② AC-14 (장중 실�
 - 게이트 ② (사용자 · 장중): AC-14 · 메인이 pid 기준 `lsof` · `ps` · `footprint` 수집.
 
 ## /ship (GO 별도)
-- main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인.
+- main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
 
 ## Follow-ups
 - Q-1 r2: REST 대기 중이던 옛 `start()` 의 초기 시세 · 오류 방출은 epoch 검사보다 앞섬 (WS 열기 · 닫기와 무관 · 옛 `.authFailed` 1회가 새 화면에 닿을 수 있음).
 - Q-1 F-01: 취소에 응답하지 않는 approval 발급기 (현행 URLSession 은 응답함) 가 끼면 옛 루프 Task 가 그 I/O 시간만큼 남음 · 재시도 · 연결은 만들지 않음. 필요 시 `connect()` 가 옛 루프 종료를 기다리는 방식 검토.
 - ThrottleQueue 재진입: 대기 중 다른 호출이 같은 lastCallAt 을 보고 함께 통과할 수 있음 (현행 · 범위 밖 · EGW00201 관측 시 직렬화).
 - KIS 앱키 상태 확인 (루프가 approval 발급 요청을 실제로 얼마나 보냈는지 불명).
-- 로그인 항목 (재발 방지 조치) 사용자 결정 대기.
+- 로그인 항목: 2026-12-07 사용자 지시로 제거 (옛 v0.1.0 재기동 방지). 앱은 메뉴 토글 때만 SMAppService 등록 (자동 재등록 없음) · /ship 설치 뒤 재등록은 사용자 판단.
 - 장 마감 시 wsDisconnected 배너가 다음 날까지 남는 현행 동작 (범위 밖).
