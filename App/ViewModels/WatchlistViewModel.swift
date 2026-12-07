@@ -25,6 +25,7 @@ final class WatchlistViewModel: ObservableObject {
     @Published private(set) var marketStatus: MarketStatus = .closed
     @Published private(set) var lastUpdated: Date?            // 헤더 "마지막 갱신 시각"(체결 도착 시점)
     @Published private(set) var loadFailed = false            // 초기 REST 전체 실패 배너(M2) — 캐시값 유지
+    @Published private(set) var realtimeGaveUp = false        // WS 재연결 상한 도달 — wsDisconnected 배너를 «다시 시도»형으로
     @Published private(set) var addViewModel: AddSymbolViewModel?  // non-nil = V3 표시
     @Published private(set) var undoToast: UndoToast?         // non-nil = 삭제 토스트 표시(M2 remove 행)
 
@@ -121,6 +122,7 @@ final class WatchlistViewModel: ObservableObject {
                 // wsDisconnected 직접 복귀 또는 refresh 선리셋(.loading)으로 진입한 경로 양쪽 처리(design.md 매트릭스 행5)
                 if state == .wsDisconnected || (isRefreshing && state == .loading) { state = .normal }
                 isRefreshing = false    // .connection(true) = 재구독 성공 → 스피너 해제(행5 기대 UI)
+                realtimeGaveUp = false
             } else if state == .normal {
                 state = .wsDisconnected                          // 끊김 → 경고(마지막값 유지)
             }
@@ -129,6 +131,9 @@ final class WatchlistViewModel: ObservableObject {
             switch err {
             case .authFailed: state = .authFailed                // 재실패 시 배너 재노출(T-VM3)
             case .loadFailed: loadFailed = true                  // 배너 + 캐시값 유지(빈 화면 금지)
+            case .realtimeGaveUp:
+                realtimeGaveUp = true                            // 재연결 정지 → «다시 시도» 배너(마지막값 유지)
+                if state == .normal || state == .wsDisconnected { state = .wsDisconnected }
             }
         }
     }
@@ -205,6 +210,7 @@ final class WatchlistViewModel: ObservableObject {
         // .normal은 건드리지 않음(정상 중 새로고침 시 캐시 화면 유지 — 수용 기준 5번)
         if state != .normal { state = .loading }
         loadFailed = false                      // 네트워크 배너 제거(기존 retry() 동작 계승)
+        realtimeGaveUp = false                  // service.start가 WS 재연결 루프를 다시 띄운다
         Task { await service.start(codes: symbols.map(\.code)) }
     }
 

@@ -104,7 +104,7 @@ struct MarketStatusHeader: View {
     private var activeBanner: AlertBanner.Kind? {
         if viewModel.state == .authFailed { return .authFailed }
         if viewModel.loadFailed { return .networkError }
-        if viewModel.state == .wsDisconnected { return .wsDisconnected }
+        if viewModel.state == .wsDisconnected { return viewModel.realtimeGaveUp ? .wsGaveUp : .wsDisconnected }
         return nil
     }
 
@@ -157,7 +157,7 @@ private struct StatusBadge: View {
 // MARK: - 인라인 경고/배너 (헤더 하단 full-width)
 
 private struct AlertBanner: View {
-    enum Kind { case wsDisconnected, authFailed, networkError }
+    enum Kind { case wsDisconnected, wsGaveUp, authFailed, networkError }
     let kind: Kind
     let onRetry: () -> Void
 
@@ -167,7 +167,7 @@ private struct AlertBanner: View {
                 .font(PMFont.caption)
                 .foregroundStyle(textColor)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if kind == .networkError {
+            if kind == .networkError || kind == .wsGaveUp {
                 Button("다시 시도", action: onRetry)
                     .font(PMFont.caption)
                     .buttonStyle(.plain)
@@ -188,16 +188,19 @@ private struct AlertBanner: View {
     private var message: String {
         switch kind {
         case .wsDisconnected: return "실시간 연결 끊김 — 재연결 중"
+        case .wsGaveUp: return "실시간 연결 끊김"
         case .authFailed: return "인증이 만료되었습니다 — 새로고침해 주세요"
         case .networkError: return "네트워크 연결을 확인해 주세요"
         }
     }
 
+    private var isWarning: Bool { kind == .wsDisconnected || kind == .wsGaveUp }
+
     private var textColor: Color {
-        kind == .wsDisconnected ? PMColor.alertWarningText : PMColor.alertErrorText
+        isWarning ? PMColor.alertWarningText : PMColor.alertErrorText
     }
 
     private var backgroundColor: Color {
-        kind == .wsDisconnected ? PMColor.alertWarningBg : PMColor.alertErrorBg
+        isWarning ? PMColor.alertWarningBg : PMColor.alertErrorBg
     }
 }
