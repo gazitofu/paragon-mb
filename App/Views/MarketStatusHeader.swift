@@ -102,9 +102,17 @@ struct MarketStatusHeader: View {
     }
 
     private var activeBanner: AlertBanner.Kind? {
-        if viewModel.state == .authFailed { return .authFailed }
-        if viewModel.loadFailed { return .networkError }
-        if viewModel.state == .wsDisconnected { return viewModel.realtimeGaveUp ? .wsGaveUp : .wsDisconnected }
+        Self.bannerKind(state: viewModel.state, loadFailed: viewModel.loadFailed,
+                        realtimeGaveUp: viewModel.realtimeGaveUp)
+    }
+
+    /// 배너 선택(테스트 관측용으로 분리). 재연결 정지도 WS 끊김 계열이라 네트워크 실패 배너보다 뒤 —
+    /// 둘 다 «다시 시도»가 같은 refresh 경로를 탄다(Q-1 r2 F-04 판단).
+    static func bannerKind(state: WatchlistViewModel.ScreenState, loadFailed: Bool,
+                           realtimeGaveUp: Bool) -> AlertBanner.Kind? {
+        if state == .authFailed { return .authFailed }
+        if loadFailed { return .networkError }
+        if state == .wsDisconnected { return realtimeGaveUp ? .wsGaveUp : .wsDisconnected }
         return nil
     }
 
@@ -156,7 +164,7 @@ private struct StatusBadge: View {
 
 // MARK: - 인라인 경고/배너 (헤더 하단 full-width)
 
-private struct AlertBanner: View {
+struct AlertBanner: View {   // internal: 배너 선택 테스트(bannerKind)가 Kind 를 본다
     enum Kind { case wsDisconnected, wsGaveUp, authFailed, networkError }
     let kind: Kind
     let onRetry: () -> Void
