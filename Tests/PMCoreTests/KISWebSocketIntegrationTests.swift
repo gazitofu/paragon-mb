@@ -9,8 +9,9 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         let tracker = ConnectionTracker(session: session, url: url)
         let policy = KISReconnectPolicy(baseDelay: 0.02, maxDelay: 0.05, jitter: 0,
                                         maxConsecutiveFailures: 3, stableConnection: 0.15)
+        let approval = FakeApproval()
         let client = KISWebSocketClient(connector: { tracker.make() }, policy: policy,
-                                        random: { 0.5 }, approvalKeyProvider: { "KEY" })
+                                        random: { 0.5 }, approvalKeyProvider: approval.provider)
         addTeardownBlock {
             await client.disconnect()
             session.invalidateAndCancel()
@@ -20,13 +21,17 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         await client.connect(codes: ["005930"])
         let stopped = await events.waitFor({ $0.contains { WebSocketEventKind($0) == .gaveUp } }, timeout: .seconds(10))
         XCTAssertTrue(stopped, "닫힌 로컬 포트에서 세 번 실패하면 재시도가 끝나야 합니다")
+        let attemptsAtGaveUp = await client.attemptCount
 
+        // 정책 대기 합 60밀리초의 세 배보다 긴 구간을 관측한다.
         try await Task.sleep(for: .milliseconds(200))
 
         let attempts = await client.attemptCount
         let active = await client.isLoopActive
         XCTAssertEqual(attempts, 3)
+        XCTAssertEqual(attempts, attemptsAtGaveUp, "재연결 정지 뒤에는 시도가 추가되면 안 됩니다")
         XCTAssertEqual(tracker.created.count, 3)
+        assertAlternation(approvals: approval.calledAt, creations: tracker.createdAt)
         XCTAssertLessThanOrEqual(tracker.maxConcurrentOpen, 1)
         XCTAssertTrue(tracker.created.allSatisfy(\.isClosed))
         XCTAssertFalse(active)
@@ -39,6 +44,7 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         private let session: URLSession
         private let url: URL
         private var connections: [TrackedConnection] = []
+        private var creationTimes: [ContinuousClock.Instant] = []
         private var peakOpen = 0
 
         init(session: URLSession, url: URL) {
@@ -47,12 +53,14 @@ final class KISWebSocketIntegrationTests: XCTestCase {
         }
 
         var created: [TrackedConnection] { lock.withLock { connections } }
+        var createdAt: [ContinuousClock.Instant] { lock.withLock { creationTimes } }
         var maxConcurrentOpen: Int { lock.withLock { peakOpen } }
 
         func make() -> KISWebSocketConnection {
             lock.withLock {
                 let connection = TrackedConnection(URLSessionKISWebSocketConnection(session: session, url: url))
                 connections.append(connection)
+                creationTimes.append(.now)
                 peakOpen = max(peakOpen, connections.filter { !$0.isClosed }.count)
                 return connection
             }

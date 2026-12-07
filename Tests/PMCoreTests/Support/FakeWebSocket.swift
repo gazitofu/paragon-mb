@@ -1,4 +1,5 @@
 import Foundation
+import XCTest
 @testable import PMCore
 
 final class FakeConnection: KISWebSocketConnection, @unchecked Sendable {
@@ -27,24 +28,31 @@ final class FakeConnection: KISWebSocketConnection, @unchecked Sendable {
 
     private let lock = NSLock()
     private let script: Script
+    private let afterSend: (@Sendable (Int) async -> Void)?
     private var nextMessage = 0
     private var sentMessages: [String] = []
+    private var attemptedSends = 0
     private var closed = false
     private var pending: [UUID: PendingReceive] = [:]
 
-    init(_ script: Script) {
+    init(_ script: Script, afterSend: (@Sendable (Int) async -> Void)? = nil) {
         self.script = script
+        self.afterSend = afterSend
     }
 
     var sent: [String] { lock.withLock { sentMessages } }
+    var sendCalls: Int { lock.withLock { attemptedSends } }
     var isClosed: Bool { lock.withLock { closed } }
 
     func send(_ text: String) async throws {
-        try lock.withLock {
+        let call = try lock.withLock {
+            attemptedSends += 1
             if closed { throw Failure.closed }
             if case .failOnSend = script { throw Failure.send }
             sentMessages.append(text)
+            return attemptedSends
         }
+        await afterSend?(call)
     }
 
     func receive() async throws -> String {
@@ -105,13 +113,15 @@ final class FakeConnection: KISWebSocketConnection, @unchecked Sendable {
 final class FakeConnector: @unchecked Sendable {
     private let lock = NSLock()
     private let scripts: [FakeConnection.Script]
+    private let afterFirstConnectionSend: (@Sendable (Int) async -> Void)?
     private var connections: [FakeConnection] = []
     private var creationTimes: [ContinuousClock.Instant] = []
     private var peakOpen = 0
 
-    init(_ scripts: [FakeConnection.Script]) {
+    init(_ scripts: [FakeConnection.Script], afterFirstConnectionSend: (@Sendable (Int) async -> Void)? = nil) {
         precondition(!scripts.isEmpty, "가짜 연결 스크립트가 필요합니다")
         self.scripts = scripts
+        self.afterFirstConnectionSend = afterFirstConnectionSend
     }
 
     var created: [FakeConnection] { lock.withLock { connections } }
@@ -122,7 +132,7 @@ final class FakeConnector: @unchecked Sendable {
     func make() -> KISWebSocketConnection {
         lock.withLock {
             let script = scripts[min(connections.count, scripts.count - 1)]
-            let connection = FakeConnection(script)
+            let connection = FakeConnection(script, afterSend: connections.isEmpty ? afterFirstConnectionSend : nil)
             connections.append(connection)
             creationTimes.append(.now)
             peakOpen = max(peakOpen, connections.filter { !$0.isClosed }.count)
@@ -136,24 +146,41 @@ final class FakeApproval: @unchecked Sendable {
 
     private let lock = NSLock()
     private let fail: Bool
+    private let delays: [Int: Duration]
     private var callTimes: [ContinuousClock.Instant] = []
 
-    init(fail: Bool = false) {
+    init(fail: Bool = false, delays: [Int: Duration] = [:]) {
         self.fail = fail
+        self.delays = delays
     }
 
     var calls: Int { lock.withLock { callTimes.count } }
     var calledAt: [ContinuousClock.Instant] { lock.withLock { callTimes } }
 
     var provider: KISWebSocketClient.ApprovalKeyProvider {
-        { try self.issueKey() }
+        { try await self.issueKey() }
     }
 
-    private func issueKey() throws -> String {
-        try lock.withLock {
+    private func issueKey() async throws -> String {
+        let call = lock.withLock {
             callTimes.append(.now)
-            if fail { throw Rejected() }
-            return "KEY-\(callTimes.count)"
+            return callTimes.count
+        }
+        if let delay = delays[call] { try await Task.sleep(for: delay) }
+        if fail { throw Rejected() }
+        return "KEY-\(call)"
+    }
+}
+
+func assertAlternation(
+    approvals: [ContinuousClock.Instant], creations: [ContinuousClock.Instant],
+    file: StaticString = #filePath, line: UInt = #line
+) {
+    XCTAssertEqual(approvals.count, creations.count, "발급과 연결 생성 횟수가 같아야 합니다", file: file, line: line)
+    for (index, times) in zip(approvals, creations).enumerated() {
+        XCTAssertLessThanOrEqual(times.0, times.1, "\(index + 1)번째 발급은 같은 시도의 연결 생성 이하여야 합니다", file: file, line: line)
+        if index + 1 < approvals.count {
+            XCTAssertLessThan(times.1, approvals[index + 1], "\(index + 1)번째 연결은 다음 발급보다 먼저 생성되어야 합니다", file: file, line: line)
         }
     }
 }

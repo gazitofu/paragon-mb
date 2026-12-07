@@ -62,6 +62,25 @@ final class WatchlistViewModelRealtimeTests: XCTestCase {
         XCTAssertFalse(viewModel.isRefreshing)
     }
 
+    func testAC10b_gaveUpWhileLoading_restoresDisconnectedState() async throws {
+        let (viewModel, service) = try await startNormal()
+        service.emit(.connection(false))
+        let disconnected = await drainTasks { viewModel.state == .wsDisconnected }
+        XCTAssertTrue(disconnected, "정상 상태에서 끊김 상태로 전환되어야 합니다")
+        await deliverGaveUp(to: viewModel, through: service)
+        XCTAssertEqual(viewModel.state, .wsDisconnected)
+
+        viewModel.refresh()
+        XCTAssertEqual(viewModel.state, .loading)
+        XCTAssertTrue(viewModel.isRefreshing)
+        XCTAssertFalse(viewModel.realtimeGaveUp)
+
+        await deliverGaveUp(to: viewModel, through: service)
+        XCTAssertEqual(viewModel.state, .wsDisconnected)
+        XCTAssertTrue(viewModel.realtimeGaveUp)
+        XCTAssertFalse(viewModel.isRefreshing)
+    }
+
     func testAC10_bannerSnapshots_writeBothPNGs() async throws {
         let (stopped, stoppedService) = try await startNormal()
         await deliverGaveUp(to: stopped, through: stoppedService)

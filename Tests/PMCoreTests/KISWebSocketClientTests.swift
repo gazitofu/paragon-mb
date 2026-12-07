@@ -48,13 +48,15 @@ final class KISWebSocketClientTests: XCTestCase {
         try await assertStoppedAtCap(client, events: events)
         XCTAssertEqual(approval.calls, 4)
         XCTAssertEqual(connector.created.count, 4)
+        assertAlternation(approvals: approval.calledAt, creations: connector.createdAt)
         XCTAssertLessThanOrEqual(connector.maxConcurrentOpen, 1)
         XCTAssertTrue(connector.created.allSatisfy(\.isClosed), "송신에 실패한 연결이 모두 닫혀야 합니다")
     }
 
     func testAC02_receiveAlwaysFails_createsOneConnectionPerAttempt() async {
         let connector = FakeConnector([.failOnReceive])
-        let client = makeClient(connector)
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
         let events = EventRecorder(await client.events)
 
         await client.connect(codes: codes)
@@ -64,12 +66,14 @@ final class KISWebSocketClientTests: XCTestCase {
         let attempts = await client.attemptCount
         XCTAssertEqual(attempts, 4)
         XCTAssertEqual(connector.created.count, attempts)
+        assertAlternation(approvals: approval.calledAt, creations: connector.createdAt)
         XCTAssertLessThanOrEqual(connector.maxConcurrentOpen, 1)
     }
 
     func testAC03_sendFailures_respectBackoffBetweenConnections() async {
         let connector = FakeConnector([.failOnSend])
-        let client = makeClient(connector)
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
         let events = EventRecorder(await client.events)
 
         await client.connect(codes: codes)
@@ -77,6 +81,7 @@ final class KISWebSocketClientTests: XCTestCase {
         let stopped = await waitForGaveUp(events)
         XCTAssertTrue(stopped, "시도 간격을 잴 네 연결이 생성되어야 합니다")
         assertBackoff(connector.createdAt)
+        assertBackoff(approval.calledAt)
     }
 
     func testAC04_fiftyReplacements_keepLastLoopBoundedAndRespectBackoff() async {
@@ -109,25 +114,39 @@ final class KISWebSocketClientTests: XCTestCase {
 
     func testAC04_replacementDuringBackoff_doesNotLetOldLoopRetry() async throws {
         let connector = FakeConnector([.failOnSend])
-        let client = makeClient(connector)
+        let approval = FakeApproval()
+        var backoffSignal: AsyncStream<Int>.Continuation?
+        let backoffs = AsyncStream<Int> { backoffSignal = $0 }
+        let signal = try XCTUnwrap(backoffSignal)
+        defer { signal.finish() }
+        let backoffStarts = StreamRecorder(backoffs)
+        let client = makeClient(connector, approval: approval, random: {
+            // 실패 처리 뒤 정책 대기를 계산하는 시점을 연결 생성 번호로 기록한다.
+            signal.yield(connector.created.count)
+            return 0.5
+        })
+        let events = EventRecorder(await client.events)
         let clock = ContinuousClock()
 
-        for iteration in 1...20 {
+        for iteration in 1...50 {
             let beforeOriginal = connector.created.count
+            let approvalsBeforeOriginal = approval.calls
             await client.connect(codes: codes)
             let failed = await waitForCondition(interval: .milliseconds(1)) {
                 let connections = connector.created
                 return connections.count > beforeOriginal && connections[beforeOriginal].isClosed
+                    && backoffStarts.recorded.contains(beforeOriginal + 1)
             }
             guard failed else {
-                XCTFail("\(iteration)회차 교체 전 첫 송신 실패를 기다리다 시간 초과")
+                XCTFail("\(iteration)회차 교체 전 첫 송신 실패 뒤 대기 진입을 기다리다 시간 초과")
                 return
             }
-            let oldFirst = connector.createdAt[beforeOriginal]
-            try await clock.sleep(until: oldFirst + .milliseconds(10))
             await client.disconnect()
             let beforeReplacement = connector.created.count
             XCTAssertEqual(beforeReplacement - beforeOriginal, 1, "\(iteration)회차 대기 중 기존 루프 교체")
+            let approvalsBeforeReplacement = approval.calls
+            XCTAssertEqual(approvalsBeforeReplacement - approvalsBeforeOriginal, 1, "\(iteration)회차 교체 전 기존 루프의 발급 횟수")
+            let attemptsBeforeReplacement = await client.attemptCount
 
             let replacementStart = clock.now
             await client.connect(codes: codes)
@@ -146,26 +165,45 @@ final class KISWebSocketClientTests: XCTestCase {
             let times = connector.createdAt
             XCTAssertGreaterThanOrEqual(times[beforeReplacement + 1] - times[beforeReplacement],
                                         .milliseconds(10), "\(iteration)회차 새 루프의 첫 재시도 간격")
-            await client.disconnect()
+            let firstApprovals = approval.calledAt.dropFirst(approvalsBeforeReplacement).prefix(2)
+            let firstApproval = try XCTUnwrap(firstApprovals.first, "\(iteration)회차 새 루프의 첫 발급이 필요합니다")
+            let retryApproval = try XCTUnwrap(firstApprovals.dropFirst().first, "\(iteration)회차 새 루프의 재시도 발급이 필요합니다")
+            XCTAssertGreaterThanOrEqual(retryApproval - firstApproval, .milliseconds(10), "\(iteration)회차 첫 두 발급 사이 간격")
+
+            if iteration == 50 {
+                let stopped = await waitForGaveUp(events)
+                XCTAssertTrue(stopped, "마지막 교체로 시작한 루프가 재시도 상한에 도달해야 합니다")
+                let totalAttempts = await client.attemptCount
+                XCTAssertEqual(totalAttempts - attemptsBeforeReplacement, 4)
+                assertBackoff(Array(approval.calledAt.dropFirst(approvalsBeforeReplacement)))
+            } else {
+                await client.disconnect()
+            }
         }
         XCTAssertLessThanOrEqual(connector.maxConcurrentOpen, 1)
     }
 
     func testAC05_disconnectAfterSubscription_staysQuiet() async throws {
         let connector = FakeConnector([.deliver([WebSocketFixture.subscriptionSuccess], end: .hangUntilClosed)])
-        let client = makeClient(connector)
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
         let events = EventRecorder(await client.events)
 
         await client.connect(codes: codes)
         let connected = await events.waitFor { $0.contains { WebSocketEventKind($0) == .connected } }
         XCTAssertTrue(connected, "구독 성공 후 연결을 해제해야 합니다")
         let beforeDisconnect = connector.created.count
+        let attemptsBeforeDisconnect = await client.attemptCount
+        let approvalsBeforeDisconnect = approval.calls
         let disconnectEvents = events.count(of: .disconnected)
 
         await client.disconnect()
         try await Task.sleep(for: .milliseconds(300))
 
         XCTAssertEqual(connector.created.count, beforeDisconnect)
+        let attempts = await client.attemptCount
+        XCTAssertEqual(attempts, attemptsBeforeDisconnect, "해제 뒤 연결 시도가 늘면 안 됩니다")
+        XCTAssertEqual(approval.calls, approvalsBeforeDisconnect, "해제 뒤 발급 호출이 늘면 안 됩니다")
         XCTAssertEqual(events.count(of: .gaveUp), 0)
         XCTAssertEqual(events.count(of: .disconnected) - disconnectEvents, 0)
         XCTAssertTrue(connector.created.allSatisfy(\.isClosed))
@@ -244,6 +282,101 @@ final class KISWebSocketClientTests: XCTestCase {
         XCTAssertEqual(approval.calls, 3)
     }
 
+    func testAC06d_reconnectDuringSubscriptionApproval_keepsOldConnectionQuiet() async throws {
+        let connector = FakeConnector([liveScript()])
+        let approval = FakeApproval(delays: [2: .milliseconds(300)])
+        let client = makeClient(connector, approval: approval)
+        let events = EventRecorder(await client.events)
+        let first = try await connectLive(client, connector: connector, events: events)
+        let initiallySent = first.sent.count
+
+        await client.setSubscriptions(["005930", "000660"])
+        try await waitForDelayedApproval(approval)
+        let sentBeforeReplacement = first.sent.count
+        let callsBeforeReplacement = first.sendCalls
+        XCTAssertEqual(sentBeforeReplacement, initiallySent, "교체 전에는 구독 변경이 발급을 기다려야 합니다")
+        await client.connect(codes: ["035420"])
+        try await Task.sleep(for: .milliseconds(600))
+
+        XCTAssertEqual(first.sent.count, sentBeforeReplacement)
+        XCTAssertEqual(first.sendCalls, callsBeforeReplacement, "닫힌 앞 연결에도 송신을 호출하면 안 됩니다")
+        XCTAssertTrue(first.isClosed)
+        XCTAssertEqual(approval.calls, 3)
+        XCTAssertEqual(connector.created.count, 2)
+        XCTAssertEqual(events.count(of: .connected), 2)
+        let second = try XCTUnwrap(connector.created.dropFirst().first, "교체된 연결이 필요합니다")
+        let initial = try XCTUnwrap(second.sent.first, "교체된 연결의 첫 구독 메시지가 필요합니다")
+        let envelope = try JSONDecoder().decode(Envelope.self, from: Data(initial.utf8))
+        XCTAssertEqual(envelope.header.approval_key, "KEY-3")
+        XCTAssertEqual(envelope.header.tr_type, "1")
+        XCTAssertEqual(envelope.body.input.tr_id, "H0STCNT0")
+        XCTAssertEqual(envelope.body.input.tr_key, "035420")
+    }
+
+    func testAC06d_disconnectDuringSubscriptionApproval_keepsOldConnectionQuiet() async throws {
+        let connector = FakeConnector([liveScript()])
+        let approval = FakeApproval(delays: [2: .milliseconds(300)])
+        let client = makeClient(connector, approval: approval)
+        let events = EventRecorder(await client.events)
+        let first = try await connectLive(client, connector: connector, events: events)
+        let initiallySent = first.sent.count
+
+        await client.setSubscriptions(["005930", "000660"])
+        try await waitForDelayedApproval(approval)
+        let sentBeforeDisconnect = first.sent.count
+        let callsBeforeDisconnect = first.sendCalls
+        XCTAssertEqual(sentBeforeDisconnect, initiallySent, "해제 전에는 구독 변경이 발급을 기다려야 합니다")
+        await client.disconnect()
+        try await Task.sleep(for: .milliseconds(600))
+
+        XCTAssertEqual(first.sent.count, sentBeforeDisconnect)
+        XCTAssertEqual(first.sendCalls, callsBeforeDisconnect, "닫힌 앞 연결에도 송신을 호출하면 안 됩니다")
+        XCTAssertTrue(first.isClosed)
+        XCTAssertEqual(approval.calls, 2)
+        XCTAssertEqual(connector.created.count, 1)
+        XCTAssertEqual(events.count(of: .connected), 1)
+    }
+
+    func testAC06d_reconnectDuringMultipleChanges_stopsSendingOnOldConnection() async throws {
+        let sendPaused = expectation(description: "첫 구독 변경 송신이 복귀를 기다립니다")
+        let sendResumed = expectation(description: "교체 뒤 첫 구독 변경 송신이 복귀합니다")
+        var releaseSend: AsyncStream<Void>.Continuation!
+        let holdSend = AsyncStream<Void> { releaseSend = $0 }
+        defer { releaseSend.finish() }
+
+        let connector = FakeConnector([liveScript()]) { call in
+            // 초기 구독과 확인 응답 뒤의 첫 변경만 송신 완료 직전에 멈춘다.
+            guard call == 3 else { return }
+            sendPaused.fulfill()
+            for await _ in holdSend { break }
+            sendResumed.fulfill()
+        }
+        let approval = FakeApproval()
+        let client = makeClient(connector, approval: approval)
+        let events = EventRecorder(await client.events)
+        let first = try await connectLive(client, connector: connector, events: events)
+        let initiallySent = first.sent.count
+
+        await client.setSubscriptions(["000660", "035420"])
+        await fulfillment(of: [sendPaused], timeout: 3)
+        let sentBeforeReplacement = first.sent.count
+        let callsBeforeReplacement = first.sendCalls
+        XCTAssertEqual(sentBeforeReplacement - initiallySent, 1, "세 변경 중 첫 송신만 완료 직전이어야 합니다")
+        XCTAssertTrue(hasSubscription(in: first.sent.dropFirst(initiallySent), type: "1", code: "000660"))
+
+        await client.connect(codes: ["051910"])
+        XCTAssertTrue(first.isClosed)
+        releaseSend.finish()
+        await fulfillment(of: [sendResumed], timeout: 3)
+        try await Task.sleep(for: .milliseconds(600))
+
+        XCTAssertEqual(first.sent.count, sentBeforeReplacement)
+        XCTAssertEqual(first.sendCalls, callsBeforeReplacement, "교체 뒤 남은 추가·제거 메시지를 앞 연결에 송신하면 안 됩니다")
+        XCTAssertEqual(approval.calls, 3)
+        XCTAssertEqual(connector.created.count, 2)
+        XCTAssertEqual(events.count(of: .connected), 2)
+    }
+
     func testAC06_rejectedSubscription_doesNotEmitConnected() async {
         let connector = FakeConnector([.deliver([WebSocketFixture.subscriptionFailure], end: .fail)])
         let client = makeClient(connector)
@@ -312,9 +445,12 @@ final class KISWebSocketClientTests: XCTestCase {
         XCTAssertEqual(flappingEvents.recorded.map(WebSocketEventKind.init), expected + [.gaveUp])
     }
 
-    private func makeClient(_ connector: FakeConnector, approval: FakeApproval = FakeApproval()) -> KISWebSocketClient {
+    private func makeClient(
+        _ connector: FakeConnector, approval: FakeApproval = FakeApproval(),
+        random: @escaping @Sendable () -> Double = { 0.5 }
+    ) -> KISWebSocketClient {
         let client = KISWebSocketClient(connector: connector.connector, policy: WebSocketFixture.policy,
-                                        random: { 0.5 }, approvalKeyProvider: approval.provider)
+                                        random: random, approvalKeyProvider: approval.provider)
         addTeardownBlock { await client.disconnect() }
         return client
     }
@@ -322,6 +458,27 @@ final class KISWebSocketClientTests: XCTestCase {
     private func liveScript() -> FakeConnection.Script {
         .deliver([WebSocketFixture.subscriptionSuccess, WebSocketFixture.ping, WebSocketFixture.twoExecutions],
                  end: .hangUntilClosed)
+    }
+
+    private func connectLive(
+        _ client: KISWebSocketClient, connector: FakeConnector, events: EventRecorder
+    ) async throws -> FakeConnection {
+        await client.connect(codes: codes)
+        let ready = await events.waitFor { updates in
+            let kinds = updates.map(WebSocketEventKind.init)
+            return kinds.contains(.connected) && kinds.filter { $0 == .quote }.count == 2
+        }
+        XCTAssertTrue(ready, "구독 성공과 확인 메시지 응답을 마친 연결이 필요합니다")
+        return try XCTUnwrap(connector.created.first, "구독을 변경할 연결이 필요합니다")
+    }
+
+    private func waitForDelayedApproval(_ approval: FakeApproval) async throws {
+        let started = await waitForCondition { approval.calls >= 2 }
+        XCTAssertTrue(started, "구독 변경의 발급이 먼저 시작되어야 합니다")
+        let calledAt = try XCTUnwrap(approval.calledAt.dropFirst().first, "두 번째 발급 시각이 필요합니다")
+        let clock = ContinuousClock()
+        try await clock.sleep(until: calledAt + .milliseconds(50))
+        XCTAssertLessThan(clock.now - calledAt, .milliseconds(300), "발급 대기 중에 연결을 바꿔야 합니다")
     }
 
     private func waitForGaveUp(_ events: EventRecorder) async -> Bool {

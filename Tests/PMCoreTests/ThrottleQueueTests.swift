@@ -42,4 +42,39 @@ final class ThrottleQueueTests: XCTestCase {
 
         XCTAssertGreaterThanOrEqual(ContinuousClock.now - secondStarted, .milliseconds(280))
     }
+
+    func testAC12b_cancelWhileWaiting_throwsPromptlyAndDoesNotAdvanceThrottle() async throws {
+        let queue = KISRESTClient.ThrottleQueue(minInterval: 0.3)
+        let clock = ContinuousClock()
+        try await queue.waitIfNeeded()
+        let t0 = clock.now
+        try await clock.sleep(until: t0 + .milliseconds(50))
+
+        let entered = expectation(description: "두 번째 호출이 제한 큐 대기를 요청합니다")
+        let waitingCall = Task {
+            entered.fulfill()
+            do {
+                try await queue.waitIfNeeded()
+                XCTFail("대기 중 취소된 호출이 제한 큐를 통과했습니다")
+            } catch is CancellationError {
+                // 대기 중 취소가 호출자에게 전파됐다.
+            } catch {
+                XCTFail("대기 중 취소와 다른 오류가 발생했습니다 \(error)")
+            }
+            return clock.now
+        }
+        defer { waitingCall.cancel() }
+        await fulfillment(of: [entered], timeout: 0.05)
+        try await clock.sleep(until: t0 + .milliseconds(100))
+        let cancelledAt = clock.now
+        waitingCall.cancel()
+        let finishedAt = await waitingCall.value
+        XCTAssertGreaterThanOrEqual(finishedAt, cancelledAt, "두 번째 호출은 취소 전까지 대기해야 합니다")
+        XCTAssertLessThan(finishedAt - cancelledAt, .milliseconds(50), "취소 오류가 50밀리초 안에 전파되어야 합니다")
+
+        try await clock.sleep(until: t0 + .milliseconds(310))
+        let normalStarted = clock.now
+        try await queue.waitIfNeeded()
+        XCTAssertLessThan(clock.now - normalStarted, .milliseconds(50), "취소 뒤 정상 호출은 바로 통과해야 합니다")
+    }
 }
