@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: built  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: 게이트 ② AC-14 = 2026-12-08 장중 (사용자 지정) · 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
+resume: 게이트 ② AC-14 = 2026-12-09 장중 이월 (12-08 WS :21000 흐름 미관측, 아래 §검사) · nettop 기록 켠 상태에서 사용자 팝오버 조작 · 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
 ---
 
 ## 근거
@@ -85,7 +85,8 @@ resume: 게이트 ② AC-14 = 2026-12-08 장중 (사용자 지정) · 통과 시
 - 태스크마다: `swift build` (T-01–03) · `swift test` 전수.
 - 여정 묶음 Q-1 (자동 · 수탁 실행 + 메인 샌드박스 밖 층): `swift test` 전수 (AC-01–09 · 11–13) · AC-08 실소켓 · `xcodebuild test` AppTests (AC-10 · 13) 는 메인.
 - QA 판정: GPT-6.2-sol (`gpt-6.2-sol`) · 입력 = 이 plan · `git diff main...` · 테스트 로그 · 결과 = `versions/ws-reconnect-loop/qa/q1-verdict.md`.
-- 게이트 ② (사용자 · 장중): AC-14 · 메인이 pid 기준 `lsof` · `ps` · `footprint` 수집.
+- 게이트 ② (사용자 · 장중): AC-14 · 메인이 pid 기준 `nettop -n -m tcp -p PID` · `ps` · `footprint` 수집.
+- 게이트 ② 1차 (2026-12-08 · Debug 빌드 pid 26726 · 09:35–15:45): 루프 재발 없음 (CPU 팝오버 직후 20% → 0% · footprint 146MB → 40MB 안정). 사용자 «시세 정상 · 배너 없음». 그러나 nettop에 `:21000` 흐름이 한 번도 안 잡힘 (09:54 REST 9443 흐름만 · 이후 무활동) → 실시간 연결 미확인, AC-14 보류. `lsof`·`netstat`은 이 앱의 소켓을 못 봄 (REST 흐름 존재 중 0 표시) · 측정은 nettop으로 한다. 원 진단의 «소켓 0»도 같은 착시일 수 있음.
 
 ## /ship (GO 별도)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
