@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메인 `xcodebuild test` → Q-1 r5 (T-07 · AC-15 영향 범위만) → 게이트 ② 재계측 (장중 · Release 빌드 · 사용자 첫 클릭 1회) · 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
+resume: 게이트 ② 재계측 = 2026-12-15 장중 · Release 빌드 (HEAD) 실행 · 계측 스크립트 대기 (첫 `:21000` 흐름부터 9분 자동) · 사용자 = 아이콘 클릭 → 새로고침 10회 → 바깥 클릭으로 닫고 5분+ · AC-14 · AC-15 실측 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
 ---
 
 ## 근거
@@ -99,6 +99,7 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - 게이트 ② 1차 (2026-12-08 · Debug 빌드 pid 26726 · 09:35–15:45): 루프 재발 없음 (CPU 팝오버 직후 20% → 0% · footprint 146MB → 40MB 안정). 사용자 «시세 정상 · 배너 없음». 그러나 nettop에 `:21000` 흐름이 한 번도 안 잡힘 (09:54 REST 9443 흐름만 · 이후 무활동) → 실시간 연결 미확인, AC-14 보류. `lsof`·`netstat`은 이 앱의 소켓을 못 봄 (REST 흐름 존재 중 0 표시) · 측정은 nettop으로 한다. 원 진단의 «소켓 0»도 같은 착시일 수 있음.
 - 게이트 ② 2차 (2026-12-14 · 장중): Debug pid 26726 (6일 연속) = `:21000` Established 1 · 수신 증가 · footprint 57–62MB · 14:40:53–56 새로고침 연타 (로그 sendAction) 뒤 옛 연결 cancel → 새 연결 1 (C483 → C491) · 동시 Established ≤ 1. CPU 5분 6.33% · 1분 7.87% (팝오버 닫힘 확인 = CGWindowList onscreen false). Release (c646242 · pid 38010 · 14:50:38–14:58) = 팝오버 닫힘 7분 CPU **8.78%** (max 19.2%) · `:21000` 1개 유지 · footprint 39–44MB (14:55 순간 144MB 1회 · 추세 없음). 원인 = 닫힌 팝오버의 SwiftUI 갱신 (sample) → AC-14 FAIL (CPU) · T-07 · AC-15. 새로고침 10회 연타는 Release 에서 미수행 (재계측 때 포함). 연타 중 REST 32건이 3갈래 동시 발사 = ThrottleQueue 재진입 Follow-up 실관측.
 - Q-1 r5 (2026-12-14 · `qa/q1-r5-verdict.md`): FAIL · AC-15 단위 7건 · red 2종 · 배선 · 정상 닫힘 · 영향 여정 PASS. FAIL = 메인 리뷰 수정 (`isShown` 가드) 이 재열림 중 didClose 에서 닫힘 훅 (토스트 해제) 까지 건너뜀 → T-07b. 재열림 시 기존 패널 재사용 (로컬 상태 유지) 은 확정안에 명시. r6 범위 = 이 분기와 영향 범위만.
+- Q-1 r6 (2026-12-14 · `qa/q1-r6-verdict.md`): **PASS** · r5 FAIL 축 · 영향 범위. 실행 증거 `qa/evidence/r6/` (AppTests 38/0 · red 2종 08–10 실패). PMCore 변경 0 (r4 증거 유효). 남은 미검증 = AC-14 런타임 · AC-15 장중 `sample` (게이트 ②).
 
 ## /ship (GO 별도)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
@@ -110,3 +111,4 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - KIS 앱키 상태 확인 (루프가 approval 발급 요청을 실제로 얼마나 보냈는지 불명).
 - 로그인 항목: 2026-12-07 사용자 지시로 제거 (옛 v0.1.0 재기동 방지). 앱은 메뉴 토글 때만 SMAppService 등록 (자동 재등록 없음) · /ship 설치 뒤 재등록은 사용자 판단.
 - 장 마감 시 wsDisconnected 배너가 다음 날까지 남는 현행 동작 (범위 밖).
+- 재열림 분기 네이티브 관측: 닫힘 애니메이션 중 재열림 시 AppKit didClose 순서 · `isShown` 을 실기기로 본 적 없음 (단위 08–10 은 주입 증거). 실측하려면 종목 삭제가 필요해 게이트 ② 에서 제외 · 영향 = 토스트 표시 시점뿐.
