@@ -57,6 +57,7 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - 패널 SwiftUI 콘텐츠는 팝오버가 보이는 동안만 붙인다: 열기 직전 새 `NSHostingController(PanelRootView)` 부착 · `NSPopover.didCloseNotification` (그 팝오버 객체만) 에서 `contentViewController = nil`. 크기 320×360 유지. 수명 관리는 작은 `@MainActor` 타입 (`PopoverContentHost` · 콘텐츠 팩토리 주입) 으로 분리해 단위 검사.
 - 화면 상태 정본은 VM (목록 · 상태 · 배너 · 종목 추가 V3) 이라 다시 열어도 그대로. 뷰 로컬 상태 (hover · 틱 하이라이트 · 스켈레톤 펄스 · 입력 포커스) 는 열 때 초기값.
 - 닫힐 때 되돌리기 토스트 해제 (`dismissUndoToast()`): 자동 해제 타이머가 뷰 `.task` 라 분리 뒤엔 멈춤 → 다시 열 때 낡은 토스트가 뜨는 것을 막는다. 되돌리기 기회는 패널이 보이는 동안 (≤ 3 s) 으로 한정.
+- 닫힘 애니메이션 중 재열림 (didClose 수신 시점에 팝오버가 다시 보임): 분리만 생략 (보이는 패널 · 뷰 로컬 상태 유지) · 닫힘 훅 (토스트 해제) 은 didClose 마다 정확히 1회 · 다음 닫힘에서 분리. «보이는가» 판정은 테스트용 주입 seam (기본 = `popover.isShown`). (Q-1 r5 FAIL 반영 · T-07b)
 
 ## 수용 기준
 - [x] AC-01 연속 실패 (approval 실패 · 송신 실패 각각) 시 시도 수 = 상한에서 정지 · `.gaveUp` 1회 · 이후 대기 총합 3배 관측 동안 추가 시도 0 · 활성 루프 0.
@@ -74,7 +75,7 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - [x] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (변경 작업 진입 전 교체 · 발급 대기 중 교체 · 송신 사이 교체 각각).
 - [x] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
 - [ ] AC-14 실기기 (게이트 ② · 장중 · 사용자): 앱 실행 → 시세 수신 · ESTABLISHED WS 소켓 (ops.koreainvestment.com:21000) ≤ 1 · 새로고침 10회 연타 뒤 소켓 ≤ 1 · 5분 관측 CPU 평균 < 5% (Release 빌드 · 팝오버 닫힘 상태 · 열림 상태는 참고치로 기록) · footprint 증가 추세 없음.
-- [ ] AC-15 팝오버 콘텐츠 수명 (T-07): 단위 = 처음 콘텐츠 없음 · 부착 시 팩토리 1회 · 크기 320×360 · 자기 팝오버 didClose → 콘텐츠 nil + 닫힘 훅 1회 · 다른 팝오버 알림 무시 · 재부착 = 새 인스턴스 · 닫힘 훅이 VM 되돌리기 토스트 해제. 실측 (게이트 ②) = 닫힌 상태 장중 10 s `sample` 에서 `WatchlistRowView.body` 0회.
+- [ ] AC-15 팝오버 콘텐츠 수명 (T-07): 단위 = 처음 콘텐츠 없음 · 부착 시 팩토리 1회 · 크기 320×360 · 자기 팝오버 didClose → 콘텐츠 nil + 닫힘 훅 1회 · 다른 팝오버 알림 무시 · 재부착 = 새 인스턴스 · 닫힘 훅이 VM 되돌리기 토스트 해제 · didClose 시점에 보이면 (재열림) 콘텐츠 유지 + 훅 1회 · 그 뒤 보이지 않는 didClose 에서 분리. 실측 (게이트 ②) = 닫힌 상태 장중 10 s `sample` 에서 `WatchlistRowView.body` 0회.
 
 ## 작업 분해
 - T-01 KISWebSocketClient 재작성 (seam · 정책 · 단일 루프) · 메인 (동시성 판단 밀집 · 이 결함 부류 자체).
@@ -84,6 +85,7 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - T-05 테스트: PMCore `KISReconnectPolicyTests` · `KISWebSocketClientTests` (AC-01–07) · `KISWebSocketIntegrationTests` (AC-08) · `ThrottleQueueTests` (AC-12) · `QuoteServiceRealtimeTests` (AC-09) · AppTests `WatchlistViewModelRealtimeTests` (AC-10) · GPT-6.2-sol 위임 (발주문 `versions/ws-reconnect-loop/orders/`).
 - T-06 문서: CHANGELOG Unreleased fix 2줄 · `docs/architecture.md:116` KISWebSocketClient 설명 · :164 Event 계약 (`.gaveUp`) · 메인.
 - T-07 팝오버 닫힘 동안 패널 분리 (`PopoverContentHost` · StatusBarController 배선 · AppTests) · GPT-6.2-sol 위임 (`orders/T-07-popover.md`) · CHANGELOG fix 1줄은 메인.
+- T-07b 재열림 중 didClose: 분리만 생략 · 훅은 항상 · `isShown` 주입 seam + AppTests · GPT-6.2-sol 위임 (`orders/T-07b-popover.md`).
 
 ## 검사 · QA
 - Q-1 r1 (2026-12-07 · `qa/q1-verdict.md`): FAIL · F-01–07. 수정 = F-02 · F-03 · F-04 · F-05 (제품) + F-06 (T-05b 테스트 보강). F-01 = 계약 문언 정정 + Follow-up. F-07 = 변경 없음 (SECTION/MARK 영어 표제는 repo 기존 관례 `git show main:Sources/PMCore/Network/KISWebSocketClient.swift` · 생성자는 기본 인자로 기존 호출 호환). r2 범위 = F-01–07 과 영향 범위만.
@@ -96,6 +98,7 @@ resume: T-07 (팝오버 닫힘 동안 패널 분리) GPT-6.2-sol 위임 → 메�
 - 게이트 ② (사용자 · 장중): AC-14 · 메인이 pid 기준 `nettop -n -m tcp -p PID` · `ps` · `footprint` 수집.
 - 게이트 ② 1차 (2026-12-08 · Debug 빌드 pid 26726 · 09:35–15:45): 루프 재발 없음 (CPU 팝오버 직후 20% → 0% · footprint 146MB → 40MB 안정). 사용자 «시세 정상 · 배너 없음». 그러나 nettop에 `:21000` 흐름이 한 번도 안 잡힘 (09:54 REST 9443 흐름만 · 이후 무활동) → 실시간 연결 미확인, AC-14 보류. `lsof`·`netstat`은 이 앱의 소켓을 못 봄 (REST 흐름 존재 중 0 표시) · 측정은 nettop으로 한다. 원 진단의 «소켓 0»도 같은 착시일 수 있음.
 - 게이트 ② 2차 (2026-12-14 · 장중): Debug pid 26726 (6일 연속) = `:21000` Established 1 · 수신 증가 · footprint 57–62MB · 14:40:53–56 새로고침 연타 (로그 sendAction) 뒤 옛 연결 cancel → 새 연결 1 (C483 → C491) · 동시 Established ≤ 1. CPU 5분 6.33% · 1분 7.87% (팝오버 닫힘 확인 = CGWindowList onscreen false). Release (c646242 · pid 38010 · 14:50:38–14:58) = 팝오버 닫힘 7분 CPU **8.78%** (max 19.2%) · `:21000` 1개 유지 · footprint 39–44MB (14:55 순간 144MB 1회 · 추세 없음). 원인 = 닫힌 팝오버의 SwiftUI 갱신 (sample) → AC-14 FAIL (CPU) · T-07 · AC-15. 새로고침 10회 연타는 Release 에서 미수행 (재계측 때 포함). 연타 중 REST 32건이 3갈래 동시 발사 = ThrottleQueue 재진입 Follow-up 실관측.
+- Q-1 r5 (2026-12-14 · `qa/q1-r5-verdict.md`): FAIL · AC-15 단위 7건 · red 2종 · 배선 · 정상 닫힘 · 영향 여정 PASS. FAIL = 메인 리뷰 수정 (`isShown` 가드) 이 재열림 중 didClose 에서 닫힘 훅 (토스트 해제) 까지 건너뜀 → T-07b. 재열림 시 기존 패널 재사용 (로컬 상태 유지) 은 확정안에 명시. r6 범위 = 이 분기와 영향 범위만.
 
 ## /ship (GO 별도)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
