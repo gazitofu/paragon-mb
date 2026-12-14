@@ -3,11 +3,13 @@ import SwiftUI
 
 /// 메뉴바 셸(K9). `NSStatusItem` + `NSPopover`(`.transient`)를 소유하고
 /// 좌클릭=팝오버 토글 / 우클릭=컨텍스트 메뉴(설정·종료)로 분기한다.
-/// 팝오버 콘텐츠는 `NSHostingController`로 SwiftUI 패널(PanelRootView)을 호스팅한다.
+/// 팝오버가 보이는 동안만 `NSHostingController`로 SwiftUI 패널(PanelRootView)을 호스팅한다.
+/// 닫히면 콘텐츠를 분리해 시세 틱으로 인한 패널 렌더링을 막는다.
 @MainActor
 final class StatusBarController {
     private let statusItem: NSStatusItem
     private let popover: NSPopover
+    private let contentHost: PopoverContentHost
     private let viewModel: WatchlistViewModel   // 조립 루트 주입
     private var hasStarted = false              // 첫 팝오버 열림 시 1회 viewModel.start() 가드
     private let loginItem = LoginItemController()  // 로그인 시 자동 실행 토글(SMAppService)
@@ -18,8 +20,16 @@ final class StatusBarController {
 
         popover = NSPopover()
         popover.behavior = .transient                                   // 바깥 클릭 시 자동 닫힘
-        popover.contentSize = NSSize(width: 320, height: 360)           // 권장 폭 320pt (design §팝오버 크기)
-        popover.contentViewController = NSHostingController(rootView: PanelRootView(viewModel: viewModel))
+        contentHost = PopoverContentHost(
+            popover: popover,
+            contentSize: NSSize(width: 320, height: 360),
+            makeContent: { [viewModel] in
+                NSHostingController(rootView: PanelRootView(viewModel: viewModel))
+            },
+            onDidClose: { [weak viewModel] in
+                viewModel?.dismissUndoToast()
+            }
+        )
 
         if let button = statusItem.button {
             let icon = Self.gemIcon()
@@ -81,6 +91,7 @@ final class StatusBarController {
                 viewModel.start()                  // 첫 열림 시 실시간 파이프라인 부트스트랩(P0)
             }
             NSApp.activate(ignoringOtherApps: true)
+            contentHost.attach()
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         }
     }
