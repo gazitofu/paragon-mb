@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: 게이트 ② 재계측 = 2026-12-15 장중 · Release 빌드 (HEAD) 실행 · 계측 스크립트 대기 (첫 `:21000` 흐름부터 9분 자동) · 사용자 = 아이콘 클릭 → 새로고침 10회 → 바깥 클릭으로 닫고 5분+ · AC-14 · AC-15 실측 통과 시 /ship 바로 진행 (사용자 2026-12-07 조건부 GO)
+resume: 게이트 ② 3차 (2026-12-15) = AC-14 CPU · footprint · 정상 소켓 · AC-15 장중 sample 실측 통과 (판정 대기) · 남은 실측 = 새로고침 10회 연타 뒤 소켓 ≤ 1 (사용자 · 장중 · 계측 g2f 자동 포착) · 포착 뒤 GPT-6.2-sol 런타임 판정 → AC-14 · AC-15 체크 → built → /release (사용자 2026-12-07 조건부 GO · 원격 push 별도)
 ---
 
 ## 근거
@@ -100,6 +100,7 @@ resume: 게이트 ② 재계측 = 2026-12-15 장중 · Release 빌드 (HEAD) 실
 - 게이트 ② 2차 (2026-12-14 · 장중): Debug pid 26726 (6일 연속) = `:21000` Established 1 · 수신 증가 · footprint 57–62MB · 14:40:53–56 새로고침 연타 (로그 sendAction) 뒤 옛 연결 cancel → 새 연결 1 (C483 → C491) · 동시 Established ≤ 1. CPU 5분 6.33% · 1분 7.87% (팝오버 닫힘 확인 = CGWindowList onscreen false). Release (c646242 · pid 38010 · 14:50:38–14:58) = 팝오버 닫힘 7분 CPU **8.78%** (max 19.2%) · `:21000` 1개 유지 · footprint 39–44MB (14:55 순간 144MB 1회 · 추세 없음). 원인 = 닫힌 팝오버의 SwiftUI 갱신 (sample) → AC-14 FAIL (CPU) · T-07 · AC-15. 새로고침 10회 연타는 Release 에서 미수행 (재계측 때 포함). 연타 중 REST 32건이 3갈래 동시 발사 = ThrottleQueue 재진입 Follow-up 실관측.
 - Q-1 r5 (2026-12-14 · `qa/q1-r5-verdict.md`): FAIL · AC-15 단위 7건 · red 2종 · 배선 · 정상 닫힘 · 영향 여정 PASS. FAIL = 메인 리뷰 수정 (`isShown` 가드) 이 재열림 중 didClose 에서 닫힘 훅 (토스트 해제) 까지 건너뜀 → T-07b. 재열림 시 기존 패널 재사용 (로컬 상태 유지) 은 확정안에 명시. r6 범위 = 이 분기와 영향 범위만.
 - Q-1 r6 (2026-12-14 · `qa/q1-r6-verdict.md`): **PASS** · r5 FAIL 축 · 영향 범위. 실행 증거 `qa/evidence/r6/` (AppTests 38/0 · red 2종 08–10 실패). PMCore 변경 0 (r4 증거 유효). 남은 미검증 = AC-14 런타임 · AC-15 장중 `sample` (게이트 ②).
+- 게이트 ② 3차 (2026-12-15 · Release 247dda1 · pid 57594 · 증거 `qa/evidence/g2e/` · 수정 전 기준 `qa/evidence/g2c/`): 09:21:02 맥 깨어남 → 09:21:17 네트워크 복구 → 09:21:24 `:21000` 자동 재수립 (클릭 없음 · NWPath 복구 경로 실관측). 09:22:05 아이콘 클릭 · 09:22:08 새로고침 약 1회 (sendAction 9줄 · 12-14 보정 1회 ≈ 6줄) → WS 52358 → 52362 교체 · 팝오버는 09:22:14 전 닫힘. 닫힘 8.8분 (09:22:28–09:31:17) CPU 평균 **0.34%** (max 2.9% · n=241 · 수정 전 8.78%) · `:21000` Established 54/54 샘플 정확히 1 · footprint 42–43MB (09:22:24 순간 163MB 1회 · 10 s 뒤 47MB · 수정 전에도 같은 꼴 144MB). 열림 참고치 = 09:22:05–26 CPU 3.2–18.3% (열기 + 새로고침 REST). 닫힌 상태 10 s sample `WatchlistRowView.body` 0 · `NSHostingView.layout` 0 (수정 전 같은 검사 14 · 13 → 검출기 유효). 새로고침 10회 연타는 미수행 (약 1회) → AC-14 해당 항목만 미검증 · 보강 계측 g2f (새 WS 포트 등장 시 0.6 s 간격 nettop · sendAction ≥ 30 세션 뒤 닫힘 5분 · sample).
 
 ## /ship (GO 별도)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).

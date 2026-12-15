@@ -1,0 +1,43 @@
+# g2c-sample.txt (Release c646242 · 팝오버 닫힘 · 2026-12-14 14:58 · 10 s) 에서 패널 렌더 심볼 hit 줄 (원본 1.1MB 는 scratchpad)
+WatchlistRowView.body hits: 14
+NSHostingView.layout hits: 13
+647:    + !                       : | + !   :     | + ! :   |   + !                 :           |   +     170 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+648:    + !                       : | + !   :     | + ! :   |   + !                 :           |   +       166 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+652:    + !                       : | + !   :     | + ! :   |   + !                 :           |   +       ! :     162 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+1205:    + !                       : | + !   :     | + ! :   |   + !                 :           |   +       2 NSHostingView.layout()  (in SwiftUI) + 656  [0x1a84f9f78]
+1221:    + !                       : | + !   :     | + ! :   |   + !                 :           |   +       1 NSHostingView.layout()  (in SwiftUI) + 220  [0x1a84f9dc4]
+1968:    + !                       : | + !   :   | +   !   : | + !         :       |     +     !   :     118 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+1969:    + !                       : | + !   :   | +   !   : | + !         :       |     +     !   :       114 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+1973:    + !                       : | + !   :   | +   !   : | + !         :       |     +     !   :       | +     113 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+2371:    + !                       : | + !   :   | +   !   : | + !         :       |     +     !   :       3 NSHostingView.layout()  (in SwiftUI) + 656  [0x1a84f9f78]
+2579:    + !                       : | + !   :   | +     !                                                 20 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+2580:    + !                       : | + !   :   | +     !                                                   19 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+2584:    + !                       : | + !   :   | +     !                                                   :       19 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+2713:    + !                       : | + !   :   | +     !                                                   1 NSHostingView.layout()  (in SwiftUI) + 540  [0x1a84f9f04]
+3035:    + !                       : | + !   :         |     + ! : | + !   : | 15 WatchlistRowView.body.getter  (in PARAGON-MB) + 368  [0x104973674]  WatchlistRowView.swift:18
+3036:    + !                       : | + !   :         |     + ! : | + !   : | + 6 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2324  [0x104974550]  WatchlistRowView.swift:38
+3075:    + !                       : | + !   :         |     + ! : | + !   : | + 5 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2336  [0x10497455c]  WatchlistRowView.swift:39
+3117:    + !                       : | + !   :         |     + ! : | + !   : | + 2 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2316  [0x104974548]  WatchlistRowView.swift:37
+3133:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 3060  [0x104974830]  WatchlistRowView.swift:0
+3138:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 784  [0x104973f4c]  WatchlistRowView.swift:24
+3141:    + !                       : | + !   :         |     + ! : | + !   : | 6 WatchlistRowView.body.getter  (in PARAGON-MB) + 1476  [0x104973ac8]  WatchlistRowView.swift:51
+3180:    + !                       : | + !   :         |     + ! : | + !   : | 3 WatchlistRowView.body.getter  (in PARAGON-MB) + 1736  [0x104973bcc]  WatchlistRowView.swift:52
+3208:    + !                       : | + !   :         |     + ! : | + !   : | 2 WatchlistRowView.body.getter  (in PARAGON-MB) + 1580  [0x104973b30]  /<compiler-generated>:0
+3226:    + !                       : | + !   :         |     + ! : | + !   : | 2 WatchlistRowView.body.getter  (in PARAGON-MB) + 1424  [0x104973a94]  WatchlistRowView.swift:50
+3235:    + !                       : | + !   :         |     + ! : | + !   : | 1 WatchlistRowView.body.getter  (in PARAGON-MB) + 1468  [0x104973ac0]  /<compiler-generated>:0
+3251:    + !                       : | + !   :         |     + ! : | + !   : | 1 WatchlistRowView.body.getter  (in PARAGON-MB) + 724  [0x1049737d8]  WatchlistRowView.swift:44
+3259:    + !                       : | + !   :         |     + ! : | + !   : | 1 WatchlistRowView.body.getter  (in PARAGON-MB) + 1188  [0x1049739a8]  WatchlistRowView.swift:48
+3263:    + !                       : | + !   :         |     + ! : | + !   : | 1 WatchlistRowView.body.getter  (in PARAGON-MB) + 1560  [0x104973b1c]  WatchlistRowView.swift:51
+3272:    + !                       : | + !   :         |     + ! : | + !   : 8 MarketStatusHeader.body.getter  (in PARAGON-MB) + 164  [0x10496b330]  MarketStatusHeader.swift:12
+3273:    + !                       : | + !   :         |     + ! : | + !   : | 6 closure #1 in MarketStatusHeader.body.getter  (in PARAGON-MB) + 200  [0x10496b5a4]  MarketStatusHeader.swift:13
+3274:    + !                       : | + !   :         |     + ! : | + !   : | + 2 closure #1 in MarketStatusHeader.headerRow.getter  (in PARAGON-MB) + 944  [0x10496bc80]  MarketStatusHeader.swift:31
+3275:    + !                       : | + !   :         |     + ! : | + !   : | + ! 2 MarketStatusHeader.statusText.getter  (in PARAGON-MB) + 540  [0x10496c3e0]  MarketStatusHeader.swift:87
+3288:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in MarketStatusHeader.headerRow.getter  (in PARAGON-MB) + 1876  [0x10496c024]  MarketStatusHeader.swift:0
+3292:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in MarketStatusHeader.headerRow.getter  (in PARAGON-MB) + 1424  [0x10496be60]  MarketStatusHeader.swift:36
+3297:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in MarketStatusHeader.headerRow.getter  (in PARAGON-MB) + 1480  [0x10496be98]  MarketStatusHeader.swift:37
+3298:    + !                       : | + !   :         |     + ! : | + !   : | + ! 1 MarketStatusHeader.activeBadge.getter  (in PARAGON-MB) + 76  [0x10496c4d0]  MarketStatusHeader.swift:98
+3306:    + !                       : | + !   :         |     + ! : | + !   : | + 1 closure #1 in MarketStatusHeader.headerRow.getter  (in PARAGON-MB) + 1588  [0x10496bf04]  MarketStatusHeader.swift:41
+3307:    + !                       : | + !   :         |     + ! : | + !   : | +   1 MarketStatusHeader.refreshButton.getter  (in PARAGON-MB) + 660  [0x10496c83c]  MarketStatusHeader.swift:65
+3309:    + !                       : | + !   :         |     + ! : | + !   : | 2 closure #1 in MarketStatusHeader.body.getter  (in PARAGON-MB) + 412  [0x10496b678]  MarketStatusHeader.swift:14
+3310:    + !                       : | + !   :         |     + ! : | + !   : |   1 MarketStatusHeader.activeBanner.getter  (in PARAGON-MB) + 80  [0x10496b7f0]  MarketStatusHeader.swift:105
+3319:    + !                       : | + !   :         |     + ! : | + !   : |   1 MarketStatusHeader.activeBanner.getter  (in PARAGON-MB) + 252  [0x10496b89c]  MarketStatusHeader.swift:105

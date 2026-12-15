@@ -1,0 +1,5 @@
+ws_first_seen 14:50:38
+cpu_avg_7m 8.78% n=210 max 19.2%
+max_established_21000_per_sample 1
+distinct_21000_flows 1
+end 14:58:01
