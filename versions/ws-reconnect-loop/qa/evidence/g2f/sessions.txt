@@ -1,0 +1,2 @@
+session 2026-12-15 09:51:14 – 2026-12-15 09:51:44 sendAction=16 ws_ports_seen=2 max_est21000=1 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2f/s-095114
+session 2026-12-15 13:53:28 – 2026-12-15 13:53:58 sendAction=7 ws_ports_seen=1 max_est21000=1 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2f/s-135328
