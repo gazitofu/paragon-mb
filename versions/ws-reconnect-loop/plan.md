@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: building  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: 게이트 ② 4차 = 2026-12-16 장중 · Release 247dda1 (pid 57594) 그대로 · 계측 g2g 대기 (09:00부터 · 팝오버 열림 또는 새 WS 포트로 세션 시작 · sendAction ≥ 30 세션 뒤 닫힘 5분 · 닫힌 것 확인 뒤 sample) · 사용자 = 아이콘 클릭 → 새로고침 10회 → 바깥 클릭으로 닫기 · 포착 뒤 GPT-6.2-sol 런타임 판정 (g2e · g2f · g2g) → AC-14 · AC-15 체크 → built → /release (사용자 2026-12-07 조건부 GO · 원격 push 별도)
+resume: 게이트 ② 5차 = 2026-12-17 장중 · Release 247dda1 (pid 57594) 그대로 · 계측 g2h 대기 (09:05부터 · A = 고친 감지기로 닫힘 60 s+ 확인 뒤 5분 CPU + sample · 사용자 조작 불필요 · B = 연타 세션 포착) · 10회 연타 조항은 사용자 판단 대기 (직접 수행 또는 실사용 증거로 갈음) · 그 뒤 GPT-6.2-sol 런타임 판정 → AC-14 · AC-15 체크 → built → /release (사용자 2026-12-07 조건부 GO · 원격 push 별도)
 ---
 
 ## 근거
@@ -102,6 +102,7 @@ resume: 게이트 ② 4차 = 2026-12-16 장중 · Release 247dda1 (pid 57594) �
 - Q-1 r6 (2026-12-14 · `qa/q1-r6-verdict.md`): **PASS** · r5 FAIL 축 · 영향 범위. 실행 증거 `qa/evidence/r6/` (AppTests 38/0 · red 2종 08–10 실패). PMCore 변경 0 (r4 증거 유효). 남은 미검증 = AC-14 런타임 · AC-15 장중 `sample` (게이트 ②).
 - 게이트 ② 3차 (2026-12-15 · Release 247dda1 · pid 57594 · 증거 `qa/evidence/g2e/` · 수정 전 기준 `qa/evidence/g2c/`): 09:21:02 맥 깨어남 → 09:21:17 네트워크 복구 → 09:21:24 `:21000` 자동 재수립 (클릭 없음 · NWPath 복구 경로 실관측). 09:22:05 아이콘 클릭 · 09:22:08 새로고침 약 1회 (sendAction 9줄 · 12-14 보정 1회 ≈ 6줄) → WS 52358 → 52362 교체 · 팝오버는 09:22:14 전 닫힘. 닫힘 8.8분 (09:22:28–09:31:17) CPU 평균 **0.34%** (max 2.9% · n=241 · 수정 전 8.78%) · `:21000` Established 54/54 샘플 정확히 1 · footprint 42–43MB (09:22:24 순간 163MB 1회 · 10 s 뒤 47MB · 수정 전에도 같은 꼴 144MB). 열림 참고치 = 09:22:05–26 CPU 3.2–18.3% (열기 + 새로고침 REST). 닫힌 상태 10 s sample `WatchlistRowView.body` 0 · `NSHostingView.layout` 0 (수정 전 같은 검사 14 · 13 → 검출기 유효). 새로고침 10회 연타는 미수행 (약 1회) → AC-14 해당 항목만 미검증 · 보강 계측 g2f (새 WS 포트 등장 시 0.6 s 간격 nettop · sendAction ≥ 30 세션 뒤 닫힘 5분 · sample).
 - 게이트 ② 3차 보강 (2026-12-15 · `qa/evidence/g2f/`): 연타 세션 미포착 (15:30 종료). 09:51 세션 = 새로고침 약 2–3회 · WS 52362 → 52480 교체 · 동시 Established 최대 1 (48 샘플) · 13:53 세션 = 약 1회 · 최대 1 (50 샘플). **감지기 결함**: `winlist` 는 화면에 있는 창을 `onscreen=1` 로 찍는데 계측 스크립트는 `onscreen=true` 를 셌다 → g2c · g2e · g2f 의 `popover_open` · `pop` 계수는 항상 0 (무효). 원시 출력 `onscreen=false` 를 직접 본 수동 확인만 유효. g2e 닫힘 근거 재구성 = 09:22:05 이후 09:51:03 까지 상태 항목 클릭 0건 (로그 `trackMouse`) · 09:35 원시 출력 `layer=25 onscreen=false` (닫힘) · CPU 가 09:22:28 부터 유휴 (콘텐츠 부착 상태 비용 8.78% 와 대비). 닫힌 시각 직접 증거는 없음 → 4차에서 고친 감지기로 직접 확인. g2c 의 «닫힘» 도 같은 감지기 근거라 무효이나 수정 전 코드는 열림 · 닫힘과 무관하게 콘텐츠가 붙어 있어 8.78% = 부착 상태 비용으로는 유효.
+- 게이트 ② 4차 (2026-12-16 · `qa/evidence/g2g/` · 고친 감지기): 연타 세션 미포착 (15:30 종료). 실사용 세션 10개 (아이콘 클릭 9 · 새로고침 0–약 4회/세션 · 10:21 세션 sendAction 25 = 약 4회) 전부 `:21000` 동시 Established 최대 1. 감지기 유효 확인 = 클릭 있는 9 세션 모두 `pop=1` 표본 (열림 8–24 s) · 닫힌 뒤 `pop=0`. 닫힘 5분 CPU · sample 은 연타 세션 뒤에만 돌게 짜여 있어 미측정 → 5차 g2h 에서 사용자 조작 없이 측정.
 
 ## /ship (GO 별도)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
