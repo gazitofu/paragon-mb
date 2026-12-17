@@ -4,7 +4,7 @@ branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
 status: released  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-released_at: 2026-12-17 (main c13c010 · 태그 v0.1.1 · dist/PARAGON-v0.1.1.dmg · /Applications 교체 설치 · 원격 push 미실행 · 로그인 항목 재등록 = 사용자 판단)
+released_at: 2026-12-17 (main d8ec8f2 · 태그 v0.1.1 · origin push · dist/PARAGON-v0.1.1.dmg · /Applications 교체 설치 · 로그인 항목 재등록 = 사용자 직접 · 공개 push 전 작성자 · 로그 실명 가림 재작성 → 이 문서의 해시는 재작성 전 값 · 대응표 sha-map.txt)
 ---
 
 ## 근거

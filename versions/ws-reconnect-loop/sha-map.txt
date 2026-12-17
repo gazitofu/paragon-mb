@@ -1,0 +1,52 @@
+# 공개 push 전 재작성 (2026-12-17) · 옛 해시 -> 새 해시
+# 사유: 작성자 실명·개인 이메일 → Gazitofu <noreply> · 테스트 로그 서명 인증서 실명 → REDACTED (내용 변경은 그 40줄뿐).
+# 이 유닛 문서 (plan · 발주 · 판정문 · 증거) 의 해시는 재작성 전 값이다. 측정 대상 바이너리 = 옛 247dda1 = 새 452d856 (코드 트리 동일).
+bd9bee5 -> 163566e  chore(qa): Q-1 r2 실행 증거 — swift test 101/0 · 반복 3회 27/0 · AppTests 26/0
+abdb803 -> b3ec785  chore(qa): Q-1 r3 실행 증거 — swift test 104/0 · 반복 3회 30/0 · AppTests 28/0
+643d1bb -> 7ae1493  chore(qa): Q-1 r4 실행 증거 — swift test 104/0 · 반복 3회 30/0 · AppTests 28/0
+d8d8a05 -> efaea21  chore(qa): Q-1 실행 증거 — swift test 95/0 · 반복 3회 · AppTests 25/0 · 배너 스냅숏 2장
+8d7e03f -> fa2edcf  chore(release): v0.1.1 준비 · Q-1 r7 PASS · AC-14 · AC-15 · status built
+1cb7818 -> f910bd4  docs: CHANGELOG Unreleased 재연결 수정 3줄 · architecture KISWebSocketClient/QuoteService 현행화
+247dda1 -> 452d856  docs: Q-1 r6 PASS · CHANGELOG 팝오버 렌더링 fix · 게이트 ② 12-15 재계측
+6a85335 -> 5797917  docs(plan): AC-10 배너 증거를 스냅숏으로 + T-05 테스트 발주문
+0c54e70 -> 6f02409  docs(plan): Q-1 r1 FAIL 반영 — AC 보강·F-01 계약 문언·F-07 판정·Follow-ups + r1 판정문
+990fe92 -> 72c059d  docs(plan): Q-1 r2 FAIL 반영 — F-04 계약 해석·AC-06d·08·10·12 보강·«즉시» 문언 정정 + r2 판정문
+ab08058 -> 92f0459  docs(plan): Q-1 r3 FAIL(AC-08) 반영 — 방출 순간 기준 단정으로 AC-08 정정 + r3 판정문
+58aaea4 -> 28bcb09  docs(plan): Q-1 r4 PASS — AC-01–13 체크 · status built · 게이트 ② 대기 + r4 판정문
+79c4672 -> 558bf5e  docs(plan): Q-1 r5 FAIL (재열림 중 didClose 훅 누락) · T-07b 발주
+d41c5fe -> 02f215c  docs(plan): ws-reconnect-loop plan — 재연결 무한 루프 진단 근거·확정안·AC-01–14
+fb60592 -> 5f194e6  docs(plan): ws-reconnect-loop released (v0.1.1)
+c646242 -> d094e85  docs(plan): 게이트 ② 12-08 1차 결과 · WS 흐름 미관측으로 12-09 장중 이월 · 측정 lsof→nettop
+9b68232 -> 56e0775  docs(plan): 게이트 ② 2026-12-08 장중 · /ship 조건부 GO · 로그인 항목 제거 기록
+4f09990 -> f82f3eb  docs(plan): 게이트 ② 2차 FAIL (닫힌 팝오버 렌더링 CPU 8.78%) · T-07 · AC-15 · 발주문
+c047b74 -> 78b3632  docs(plan): 게이트 ② 3차 보강 (연타 미포착 · 팝오버 감지기 결함 정정) · 12-16 재무장
+a275150 -> 0dd4948  docs(plan): 게이트 ② 3차 실측 (닫힘 CPU 0.34% · sample 0회) · 연타 항목 보강 계측
+6ffbd29 -> 8e67853  docs(plan): 게이트 ② 4차 (연타 미포착 · 실사용 10세션 WS ≤ 1 · 감지기 유효) · 12-17 g2h
+457239b -> 004ea05  docs(qa): Q-1 QA 판정 발주문
+4a02bce -> 45e169d  docs(qa): Q-1 r2 재확인 발주문
+1405f8c -> 2915416  docs(qa): Q-1 r3 재확인 발주문
+1ad3eb5 -> 21bb47b  docs(qa): Q-1 r4 재확인 발주문
+beadb10 -> f1d700c  docs(qa): Q-1 r5 발주 (T-07 · AC-15 영향 범위)
+30e6e27 -> 9769ff5  docs(qa): T-05b 테스트 보강 발주문 (Q-1 r1 F-02–06)
+682fa5a -> 4f5b167  docs(qa): T-05c 테스트 보강 발주문 (Q-1 r2 F-02·04·05·AC-08)
+3406b88 -> 55df481  docs(qa): T-05d 테스트 보강 발주문 (Q-1 r3 AC-08)
+026437a -> 92a0217  docs(qa): 게이트 ② 5차 증거 (닫힘 직접 증거 · 연타 27회·85회) · Q-1 r7 런타임 판정 발주
+54aa92c -> b73341c  feat(ui): WS 재연결 정지 시 «실시간 연결 끊김 + 다시 시도» 배너
+694dc31 -> 84a058a  fix(app): 재열림 중 didClose 는 분리만 생략하고 닫힘 훅은 항상 1회 (Q-1 r5)
+a0c0143 -> 44f1a0a  fix(app): 팝오버 닫힘 동안 패널 SwiftUI 콘텐츠 분리 (닫힌 팝오버 시세 틱 렌더링 제거)
+1cb75c6 -> 65b8be8  fix(rest): ThrottleQueue sleep 뒤 취소 재확인 (Q-1 F-05)
+de3055b -> a43287a  fix(rest): ThrottleQueue 취소 전파 — 취소된 Task가 대기를 건너뛰고 통과하던 경로 제거
+24ada76 -> e2f8aed  fix(service): REST 대기 중 stop()·새 start()가 오면 옛 start()가 WS를 다시 열거나 닫지 않게 epoch 가드 (Q-1 F-03)
+2396324 -> f96fce2  fix(service): stop()이 이벤트 펌프를 취소해 AsyncStream이 영구 종료되던 결함 수정 + gaveUp 매핑·장 외 WS 해제
+b3dad31 -> cc6e673  fix(ui): 새로고침 직후(.loading) 재연결 정지에도 정지 배너 (Q-1 F-04)
+64b1f57 -> 097f10d  fix(ws): 구독 변경은 발급 전·송신마다 세대·연결 재확인 — 교체된 연결로 송신 0 (Q-1 F-02)
+1147e76 -> dfbcf35  fix(ws): 재연결 대기 지터를 상한 적용 뒤에 걸어 30초 구간에서도 흔들기 유지 (24–30초)
+c7e38f5 -> 7ba4d9f  fix(ws): 재연결을 connect당 단일 루프로 재작성 — 재귀·이중 체인·취소 시 대기 0 제거, 연속 실패 상한(.gaveUp)
+c13c010 -> d8ec8f2  Merge branch 'fix/ws-reconnect-loop' (v0.1.1)
+0ae3fd1 -> ee3e1e7  refactor(rest): ThrottleQueue sleep 주입 seam — sleep 완료 뒤 복귀 전 취소를 결정적으로 재현 (Q-1 r2 F-05)
+e16a139 -> f59ce3f  refactor(ui): 배너 선택을 MarketStatusHeader.bannerKind 로 분리 — 우선순위(인증 > 네트워크 > WS) 표 검사용 (Q-1 r2 F-04)
+a63d4ab -> 47e506c  refactor(ws): 이벤트 방출을 publish 단일 경로로 · 테스트 init 전용 onEmit 방출 관측 seam (Q-1 r3 AC-08)
+8f12d2e -> a0e0ac6  test: AC-08 방출 순간 관측 — gaveUp 방출 시 연결 생성 수 = 상한 · 마지막 연결 close 뒤 (조기 방출 red 확인)
+e1204d8 -> bedcbb8  test: Q-1 r1 보강 — 시도 교대·발급 기준 간격·대기 중 교체 50회·해제 후 무시도·구독 변경 교체·start/stop 경합·대기 중 취소·.loading 정지 (PMCore 101 · AppTests 26)
+9f357bc -> f58d420  test: Q-1 r2 보강 — 구독 변경 진입 전 교체·sleep 완료 뒤 취소·조기 정지 방출 검출·배너 우선순위 20행 표 (PMCore 104 · AppTests 28)
+d714f63 -> 6034dc9  test: 재연결 루프·실시간 재개·정지 배너 테스트 (AC-01–12, PMCore +21 · AppTests +5)
