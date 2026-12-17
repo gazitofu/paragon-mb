@@ -1,0 +1,24 @@
+# g2i sample.txt (원본 3.5MB · /private/tmp/claude-501/s/811489037231/scratchpad/g2i/sample.txt) · 팝오버 열림 상태 (pop_before=1 · pop_after=1) 에서 찍힘 → 열림 양성 대조
+WatchlistRowView.body hits: 27
+NSHostingView.layout hits: 15
+MarketStatusHeader hits: 35
+79:    + !           :   |       + ! : |       + ! :   |   + ! : |           +           !     :   |     100 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+80:    + !           :   |       + ! : |       + ! :   |   + ! : |           +           !     :   |       99 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+84:    + !           :   |       + ! : |       + ! :   |   + ! : |           +           !     :   |       + !     97 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+705:    + !           :   |       + ! : |       + ! :   |   + ! : |           +           !     :   |       + !     1 closure #1 in NSHostingView.layout()  (in SwiftUI) + 516  [0x1a84fa1a8]
+713:    + !           :   |       + ! : |       + ! :   |   + ! : |           +           !     :   |       1 NSHostingView.layout()  (in SwiftUI) + 656  [0x1a84f9f78]
+1210:    + !           :   |       + ! : |       + !   :   |   + !                             :         45 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+1211:    + !           :   |       + ! : |       + !   :   |   + !                             :           45 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+1215:    + !           :   |       + ! : |       + !   :   |   + !                             :                   45 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+1782:    + !           :   |       + ! : |         +     !   : | + !           :           |     +         63 @objc NSHostingView.layout()  (in SwiftUI) + 28  [0x1a84fa468]
+1783:    + !           :   |       + ! : |         +     !   : | + !           :           |     +           63 NSHostingView.layout()  (in SwiftUI) + 532  [0x1a84f9efc]
+1787:    + !           :   |       + ! : |         +     !   : | + !           :           |     +             !     62 closure #1 in NSHostingView.layout()  (in SwiftUI) + 484  [0x1a84fa188]
+2848:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : 49 WatchlistRowView.body.getter  (in PARAGON-MB) + 368  [0x10496c06c]  WatchlistRowView.swift:18
+2849:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : | 20 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2324  [0x10496cf48]  WatchlistRowView.swift:38
+2939:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : | 15 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2336  [0x10496cf54]  WatchlistRowView.swift:39
+2999:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : | 13 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2316  [0x10496cf40]  WatchlistRowView.swift:37
+3051:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : | 1 closure #1 in WatchlistRowView.body.getter  (in PARAGON-MB) + 2304  [0x10496cf34]  /<compiler-generated>:0
+3053:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : 12 WatchlistRowView.body.getter  (in PARAGON-MB) + 1476  [0x10496c4c0]  WatchlistRowView.swift:51
+3100:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : 8 WatchlistRowView.body.getter  (in PARAGON-MB) + 1560  [0x10496c514]  WatchlistRowView.swift:51
+3144:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : 8 WatchlistRowView.body.getter  (in PARAGON-MB) + 1736  [0x10496c5c4]  WatchlistRowView.swift:52
+3187:    + !           :   |       + ! :     | +       !     : | + ! : | + ! : 5 WatchlistRowView.body.getter  (in PARAGON-MB) + 1424  [0x10496c48c]  WatchlistRowView.swift:50

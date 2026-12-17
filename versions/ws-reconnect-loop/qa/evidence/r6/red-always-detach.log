@@ -1,0 +1,1213 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme PARAGON-MB -configuration Debug -derivedDataPath /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd test -destination platform=macOS "-only-testing:PARAGON-MBTests/PopoverContentHostTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PMCore: /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00006050-001A30C11AEB401C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00006050-001A30C11AEB401C, name:My Mac }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'PARAGON-MBTests' in project 'PARAGON-MB'
+        ➜ Explicit dependency on target 'PARAGON-MB' in project 'PARAGON-MB'
+    Target 'PARAGON-MB' in project 'PARAGON-MB'
+        ➜ Explicit dependency on target 'PMCore-product' in project 'PMCore'
+    Target 'PMCore-product' in project 'PMCore'
+        ➜ Explicit dependency on target 'PMCore' in project 'PMCore'
+    Target 'PMCore' in project 'PMCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: ebae61fed34b8651040dfe1e13bcb3be
+Build description path: /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/XCBuildData/ebae61fed34b8651040dfe1e13bcb3be.xcbuilddata
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/CompilationCache.noindex
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore.modulemap /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/Entitlements.plist (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    write-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/Entitlements.plist
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS
+
+SwiftDriver PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_always_detach -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ptrcheck-DL6MTPGX3IMPVX2LWMHSE9JTN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stddef-AJI6ZUXHYST9KI42Y3NS9J3M3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_AvailabilityInternal-GAP166IM0K39EYTRD6X7DSY9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ptrauth-2G2GYH8DPJB0PAKETJC0K0YS7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-ERPRGL4NVDZH8H9GE33FZN0AU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdbool-DWVHSZ44YJDFJNKG8W8SL1ZWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdarg-8SC0PJD71T5XIU7UIEPF56814.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/SwiftShims-DNZW6ZALWG6TPB2C0JQH9D5I1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_float-8U6J1I2L3VP3NHQT717U3Z4YR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation1-EATVNDV37RZCTYTMQT4EWZLUI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation2-BWBHRQ8GWTEUL2D8AWRPTXZ5V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_limits-TKRWUSB9G3GE5QDWOJ5Y7RY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdint-9FC2RATE3NQ93FTSZHN21OJ1V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/sys_types-E0K5CPW1NUCD8F8ROLNI0YZ23.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/string_h-2Q33CQO4TFJJE92EOIYRPXU07.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/libDER-8X00KRPUJ0IK4BHTA1EITGYQ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-5AJFRXAPCG6YNII2IMO0TKGST.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation3-6TCJTL1GCQGS1P6ZO4AUM1U62.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_inttypes-E35SYEI8H6RXQH2WQCC03JPSA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Darwin-4LWUN0OQP75950I4WD3HZ93D3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/libkern-EB0LYWGUSBYNJ1RBCU9PTT8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/MachO-3WN4GF6ZLMC6MJ74HB6GXNL20.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/launch-24ZB8S91CJOW4SGJUZ8IGR4RC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ObjectiveC-BJ7PUBYTTCSPZXZCQ4GHEG7J0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os_object-1PRI85NVTUTRM1FPFM9PKSVWJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os_workgroup-4HEBJ8FGQ2ADF8BV45448NO7W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Dispatch-NFC48QXH5PVW9QCWR0J7NU2E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreFoundation-4HMNF57TBVKICYSL41Y42UO3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/dnssd-CE0A3MQ9LD0QF5P8PSDROLJ7Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/XPC-CR5LESJOUJ2JM5CDIFJRCT6NX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os-DWM7QTOGU1POWBFPLT9176D7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/IOKit-CC2K42YQ2GOE3FXZHUABGX5W7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CFNetwork-BWM0AMABCRZWAXLZ0SZZ5TWSS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Security-EBFXKS9EOD3HQ1UDS24O1BXST.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/DiskArbitration-9C2Q5OYH18Q4UEWGFC54VOD99.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreServices-4T8XVYL374F8ULY7GWNEUW3JK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Foundation-9TZS5FT398YCWO6V2C3OY728N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Network-2XQ2OF47X85J2RDRGB4AIU7Y4.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PMCore (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ WatchlistStore.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Store/WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Store/WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile WatchlistStore.swift
+
+SwiftCompile normal arm64 Compiling\ KISRESTClient.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISRESTClient.swift
+
+SwiftCompile normal arm64 Compiling\ KISWebSocketClient.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISWebSocketClient.swift
+
+SwiftCompile normal arm64 Compiling\ QuoteService.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Service/QuoteService.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Service/QuoteService.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile QuoteService.swift
+
+SwiftCompile normal arm64 Compiling\ Quote.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Quote.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Quote.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Quote.swift
+
+SwiftCompile normal arm64 Compiling\ Symbol.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Symbol.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Symbol.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Symbol.swift
+
+SwiftCompile normal arm64 Compiling\ KISQuoteParser.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISQuoteParser.swift
+
+SwiftCompile normal arm64 Compiling\ PriceDirection.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile PriceDirection.swift
+
+SwiftCompile normal arm64 Compiling\ Policy.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Policy.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/Policy.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Policy.swift
+
+SwiftCompile normal arm64 Compiling\ MarketStatus.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile MarketStatus.swift
+
+SwiftCompile normal arm64 Compiling\ MarketClock.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/MarketClock.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Domain/MarketClock.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile MarketClock.swift
+
+SwiftCompile normal arm64 Compiling\ TokenManager.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Auth/TokenManager.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Auth/TokenManager.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile TokenManager.swift
+
+SwiftCompile normal arm64 Compiling\ NetworkPathReachability.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile NetworkPathReachability.swift
+
+SwiftCompile normal arm64 Compiling\ KISEnvironment.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Network/KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISEnvironment.swift
+
+SwiftCompile normal arm64 Compiling\ KeychainStore.swift /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Auth/KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Sources/PMCore/Auth/KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KeychainStore.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PMCore (in target 'PMCore' from project 'PMCore')
+
+SwiftDriver\ Compilation\ Requirements PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_always_detach -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore-Swift.h /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore-Swift.h
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftdoc (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.abi.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftsourceinfo (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+ProcessProductPackaging "" /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent
+
+ProcessProductPackagingDER /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent.der (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /usr/bin/derq query -f xml -i /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent.der --raw
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned
+
+MkDir /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /bin/mkdir -p /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Assets.xcassets --compile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies --output-partial-info-plist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx --bundle-identifier kr.co.paragon.paragon-mb --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Assets.xcassets --compile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned/AppIcon.icns
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-linkAssetCatalog --thinned /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned --thinned-dependencies /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_unthinned --output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --plist-output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources/AppIcon.icns (in target 'PARAGON-MB' from project 'PARAGON-MB')
+note: Emplaced /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources/Assets.car (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/SwiftShims-5MG073L35RWFJYGP83WHSBJ9C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ptrauth-3571TFLOI8O9LGINTJMRFYVT8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ptrcheck-BGPXWPNV0MJYBZDQJER9BNM77.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-A10C0CJMY6JEQ2LWV2TJPSE93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_AvailabilityInternal-5HS3K3R3IEEIVW5IQZWMNIGRU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdbool-EMFFWUSWJNFMDTEBPTGVGAMM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-89KRZPSTEFAH1DW4CNEOP6IJZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stddef-9HT91VLO7AWWDFY46E1MA6YQZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_float-BJZ2U9D2B3X97RNLPI6X0NWMS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdarg-A1ZRHA5KRT7Q4G4UYW5ISSYCM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation1-EYASO0QNVGYXNK1PWOZ3KMV9G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation2-4KRU6B13ZNNOWXPDSWIW94GIY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_limits-DU1N4TJQ77YUOHJAXZSRLPMKK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/sys_types-7GNJFBM4IZLBALQZJYKJV72R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_tgmath-3ZQ162VPLOSJ93O3IP2OISHJO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/string_h-B7DHNWLHT0YKJKJ1LL7EWFGET.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdint-9MWDGAHF7U0F5XL57ZEXAEW9B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-4A0OE23CIA3LB17U2B21AUJKM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/libDER-7QGBKV44EWGY2G9ZJ7PAVJPA9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation3-72WZMWKA6JUMSO24JTC3QZ8KG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-CLDVOJKI1LH1KYS7LRYH5UHOA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_inttypes-398UJ6LE8U1C0QJ5SER9JQX51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Darwin-84EC1RGDZA2MQOUNMGQLL2TVH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/simd-92T9718FFFM2YC88JXBP4JAU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CUPS-5O4EPXZIHU25WJZ8CUJ6EHX9P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/libkern-9BSI48KC5C2IC0XRA5OCV14MY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/launch-84P8X5WO0LHHUP3K0O7Q9F4ZU.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/MachO-55NYB92WPMQ60VYEWUTZVRE4I.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Quote.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Policy.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketClock.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TokenManager.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Symbol.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Spatial-AAED9ZR20DTJX2WQI79JF8LD2.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling QuoteService.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ObjectiveC-5943V5MQOPB28NYOUMWO11M4A.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriver\ Compilation PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_always_detach -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.o normal (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.o
+
+ExtractAppIntentsMetadata (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PMCore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier red-always-detach.PMCore --output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.appintents --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PMCore.o --dependency-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_dependency_info.dat --stringsdata-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList --metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:19:53.408 appintentsmetadataprocessor[55757:72374048] Starting App Intents metadata extraction
+2026-12-14 15:19:53.452 appintentsmetadataprocessor[55757:72374048] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os_object-DFH0UACYLW0Q9CL9K4968LA8V.pcm
+
+Ld /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -install_name @rpath/PARAGON-MB.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib
+
+ProcessInfoPlistFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Info.plist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Info.plist (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-infoPlistUtility /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os_workgroup-1W7C1V3IWG1ACCRCFNUUZUIY0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Dispatch-6SGH4WWSWAN7L381F412H0UA6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreFoundation-8EFROI625GZNT74EXXWK63UPW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/dnssd-6CA6R6T8YAEBX93XLMOAL4R6J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/XPC-BS5A6TN21NGKZ9GCMLZUZH61C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/os-6JK1M5HU9YOJ8T93BUISPFD1Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Security-EU8B7BBGLJ020CRKHZ14S47SF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CFNetwork-LDB7K3UB8OQ8ZZL932HMXV9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreAudioTypes-A5GZLVW72RZ0N8GUIP3C6WZWH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ColorSync-7E5JQWV45KNA2TT2UZV4ZSG2E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/IOKit-ADJ22VWWZD791WXA4HEC4YH5H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/DiskArbitration-8246SW67WYFXRURNSXWSM56U4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreGraphics-C7MN8GIH3WVNTSJ7TIFRLXYA0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreServices-7QKU2HYU5QJB9C86GBHLWLEEF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ImageIO-8YXK04RC3L9X07YKHC8E7ZV5O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreText-14KMOLSFVUWE4AGOO1VUOJOJB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Foundation-EWMR2VDJTRWN2OX2TWOVCHXF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ServiceManagement-BUFPCLGCRY1OBH7POENHWME5L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/ApplicationServices-AIIKJMTWCAXQ5IX43FEN7L4DO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Network-2NJ48THEVH52ZPJSWLS0LT6SE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreData-AHO1ELOH5QQS6FIEKIAE9QF40.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Symbols-EJ29DRRYXG6GL3PMZZNS1J596.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/OSLog-1KTYUBSMD03HC28UKTEKWNB84.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreAudio-4P1VQVCIVDCMCP8QO5H1JCKHL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreTransferable-6PCVCCG3GIFHM9L2PW0IM4CJL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Accessibility-6PG9ZRHP51VY2ZXKRMTL1QYGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-DVZ9QUP4WRHT03I8GR3337A3T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/DataDetection-KRWLOPQIEKA1B21UAKSVNBWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/IOSurface-4499PM7A70WG2UYO76A6UBNCO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/Metal-B1SB7C1VUALFGLDDZPE1JWKCK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/OpenGL-DSAG8IODSJKHH8AGSSQLLDFDE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreVideo-CQ6SOUK1WF32C05OQ220WU349.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreMedia-DOFIVPWM4ICNUXXUJ5MA74KXW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/CoreImage-CW4JPH7WVOT74NFWCYBC33DZN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/QuartzCore-AGFIUYTHTKIGVL7MHB3F8SNUN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/SwiftUICore-71ONPTTVYMVHFL49HWNQ7WXJO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/AppKit-CWGNKKNHQ53E4YDM0DK5THLVP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules/SwiftUI-9P5732LRH0DLWWM16XK8UKMBA.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PARAGON_MB (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModel.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/ViewModels/WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/ViewModels/WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile WatchlistViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ PanelRootView.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile PanelRootView.swift
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistRowView.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile WatchlistRowView.swift
+
+SwiftCompile normal arm64 Compiling\ LoginItemController.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile LoginItemController.swift
+
+SwiftCompile normal arm64 Compiling\ DesignTokens.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile DesignTokens.swift
+
+SwiftCompile normal arm64 Compiling\ EmptyStateView.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile EmptyStateView.swift
+
+SwiftCompile normal arm64 Compiling\ PopoverContentHost.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile PopoverContentHost.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistView.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile WatchlistView.swift
+
+SwiftCompile normal arm64 Compiling\ AddSymbolView.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile AddSymbolView.swift
+
+SwiftCompile normal arm64 Compiling\ MarketStatusHeader.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/Views/MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile MarketStatusHeader.swift
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/AppDelegate.swift:26:30: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+24 |         let tokenManager = TokenManager(fetcher: {
+25 |             guard let appKey, let appSecret else { throw KISRESTClient.RESTError.missingToken }
+26 |             return try await rest.issueToken(appKey: appKey, appSecret: appSecret)
+   |                              `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+27 |         })
+28 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/AppDelegate.swift:32:30: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+30 |         let approvalKeyProvider: KISWebSocketClient.ApprovalKeyProvider = {
+31 |             guard let appKey, let appSecret else { throw KISRESTClient.RESTError.missingToken }
+32 |             return try await rest.issueApprovalKey(appKey: appKey, appSecret: appSecret)
+   |                              `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+33 |         }
+34 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/AppDelegate.swift:47:34: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+45 |             do {
+46 |                 let token = try await tokenManager.validToken()
+47 |                 return try await rest.lookupName(code: code, token: token, appKey: appKey ?? "", appSecret: appSecret ?? "")
+   |                                  `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+48 |             } catch let error as KISRESTClient.RESTError {
+49 |                 if case .lookupFailed = error { throw SymbolLookupError.invalidCode }
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ StatusBarController.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile StatusBarController.swift
+
+SwiftCompile normal arm64 Compiling\ AddSymbolViewModel.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/ViewModels/AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/ViewModels/AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile AddSymbolViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ PARAGONMBApp.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/App/PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile PARAGONMBApp.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PARAGON_MB (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation\ Requirements PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/PARAGON_MB-Swift.h /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/PARAGON_MB-Swift.h
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftdoc (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.abi.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftsourceinfo (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriver PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3LSSOVR6DJF3FQR8PLJ8IOLH.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-H623KRXA3F2D.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-8JULDK72CGU49K3HHL14LFRLN.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-28DT82SAZ38AA.swiftmodule
+
+SwiftCompile normal arm64 Compiling\ AppSmokeTests.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile AppSmokeTests.swift
+
+SwiftCompile normal arm64 Compiling\ PopoverContentHostTests.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile PopoverContentHostTests.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModelRefreshTests.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile WatchlistViewModelRefreshTests.swift
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:112:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+110 | 
+111 |         // authFailed 상태 주입
+112 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+113 |         await drainTasks()
+114 |         XCTAssertEqual(vm.state, .authFailed)
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:136:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+134 |         await drainTasks()
+135 | 
+136 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+137 |         await drainTasks()
+138 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:159:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+157 |         await drainTasks()
+158 | 
+159 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+160 |         await drainTasks()
+161 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:165:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+163 |         XCTAssertTrue(vm.isRefreshing, "전제: refresh 직후 isRefreshing true")
+164 | 
+165 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+166 |         await drainTasks()
+167 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:187:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+185 |         await service.emit(.quote(code: "005930", quote: sampleQuote))
+186 |         await drainTasks()
+187 |         await service.emit(.connection(false))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+188 |         await drainTasks()
+189 |         XCTAssertEqual(vm.state, .wsDisconnected, "전제: wsDisconnected 진입")
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:212:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+210 |         await service.emit(.quote(code: "005930", quote: sampleQuote))
+211 |         await drainTasks()
+212 |         await service.emit(.connection(false))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+213 |         await drainTasks()
+214 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:220:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+218 | 
+219 |         // quote 없이 .connection(true) 단독 수신 — 행5 단독 복귀 경로
+220 |         await service.emit(.connection(true))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+221 |         await drainTasks()
+222 | 
+
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRefreshTests.swift:245:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+243 | 
+244 |         // loadFailed 배너 노출
+245 |         await service.emit(.error(.loadFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+246 |         await drainTasks()
+247 |         XCTAssertTrue(vm.loadFailed, "전제: loadFailed==true")
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+SwiftCompile normal arm64 Compiling\ AddSymbolViewModelTests.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile AddSymbolViewModelTests.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModelRealtimeTests.swift /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-SwiftPerFileCompile WatchlistViewModelRealtimeTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PARAGON_MBTests (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PARAGON_MBTests (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation\ Requirements PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftdoc (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftdoc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftdoc
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/PARAGON_MBTests-Swift.h /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/PARAGON_MBTests-Swift.h
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftsourceinfo (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftsourceinfo /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Copy /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.abi.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.abi.json /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.abi.json
+
+SwiftDriverJobDiscovery normal arm64 Compiling DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -filelist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList -install_name @rpath/PARAGON-MB.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07b.Hgz3qIju/red-always-detach -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    construct-stub-executor-link-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+Ld /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB
+
+CopySwiftLibs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-swiftStdLibTool --copy --verbose --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --scan-executable /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Frameworks --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Library/SystemExtensions --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PARAGON_MB --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier kr.co.paragon.paragon-mb --output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB --dependency-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat --stringsdata-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList --metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:19:56.732 appintentsmetadataprocessor[55840:72374449] Starting App Intents metadata extraction
+2026-12-14 15:19:56.733 appintentsmetadataprocessor[55840:72374449] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Info.plist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-infoPlistUtility /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -platform macosx -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Info.plist
+
+Ld /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests normal (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -bundle_loader /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj: PARAGON-MBTests: ld: warning: building for macOS-13.0, but linking with dylib '@rpath/XCTest.framework/Versions/A/XCTest' which was built for newer version 14.0
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/PARAGON-MB.xcodeproj: PARAGON-MBTests: ld: warning: building for macOS-13.0, but linking with dylib '@rpath/libXCTestSwiftSupport.dylib' which was built for newer version 14.0
+
+ExtractAppIntentsMetadata (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PARAGON_MBTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier kr.co.paragon.PARAGON-MBTests --output /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests --dependency-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_dependency_info.dat --stringsdata-file /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList --metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:19:56.949 appintentsmetadataprocessor[55843:72374479] Starting App Intents metadata extraction
+2026-12-14 15:19:56.950 appintentsmetadataprocessor[55843:72374479] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-swiftStdLibTool --copy --verbose --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --scan-executable /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Frameworks --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/PlugIns --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Library/SystemExtensions --scan-folder /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+CodeSign /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+RegisterExecutionPolicyException /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-RegisterExecutionPolicyException /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+Touch /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /usr/bin/touch -c /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+CodeSign /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib
+
+CodeSign /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib
+
+CodeSign /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --entitlements /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+RegisterExecutionPolicyException /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-RegisterExecutionPolicyException /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+Validate /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-validationUtility /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    /usr/bin/touch -c /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+RegisterWithLaunchServices /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07b.Hgz3qIju/red-always-detach
+    builtin-lsregisterurl --record-path /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+Test Suite 'Selected tests' started at 2026-12-14 15:19:57.730.
+Test Suite 'PARAGON-MBTests.xctest' started at 2026-12-14 15:19:57.730.
+Test Suite 'PopoverContentHostTests' started at 2026-12-14 15:19:57.730.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test01_initDoesNotCreateContent]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test01_initDoesNotCreateContent]' passed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test02_attachAppliesSizeAndKeepsAttachedInstance]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test02_attachAppliesSizeAndKeepsAttachedInstance]' passed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test03_ownDidCloseDetachesBeforeCallingHookOnce]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test03_ownDidCloseDetachesBeforeCallingHookOnce]' passed (0.000 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose]' passed (0.000 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test05_attachAfterDidCloseCreatesNewContent]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test05_attachAfterDidCloseCreatesNewContent]' passed (0.000 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test06_didCloseDismissesUndoToast]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test06_didCloseDismissesUndoToast]' passed (0.002 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test07_releasedHostDoesNotCallCloseHook]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test07_releasedHostDoesNotCallCloseHook]' passed (0.000 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test08_reopenedPopoverKeepsContentAndCallsCloseHookOnce]' started.
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/PopoverContentHostTests.swift:133: error: -[PARAGON_MBTests.PopoverContentHostTests test08_reopenedPopoverKeepsContentAndCallsCloseHookOnce] : XCTAssertTrue failed - 재열림 중에는 같은 컨트롤러를 유지해야 합니다
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test08_reopenedPopoverKeepsContentAndCallsCloseHookOnce]' failed (0.030 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test09_reopenedPopoverReusesContentAndDetachesOnNextClose]' started.
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/PopoverContentHostTests.swift:150: error: -[PARAGON_MBTests.PopoverContentHostTests test09_reopenedPopoverReusesContentAndDetachesOnNextClose] : XCTAssertEqual failed: ("2") is not equal to ("1") - 재열림으로 다시 부착할 때 기존 콘텐츠를 재사용해야 합니다
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test09_reopenedPopoverReusesContentAndDetachesOnNextClose]' failed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test10_didCloseWhileReopenedDismissesUndoToastAndKeepsContent]' started.
+/tmp/paragon-t07b.Hgz3qIju/red-always-detach/Tests/AppTests/PopoverContentHostTests.swift:183: error: -[PARAGON_MBTests.PopoverContentHostTests test10_didCloseWhileReopenedDismissesUndoToastAndKeepsContent] : XCTAssertTrue failed - 토스트 해제 뒤에도 같은 컨트롤러를 유지해야 합니다
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test10_didCloseWhileReopenedDismissesUndoToastAndKeepsContent]' failed (0.002 seconds).
+Test Suite 'PopoverContentHostTests' failed at 2026-12-14 15:19:57.769.
+	 Executed 10 tests, with 3 failures (0 unexpected) in 0.037 (0.039) seconds
+Test Suite 'PARAGON-MBTests.xctest' failed at 2026-12-14 15:19:57.769.
+	 Executed 10 tests, with 3 failures (0 unexpected) in 0.037 (0.039) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 15:19:57.769.
+	 Executed 10 tests, with 3 failures (0 unexpected) in 0.037 (0.040) seconds
+2026-12-14 15:19:57.772516+0900 PARAGON-MB[55853:72374585] [WarnOnce] It's not legal to call -layoutSubtreeIfNeeded on a view which is already being laid out.  If you are implementing the view's -layout method, you can call -[super layout] instead.  Break on void _NSDetectedLayoutRecursion(void) to debug.  This will be logged only once.  This may break in the future.
+2026-12-14 15:20:02.013 xcodebuild[55618:72373295] [MT] IDETestOperationsObserverDebug: 4.852 elapsed -- Testing started completed.
+2026-12-14 15:20:02.013 xcodebuild[55618:72373295] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 15:20:02.013 xcodebuild[55618:72373295] [MT] IDETestOperationsObserverDebug: 4.852 sec, +4.852 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/paragon-t07b.Hgz3qIju/red-always-detach/.build/xcdd/Logs/Test/Test-PARAGON-MB-2026.12.14_15-19-48-+0900.xcresult
+
+Failing tests:
+	PopoverContentHostTests.test08_reopenedPopoverKeepsContentAndCallsCloseHookOnce()
+	PopoverContentHostTests.test09_reopenedPopoverReusesContentAndDetachesOnNextClose()
+	PopoverContentHostTests.test10_didCloseWhileReopenedDismissesUndoToastAndKeepsContent()
+
+** TEST FAILED **
+
+Testing started

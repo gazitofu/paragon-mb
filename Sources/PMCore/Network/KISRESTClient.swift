@@ -73,16 +73,29 @@ public struct KISRESTClient {
     // === SECTION: THROTTLE ===
 
     // 직렬 큐 + last-call 타임스탬프 600ms 가드 (EGW00201 회피 — REST 전 호출 전역 직렬).
-    private actor ThrottleQueue {
-        private var lastCallAt: Date = .distantPast
-        private let minInterval: TimeInterval = 0.600
+    // 취소된 Task는 대기를 건너뛰고 통과하지 않고 CancellationError로 끝난다(lastCallAt 미갱신 — 재연결 루프 회전 방지).
+    actor ThrottleQueue {
+        typealias Sleeper = @Sendable (UInt64) async throws -> Void
 
-        func waitIfNeeded() async {
+        private var lastCallAt: Date = .distantPast
+        private let minInterval: TimeInterval
+        private let sleep: Sleeper
+
+        /// - Parameter sleep: 테스트 seam(나노초 대기). 기본 = `Task.sleep`.
+        init(minInterval: TimeInterval = 0.600,
+             sleep: @escaping Sleeper = { try await Task.sleep(nanoseconds: $0) }) {
+            self.minInterval = minInterval
+            self.sleep = sleep
+        }
+
+        func waitIfNeeded() async throws {
+            try Task.checkCancellation()
             let now = Date()
             let elapsed = now.timeIntervalSince(lastCallAt)
             if elapsed < minInterval {
                 let delay = minInterval - elapsed
-                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                try await sleep(UInt64(delay * 1_000_000_000))
+                try Task.checkCancellation()        // sleep 완료 뒤 복귀 전 취소도 통과시키지 않는다(Q-1 F-05)
             }
             lastCallAt = Date()
         }
@@ -131,7 +144,7 @@ public struct KISRESTClient {
     /// WS 접속키 발급. POST /oauth2/Approval, body key `secretkey` (tokenP `appsecret`와 다름 — 실측).
     /// 호출마다 새 키 발급, 별도 분당 제한 미관측. 스로틀 큐 경유.
     public func issueApprovalKey(appKey: String, appSecret: String) async throws -> String {
-        await throttle.waitIfNeeded()
+        try await throttle.waitIfNeeded()
         var req = URLRequest(url: KISEnvironment.approvalURL)
         req.httpMethod = "POST"
         req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
@@ -159,7 +172,7 @@ public struct KISRESTClient {
     /// 종목명 조회. CTPF1002R — prdt_abrv_name trailing trim → Symbol.
     /// 스로틀 큐 경유. rt_cd≠"0" 또는 output 없음 → lookupFailed (P6 1차 가정).
     public func lookupName(code: String, token: String, appKey: String, appSecret: String) async throws -> Symbol {
-        await throttle.waitIfNeeded()
+        try await throttle.waitIfNeeded()
         var components = URLComponents(url: KISEnvironment.restBaseURL, resolvingAgainstBaseURL: false)!
         components.path = "/uapi/domestic-stock/v1/quotations/search-stock-info"
         components.queryItems = [
@@ -187,7 +200,7 @@ public struct KISRESTClient {
     /// prdy_vrss: signed 직접 파싱 (부호 필드로 재구성 금지 — 경계 규칙 ④, P5).
     /// 스로틀 큐 경유.
     public func lookupPrice(code: String, token: String, appKey: String, appSecret: String) async throws -> Quote {
-        await throttle.waitIfNeeded()
+        try await throttle.waitIfNeeded()
         var components = URLComponents(url: KISEnvironment.restBaseURL, resolvingAgainstBaseURL: false)!
         components.path = "/uapi/domestic-stock/v1/quotations/inquire-price"
         components.queryItems = [

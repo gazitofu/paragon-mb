@@ -1,0 +1,1206 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme PARAGON-MB -configuration Debug -derivedDataPath /private/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd test -destination platform=macOS "-only-testing:PARAGON-MBTests/PopoverContentHostTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PMCore: /tmp/paragon-t07.Ve3o25ff/red-no-object
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00006050-001A30C11AEB401C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00006050-001A30C11AEB401C, name:My Mac }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'PARAGON-MBTests' in project 'PARAGON-MB'
+        ➜ Explicit dependency on target 'PARAGON-MB' in project 'PARAGON-MB'
+    Target 'PARAGON-MB' in project 'PARAGON-MB'
+        ➜ Explicit dependency on target 'PMCore-product' in project 'PMCore'
+    Target 'PMCore-product' in project 'PMCore'
+        ➜ Explicit dependency on target 'PMCore' in project 'PMCore'
+    Target 'PMCore' in project 'PMCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 10eca235ea6c993bb64d326ec8f44b38
+Build description path: /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/XCBuildData/10eca235ea6c993bb64d326ec8f44b38.xcbuilddata
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/CompilationCache.noindex
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PrecompiledHeaders
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug
+
+CreateBuildDirectory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-create-build-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.hmap
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/Entitlements.plist (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    write-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore.modulemap /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.modulemap /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps
+
+SwiftDriver PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_no_object -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ptrauth-8IBU3A2HH6XQ76RPL24FLQAY8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_float-82RP0856VANT01LTZMLFARBUP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stddef-398AXK4UDP8W3JJXOBPZL5WCC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_AvailabilityInternal-9P9JNXL7JUT8459LJQR78G52W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/SwiftShims-TCKAY5GMZ93SA1Y2DR7RMMWV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-C3TA3G35VWXS4OSUID4L7VCSC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdarg-EQOKID2BY30UBB8C4C0E4Z1TN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ptrcheck-B0P0X6SL3PVYIIFPI3VSY1YZ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdbool-AGZ2C4RVVX49U6E3X7KHQ9Y6M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation1-5J2AJO9APX6LK0IIZF0Q0KNLQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation2-AILW0CB4DT2ZPTP04L884HPML.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_limits-KF39CU9AIFEIMHJC2LN0X463.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdint-EECS1XV9L85ZHHG8KROW1KQJY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/sys_types-SLB45V7XKE878U4BOVT5AN87.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/string_h-4UC9U80KW5BDBHWQUOM6WF62Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation3-6OVLGTCP6085TY3AMPFLGC7UO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-4FTT8VI1LG78AQQI4FMHEGQS1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/libDER-ARIM4T80JRE6UBUTRTY6XH1RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_inttypes-CE4ZR4UD5T7A3RIXEM6NDSDEM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Darwin-739LI3QBACWX8J0EBO5Y7LQXA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/MachO-5XV2MJCUQ2NPUE6YD4WBQMAOL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/libkern-1Y1SAI793W8DMAB5Q6B8XN5RW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/launch-E8BMAN8AF1NP23GG9K0K2G3L6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ObjectiveC-4AA93NCFE22Y77SXM6DNFOGU5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os_object-CWMSKF0H2W8PVY4WYTF5LYTUG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os_workgroup-EQO1M57HB60FESDXTQUPMNL57.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Dispatch-6BPEIUZ9VBUHEWY9Y106JHIFL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreFoundation-A5HTIDW9OIP91S8R3ZW0A9WPX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/XPC-6P2F493K71QG4MH7E4VLVOH5X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/dnssd-9LVN88NKMCI84B1HZ6KCS572I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os-3G7146UJH8F0KMSKEGAEDS5A3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/IOKit-2IKF84LVJ4MK6THEQA9PETZB5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Security-804EMY3ZC9QRHJOK12G5H0NI0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CFNetwork-98STDRUR1C8KMHDIC31M9UVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/DiskArbitration-9M4CU149T6GF16N20USCW99DP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreServices-CD1EQR621Q26VPX9XIE2ZSA6X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Foundation-6GLWBHNUD5S2BXP8IQ9CRWNXW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Network-8A6JPFMIFSYX5XXE70CRDA0Q2.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PMCore (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ QuoteService.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Service/QuoteService.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Service/QuoteService.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile QuoteService.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistStore.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Store/WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Store/WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile WatchlistStore.swift
+
+SwiftCompile normal arm64 Compiling\ Symbol.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Symbol.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Symbol.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Symbol.swift
+
+SwiftCompile normal arm64 Compiling\ KISWebSocketClient.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISWebSocketClient.swift
+
+SwiftCompile normal arm64 Compiling\ KISRESTClient.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISRESTClient.swift
+
+SwiftCompile normal arm64 Compiling\ KISEnvironment.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISEnvironment.swift
+
+SwiftCompile normal arm64 Compiling\ MarketClock.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/MarketClock.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/MarketClock.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile MarketClock.swift
+
+SwiftCompile normal arm64 Compiling\ NetworkPathReachability.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile NetworkPathReachability.swift
+
+SwiftCompile normal arm64 Compiling\ PriceDirection.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile PriceDirection.swift
+
+SwiftCompile normal arm64 Compiling\ MarketStatus.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile MarketStatus.swift
+
+SwiftCompile normal arm64 Compiling\ KISQuoteParser.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Network/KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KISQuoteParser.swift
+
+SwiftCompile normal arm64 Compiling\ TokenManager.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Auth/TokenManager.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Auth/TokenManager.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile TokenManager.swift
+
+SwiftCompile normal arm64 Compiling\ KeychainStore.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Auth/KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Auth/KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile KeychainStore.swift
+
+SwiftCompile normal arm64 Compiling\ Quote.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Quote.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Quote.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Quote.swift
+
+SwiftCompile normal arm64 Compiling\ Policy.swift /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Policy.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftCompile normal arm64 /private/tmp/paragon-t07.Ve3o25ff/red-no-object/Sources/PMCore/Domain/Policy.swift (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-SwiftPerFileCompile Policy.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PMCore (in target 'PMCore' from project 'PMCore')
+
+SwiftDriver\ Compilation\ Requirements PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_no_object -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore-Swift.h /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/GeneratedModuleMaps/PMCore-Swift.h
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftdoc (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.abi.json (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftsourceinfo (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+ProcessProductPackaging "" /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent
+
+ProcessProductPackagingDER /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent.der (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /usr/bin/derq query -f xml -i /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent.der --raw
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned
+
+MkDir /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /bin/mkdir -p /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Assets.xcassets --compile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies --output-partial-info-plist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx --bundle-identifier kr.co.paragon.paragon-mb --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Assets.xcassets --compile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned/AppIcon.icns
+/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdbool-7FFKECTR0EZO3RDZK69KAG1IN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-2G74CHQOMMP99ZCNX7Z0IFOH6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stddef-8WWJDMHOZ2GX7WIB9U1D9AXQ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/SwiftShims-4C6REC8KM6FS9AKZO7BDN7XPL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ptrauth-25Y8PHMWXX58ARG8VKP301DT8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_float-6OUYEBSAX7DOTQWCZM1V9VT2R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_AvailabilityInternal-2MJIGYQF4JW1ZN7DF9U90RHPM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ptrcheck-2Y1HFBCVRI40N0AAJ7VD17ASJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdarg-19JFVDAKD6CXJJXDCNT21KKFS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-1UTI0XW6MA6C4Q2STVV4C3OUL.pcm
+
+LinkAssetCatalog /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Assets.xcassets (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-linkAssetCatalog --thinned /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/thinned --thinned-dependencies /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist_unthinned --output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --plist-output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources/AppIcon.icns (in target 'PARAGON-MB' from project 'PARAGON-MB')
+note: Emplaced /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources/Assets.car (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation1-4V5KJQV4R5QWCG2217MLNYEPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation2-2AF1X8H6JAMR30D82LO31UHKY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_limits-6R5728PSMGQ5S6Z1VL5U399JL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/sys_types-BIIW8O8SUKUOS77Y3QHNU958B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdint-BE07NSSUZRJ3JWTHHTVEXHHR0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_tgmath-CQFO3LV052RUP2CB8T1NZJXI5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/string_h-4SO0Q225IY99INN8YYZB3CII7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-9PZ8NFBWLV77VO3FDUZ04U0G1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-20AALY2WNEFPRTUDPSCUW2A21.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_DarwinFoundation3-4UBFCVH60S3S91SOGUNO864LY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/libDER-E6DZISN8S3EMNA1AX1TJZG9VC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/_Builtin_inttypes-E5QZZEQO3U5K2UBU45CZEMSD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/simd-EB4LM3UIRFDDXM2A36AMHSXZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Darwin-5BOKQ7EJIOMNM9LRB3RN0Y9UZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Spatial-BHSE7XPTFAJ8L803OVSR55AV7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/launch-28OQEARLUCJRYQF8URGLPCVJE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/MachO-86NSFBJMJPZND9WX4EW0FJVXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CUPS-ATNTBUWKCLG7119DC605JG16T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/libkern-8W9QVL9C22LMKCDMTY7E1OISU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ObjectiveC-8M2QZSG1VOFDWNPIE3PXKHL96.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling PriceDirection.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Quote.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Policy.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketStatus.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISQuoteParser.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TokenManager.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketClock.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KeychainStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Symbol.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISEnvironment.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistStore.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling QuoteService.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os_object-B7YYMIXB20NSQGSKQRWAQ5R6Q.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling NetworkPathReachability.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISWebSocketClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling KISRESTClient.swift (in target 'PMCore' from project 'PMCore')
+
+SwiftDriver\ Compilation PMCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PMCore -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name red_no_object -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_const_extract_protocols.json -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.o normal (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.swiftmodule -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.o
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os_workgroup-8IIHYUH6ZE2KY7IKTNJH866LW.pcm
+
+ExtractAppIntentsMetadata (in target 'PMCore' from project 'PMCore')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PMCore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier red-no-object.PMCore --output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.appintents --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PMCore.o --dependency-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore_dependency_info.dat --stringsdata-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftFileList --metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/PMCore.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PMCore.build/Debug/PMCore-t.build/Objects-normal/arm64/PMCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:08:18.585 appintentsmetadataprocessor[45301:72315378] Starting App Intents metadata extraction
+2026-12-14 15:08:18.633 appintentsmetadataprocessor[45301:72315378] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Dispatch-8OUACX9A8JPOLSAGXEF8MDCFI.pcm
+
+Ld /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -install_name @rpath/PARAGON-MB.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib
+
+ProcessInfoPlistFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Info.plist /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Info.plist (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-infoPlistUtility /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/assetcatalog_generated_info.plist -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/XPC-1S7G18KZ1V0I6W5QWH0XCPJO0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/dnssd-3QW3G7DL0UCWDLOBTS5WCCWGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreFoundation-133DHDLXY2TGPMWBEOJ51NPT0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/os-V82U2TJ6EELAQL7E5DJMV7GI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreAudioTypes-CQ1K6R9HK9ITL71DYSK8KXMBH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Security-BQ79KWVSGNQUXK6DWS0AQMEDK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ColorSync-4X2F7MCHDRR2DZJH4Q7X3B2B6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/IOKit-4ZXRWJA7928FFW7V4SCIRW7KV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CFNetwork-4ZY6K2T82UTEHHMGMD70U2KHY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreGraphics-DDP5I3XWPE4OIK631FR8EI3AS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/DiskArbitration-RI737AF6VDVCL8ETQQ60EJZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreServices-5OJ3WNJT9KYVPXSA7CVFZGUE4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreText-1IGACZZJDH55SJ6M6HZUWA3YP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ImageIO-C0VK6KHWE9F9TKW3CA18X10XD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Foundation-7MZ732I2UOWX3MN2GMLNBVJFX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-E6AW3NIPKPP9ENZ3J8I1A6FF4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/DataDetection-49TSP3HFZDDU6RP9DWOB5169S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreData-CPRQW0AHI6WAHKSBL5UOS961J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ApplicationServices-AGGN4UQEVFL815R390DAX1GMF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Symbols-A5RHS4B5W7LFP4XVN6ILBP6R5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Accessibility-F1AEG4POTWQ8G1N0G7HMDOAKX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/IOSurface-AWGP3KUA2WKAT1RU9GHKWK4A9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Network-E8ZM97H65U6T5RR7HJBKPY0MN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreTransferable-9UO0NSGJJQS8EZNGC3XKWCRHB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/OSLog-2KJK7AAZFKWS9TN51NFD6XT8V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/ServiceManagement-AXO7GLVWESFUSQXB1E7RFT0FW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreAudio-AIOCU4BLAXD3BL890POQ8EROD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/Metal-41R3FDCR96KVY9Y3CVPKUA472.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/OpenGL-BM83GSDWS5PU3EJAHDIZ1KTKU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreVideo-DJIA4LYE6YLPRCGMR3I1HOUNJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/QuartzCore-64WD5GKOHFIK6HZCQHSZ9BX2Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreImage-AMUEXC2AEHW5ZONEDGVI62658.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/CoreMedia-CMM39IL433YO8VG1WWCXCZMAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/SwiftUICore-3KI0BZB3JQRCNTH0FMGNRQ4KW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/AppKit-6F3T93GZZGK0DWT0632Q1LSLI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules/SwiftUI-D7UQJLEA5YL315BLR8Z6H6R65.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PARAGON_MB (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModel.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/ViewModels/WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/ViewModels/WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile WatchlistViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistView.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile WatchlistView.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistRowView.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile WatchlistRowView.swift
+
+SwiftCompile normal arm64 Compiling\ PanelRootView.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile PanelRootView.swift
+
+SwiftCompile normal arm64 Compiling\ PopoverContentHost.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile PopoverContentHost.swift
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ LoginItemController.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile LoginItemController.swift
+
+SwiftCompile normal arm64 Compiling\ PARAGONMBApp.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile PARAGONMBApp.swift
+
+SwiftCompile normal arm64 Compiling\ StatusBarController.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile StatusBarController.swift
+
+SwiftCompile normal arm64 Compiling\ MarketStatusHeader.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile MarketStatusHeader.swift
+
+SwiftCompile normal arm64 Compiling\ AddSymbolViewModel.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/ViewModels/AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/ViewModels/AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile AddSymbolViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ DesignTokens.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile DesignTokens.swift
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+/tmp/paragon-t07.Ve3o25ff/red-no-object/App/AppDelegate.swift:26:30: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+24 |         let tokenManager = TokenManager(fetcher: {
+25 |             guard let appKey, let appSecret else { throw KISRESTClient.RESTError.missingToken }
+26 |             return try await rest.issueToken(appKey: appKey, appSecret: appSecret)
+   |                              `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+27 |         })
+28 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/App/AppDelegate.swift:32:30: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+30 |         let approvalKeyProvider: KISWebSocketClient.ApprovalKeyProvider = {
+31 |             guard let appKey, let appSecret else { throw KISRESTClient.RESTError.missingToken }
+32 |             return try await rest.issueApprovalKey(appKey: appKey, appSecret: appSecret)
+   |                              `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+33 |         }
+34 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/App/AppDelegate.swift:47:34: warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+45 |             do {
+46 |                 let token = try await tokenManager.validToken()
+47 |                 return try await rest.lookupName(code: code, token: token, appKey: appKey ?? "", appSecret: appSecret ?? "")
+   |                                  `- warning: capture of 'rest' with non-Sendable type 'KISRESTClient' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+48 |             } catch let error as KISRESTClient.RESTError {
+49 |                 if case .lookupFailed = error { throw SymbolLookupError.invalidCode }
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile AppDelegate.swift
+
+SwiftCompile normal arm64 Compiling\ EmptyStateView.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile EmptyStateView.swift
+
+SwiftCompile normal arm64 Compiling\ AddSymbolView.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/App/Views/AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile AddSymbolView.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PARAGON_MB (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation\ Requirements PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/PARAGON_MB-Swift.h /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/PARAGON_MB-Swift.h
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftdoc (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.abi.json (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftsourceinfo (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MB.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriver PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModel.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LoginItemController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-6MMIB2NNSHU2QHBEH4OFPUAGP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-ZNHMKN8E6ZCLOYIOEMPFDIU2.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-1DWSMHXKYCKK3.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-32UWDNQ5CZSF2.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PARAGON_MBTests (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+
+SwiftCompile normal arm64 Compiling\ PopoverContentHostTests.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile PopoverContentHostTests.swift
+
+SwiftCompile normal arm64 Compiling\ AddSymbolViewModelTests.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile AddSymbolViewModelTests.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModelRealtimeTests.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile WatchlistViewModelRealtimeTests.swift
+
+SwiftCompile normal arm64 Compiling\ WatchlistViewModelRefreshTests.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile WatchlistViewModelRefreshTests.swift
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:112:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+110 | 
+111 |         // authFailed 상태 주입
+112 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+113 |         await drainTasks()
+114 |         XCTAssertEqual(vm.state, .authFailed)
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:136:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+134 |         await drainTasks()
+135 | 
+136 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+137 |         await drainTasks()
+138 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:159:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+157 |         await drainTasks()
+158 | 
+159 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+160 |         await drainTasks()
+161 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:165:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+163 |         XCTAssertTrue(vm.isRefreshing, "전제: refresh 직후 isRefreshing true")
+164 | 
+165 |         await service.emit(.error(.authFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+166 |         await drainTasks()
+167 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:187:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+185 |         await service.emit(.quote(code: "005930", quote: sampleQuote))
+186 |         await drainTasks()
+187 |         await service.emit(.connection(false))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+188 |         await drainTasks()
+189 |         XCTAssertEqual(vm.state, .wsDisconnected, "전제: wsDisconnected 진입")
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:212:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+210 |         await service.emit(.quote(code: "005930", quote: sampleQuote))
+211 |         await drainTasks()
+212 |         await service.emit(.connection(false))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+213 |         await drainTasks()
+214 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:220:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+218 | 
+219 |         // quote 없이 .connection(true) 단독 수신 — 행5 단독 복귀 경로
+220 |         await service.emit(.connection(true))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+221 |         await drainTasks()
+222 | 
+
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/WatchlistViewModelRefreshTests.swift:245:9: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+243 | 
+244 |         // loadFailed 배너 노출
+245 |         await service.emit(.error(.loadFailed))
+    |         `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+246 |         await drainTasks()
+247 |         XCTAssertTrue(vm.loadFailed, "전제: loadFailed==true")
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+SwiftCompile normal arm64 Compiling\ AppSmokeTests.swift /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftCompile normal arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-SwiftPerFileCompile AppSmokeTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling PopoverContentHost.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PARAGONMBApp.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EmptyStateView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PARAGON_MBTests (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation\ Requirements PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling DesignTokens.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PanelRootView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.abi.json (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.abi.json /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.abi.json
+
+SwiftMergeGeneratedHeaders /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/PARAGON_MBTests-Swift.h /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-swiftHeaderTool -arch arm64 /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/PARAGON_MBTests-Swift.h
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftdoc (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftdoc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftsourceinfo (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftsourceinfo /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON_MBTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistRowView.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MarketStatusHeader.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppSmokeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddSymbolViewModelTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling StatusBarController.swift (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation PARAGON-MB normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MB -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -filelist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.LinkFileList -install_name @rpath/PARAGON-MB.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON_MB.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling PopoverContentHostTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModelRealtimeTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WatchlistViewModelRefreshTests.swift (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+
+SwiftDriver\ Compilation PARAGON-MBTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PARAGON_MBTests -Onone @/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos13.0 -g -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j18 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKStatCaches.noindex/macosx27.2-26B118-9aa026f88bf9ed31cff8761912ac5bd1a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex -sdk-module-cache-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-generated-files.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-own-target-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB-07ba0b5764138168d8dda8d4e7987161-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests-project-headers.hmap -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/include -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources/arm64 -Xcc -I/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests-Swift.h -working-directory /tmp/paragon-t07.Ve3o25ff/red-no-object -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    construct-stub-executor-link-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'PARAGON-MB' from project 'PARAGON-MB')
+
+Ld /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB normal (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB-ExecutorLinkFileList-normal-arm64.txt /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB
+
+CopySwiftLibs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-swiftStdLibTool --copy --verbose --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --scan-executable /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Frameworks --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Library/SystemExtensions --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PARAGON_MB --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier kr.co.paragon.paragon-mb --output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB --dependency-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB_dependency_info.dat --stringsdata-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftFileList --metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/Objects-normal/arm64/PARAGON-MB.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:08:21.955 appintentsmetadataprocessor[45376:72315738] Starting App Intents metadata extraction
+2026-12-14 15:08:21.956 appintentsmetadataprocessor[45376:72315738] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Info.plist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-infoPlistUtility /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/empty-PARAGON-MBTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -platform macosx -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Info.plist
+
+Ld /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests normal (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -F/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -bundle_loader /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB -Xlinker -object_path_lto -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON_MBTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests
+/tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj: PARAGON-MBTests: ld: warning: building for macOS-13.0, but linking with dylib '@rpath/XCTest.framework/Versions/A/XCTest' which was built for newer version 14.0
+/tmp/paragon-t07.Ve3o25ff/red-no-object/PARAGON-MB.xcodeproj: PARAGON-MBTests: ld: warning: building for macOS-13.0, but linking with dylib '@rpath/libXCTestSwiftSupport.dylib' which was built for newer version 14.0
+
+CopySwiftLibs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-swiftStdLibTool --copy --verbose --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --scan-executable /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Frameworks --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/PlugIns --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Library/SystemExtensions --scan-folder /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.aG9O7G/Metal.xctoolchain --module-name PARAGON_MBTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 13.0 --bundle-identifier kr.co.paragon.PARAGON-MBTests --output /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest/Contents/MacOS/PARAGON-MBTests --dependency-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests_dependency_info.dat --stringsdata-file /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftFileList --metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyMetadataFileList --static-metadata-file-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/PARAGON-MBTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MBTests.build/Objects-normal/arm64/PARAGON-MBTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-14 15:08:22.164 appintentsmetadataprocessor[45379:72315778] Starting App Intents metadata extraction
+2026-12-14 15:08:22.165 appintentsmetadataprocessor[45379:72315778] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+RegisterExecutionPolicyException /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-RegisterExecutionPolicyException /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+Touch /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest (in target 'PARAGON-MBTests' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /usr/bin/touch -c /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/PlugIns/PARAGON-MBTests.xctest
+
+CodeSign /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/PARAGON-MB.debug.dylib
+
+CodeSign /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app/Contents/MacOS/__preview.dylib
+
+CodeSign /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    
+    Signing Identity:     "Apple Development: REDACTED (DYYCW23QTX)"
+    
+    /usr/bin/codesign --force --sign 6385446A0FE323E4D4E96F1478581768BE0E1C67 --entitlements /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/PARAGON-MB.build/Debug/PARAGON-MB.build/PARAGON-MB.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+RegisterExecutionPolicyException /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-RegisterExecutionPolicyException /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+Validate /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-validationUtility /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    /usr/bin/touch -c /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+RegisterWithLaunchServices /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app (in target 'PARAGON-MB' from project 'PARAGON-MB')
+    cd /tmp/paragon-t07.Ve3o25ff/red-no-object
+    builtin-lsregisterurl --record-path /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Products/Debug/PARAGON-MB.app
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+Test Suite 'Selected tests' started at 2026-12-14 15:08:22.986.
+Test Suite 'PARAGON-MBTests.xctest' started at 2026-12-14 15:08:22.986.
+Test Suite 'PopoverContentHostTests' started at 2026-12-14 15:08:22.986.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test01_initDoesNotCreateContent]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test01_initDoesNotCreateContent]' passed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test02_attachAppliesSizeAndKeepsAttachedInstance]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test02_attachAppliesSizeAndKeepsAttachedInstance]' passed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test03_ownDidCloseDetachesBeforeCallingHookOnce]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test03_ownDidCloseDetachesBeforeCallingHookOnce]' passed (0.001 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose]' started.
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/PopoverContentHostTests.swift:62: error: -[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose] : XCTAssertTrue failed - 다른 팝오버의 닫힘 알림으로 내 콘텐츠가 분리되면 안 됩니다
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/PopoverContentHostTests.swift:63: error: -[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose] : XCTAssertTrue failed - 다른 팝오버의 닫힘 뒤에도 같은 컨트롤러를 유지해야 합니다
+/tmp/paragon-t07.Ve3o25ff/red-no-object/Tests/AppTests/PopoverContentHostTests.swift:64: error: -[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose] : XCTAssertEqual failed: ("1") is not equal to ("0") - 다른 팝오버의 닫힘으로 훅이 호출되면 안 됩니다
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test04_ignoresAnotherPopoversDidClose]' failed (0.034 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test05_attachAfterDidCloseCreatesNewContent]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test05_attachAfterDidCloseCreatesNewContent]' passed (0.000 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test06_didCloseDismissesUndoToast]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test06_didCloseDismissesUndoToast]' passed (0.002 seconds).
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test07_releasedHostDoesNotCallCloseHook]' started.
+Test Case '-[PARAGON_MBTests.PopoverContentHostTests test07_releasedHostDoesNotCallCloseHook]' passed (0.000 seconds).
+Test Suite 'PopoverContentHostTests' failed at 2026-12-14 15:08:23.026.
+	 Executed 7 tests, with 3 failures (0 unexpected) in 0.038 (0.040) seconds
+Test Suite 'PARAGON-MBTests.xctest' failed at 2026-12-14 15:08:23.026.
+	 Executed 7 tests, with 3 failures (0 unexpected) in 0.038 (0.040) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 15:08:23.026.
+	 Executed 7 tests, with 3 failures (0 unexpected) in 0.038 (0.040) seconds
+2026-12-14 15:08:27.213 xcodebuild[45181:72314628] [MT] IDETestOperationsObserverDebug: 4.845 elapsed -- Testing started completed.
+2026-12-14 15:08:27.213 xcodebuild[45181:72314628] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 15:08:27.213 xcodebuild[45181:72314628] [MT] IDETestOperationsObserverDebug: 4.845 sec, +4.845 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/paragon-t07.Ve3o25ff/red-no-object/.build/xcdd/Logs/Test/Test-PARAGON-MB-2026.12.14_15-08-13-+0900.xcresult
+
+Failing tests:
+	PopoverContentHostTests.test04_ignoresAnotherPopoversDidClose()
+	PopoverContentHostTests.test04_ignoresAnotherPopoversDidClose()
+	PopoverContentHostTests.test04_ignoresAnotherPopoversDidClose()
+
+** TEST FAILED **
+
+Testing started

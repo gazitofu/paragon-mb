@@ -1,0 +1,2 @@
+2026-12-16 09:41:48.454 A  PARAGON-MB[57594:450803e] (AppKit) trackMouse send action on mouseUp
+2026-12-16 09:41:48.454 A  PARAGON-MB[57594:450803e] (AppKit) sendAction:

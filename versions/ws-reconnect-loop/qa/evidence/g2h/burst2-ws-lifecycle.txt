@@ -1,0 +1,14 @@
+# 2차 연타 + WS 수명 (unified log · pid 57594 · 메인 수집 2026-12-17 11:30)
+## :21000 연결 수명 (11:22:20 이후 · start_connect / cancelled)
+11:22:48.545 C122 cancelled
+11:22:49.156 C147 start_connect
+11:22:49.163 C147 start_connect
+11:22:49.180 C147 start_connect
+11:29:34.502 C147 cancelled
+11:29:35.689 C274 start_connect
+11:29:35.696 C274 start_connect
+11:29:35.710 C274 start_connect
+## 1차 연타 (11:22:28.5–11:22:42.5): sendAction 166 (클릭 1 포함) ≈ 새로고침 27회 · HTTP 200 254 · 500 17
+## 2차 연타 (11:28:52.5 클릭 · 새로고침 11:28:54.0–11:29:27.286): sendAction 514 (클릭 1 포함) ≈ 새로고침 85회 · HTTP    1 response_status=101  731 response_status=200  120 response_status=500 
+## 2차 연타 뒤 스냅숏 11:29:52: popover raw = layer=25 onscreen=false · :21000 Established 1 (60875) · 9443 FinWait2 1 · footprint 52 MB · CPU 2 s × 6 = 0.0 0.1 0.2 0.1 0.1 0.0
+## g2i sample.txt 는 2차 연타 중 (팝오버 열림 · pop_before=1 · pop_after=1) 에 찍힘 → 열림 양성 대조 (g2i/sample-hits.txt). g2i 닫힘 구간만 = 11:23:55–11:28:50 CPU avg 0.20 max 6.2 n=140 · 그 뒤 열림 11 표본 avg 13.85.

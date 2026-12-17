@@ -1,0 +1,6 @@
+session 2026-12-17 09:32:47 – 2026-12-17 09:33:17 sendAction=0 ws_ports_seen=1 max_est21000=1 pop_open_samples=0 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-093247
+session 2026-12-17 10:15:34 – 2026-12-17 10:16:34 sendAction=25 ws_ports_seen=2 max_est21000=1 pop_open_samples=47 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-101534
+session 2026-12-17 10:52:21 – 2026-12-17 10:53:01 sendAction=13 ws_ports_seen=2 max_est21000=1 pop_open_samples=16 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-105221
+session 2026-12-17 10:56:23 – 2026-12-17 10:57:02 sendAction=13 ws_ports_seen=2 max_est21000=1 pop_open_samples=10 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-105623
+session 2026-12-17 11:13:52 – 2026-12-17 11:14:30 sendAction=16 ws_ports_seen=2 max_est21000=1 pop_open_samples=14 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-111352
+session 2026-12-17 11:22:29 – 2026-12-17 11:23:19 sendAction=166 ws_ports_seen=2 max_est21000=1 pop_open_samples=25 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-112229

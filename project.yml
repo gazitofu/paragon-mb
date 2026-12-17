@@ -37,8 +37,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: kr.co.paragon.paragon-mb
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "0.1.1"
+        CURRENT_PROJECT_VERSION: "2"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_STYLE: Manual       # 안정적 Development 서명(B1) — DR 고정 → keychain "Always Allow" 영구 지속 (handoff §keychain/서명). ad-hoc("-")은 빌드마다 cdhash 변동으로 재프롬프트 유발했음.
         CODE_SIGN_IDENTITY: "Apple Development"
