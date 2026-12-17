@@ -2,9 +2,9 @@
 unit: ws-reconnect-loop
 branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
-status: building  # planning → ready-to-build → building → built → released
+status: built  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: 게이트 ② 5차 = 2026-12-17 장중 · Release 247dda1 (pid 57594) 그대로 · 계측 g2h 대기 (09:05부터 · A = 고친 감지기로 닫힘 60 s+ 확인 뒤 5분 CPU + sample · 사용자 조작 불필요 · B = 연타 세션 포착) · 10회 연타 조항은 사용자 판단 대기 (직접 수행 또는 실사용 증거로 갈음) · 그 뒤 GPT-6.2-sol 런타임 판정 → AC-14 · AC-15 체크 → built → /release (사용자 2026-12-07 조건부 GO · 원격 push 별도)
+resume: /release 진행 중 (2026-12-17 · 사용자 2026-12-07 조건부 GO · 원격 push · 로그인 항목 재등록은 별도 확인)
 ---
 
 ## 근거
@@ -74,8 +74,8 @@ resume: 게이트 ② 5차 = 2026-12-17 장중 · Release 247dda1 (pid 57594) �
 - [x] AC-12 ThrottleQueue: 취소된 Task 에서 (진입 전 취소 · 대기 중 취소 · sleep 정상 완료 뒤 복귀 전 취소 각각) `waitIfNeeded` 가 CancellationError · 다음 정상 호출이 대기 없이 통과 (lastCallAt 미갱신).
 - [x] AC-06d 교체 (`connect` · `disconnect`) 뒤에는 앞 연결의 구독 변경이 발급 · 송신 0 (변경 작업 진입 전 교체 · 발급 대기 중 교체 · 송신 사이 교체 각각).
 - [x] AC-13 회귀: PMCore 74 · AppTests 20 전부 통과 · Debug 빌드 성공.
-- [ ] AC-14 실기기 (게이트 ② · 장중 · 사용자): 앱 실행 → 시세 수신 · ESTABLISHED WS 소켓 (ops.koreainvestment.com:21000) ≤ 1 · 새로고침 10회 연타 뒤 소켓 ≤ 1 · 5분 관측 CPU 평균 < 5% (Release 빌드 · 팝오버 닫힘 상태 · 열림 상태는 참고치로 기록) · footprint 증가 추세 없음.
-- [ ] AC-15 팝오버 콘텐츠 수명 (T-07): 단위 = 처음 콘텐츠 없음 · 부착 시 팩토리 1회 · 크기 320×360 · 자기 팝오버 didClose → 콘텐츠 nil + 닫힘 훅 1회 · 다른 팝오버 알림 무시 · 재부착 = 새 인스턴스 · 닫힘 훅이 VM 되돌리기 토스트 해제 · didClose 시점에 보이면 (재열림) 콘텐츠 유지 + 훅 1회 · 그 뒤 보이지 않는 didClose 에서 분리. 실측 (게이트 ②) = 닫힌 상태 장중 10 s `sample` 에서 `WatchlistRowView.body` 0회.
+- [x] AC-14 실기기 (게이트 ② · 장중 · 사용자): 앱 실행 → 시세 수신 · ESTABLISHED WS 소켓 (ops.koreainvestment.com:21000) ≤ 1 · 새로고침 10회 연타 뒤 소켓 ≤ 1 · 5분 관측 CPU 평균 < 5% (Release 빌드 · 팝오버 닫힘 상태 · 열림 상태는 참고치로 기록) · footprint 증가 추세 없음.
+- [x] AC-15 팝오버 콘텐츠 수명 (T-07): 단위 = 처음 콘텐츠 없음 · 부착 시 팩토리 1회 · 크기 320×360 · 자기 팝오버 didClose → 콘텐츠 nil + 닫힘 훅 1회 · 다른 팝오버 알림 무시 · 재부착 = 새 인스턴스 · 닫힘 훅이 VM 되돌리기 토스트 해제 · didClose 시점에 보이면 (재열림) 콘텐츠 유지 + 훅 1회 · 그 뒤 보이지 않는 didClose 에서 분리. 실측 (게이트 ②) = 닫힌 상태 장중 10 s `sample` 에서 `WatchlistRowView.body` 0회.
 
 ## 작업 분해
 - T-01 KISWebSocketClient 재작성 (seam · 정책 · 단일 루프) · 메인 (동시성 판단 밀집 · 이 결함 부류 자체).
@@ -103,14 +103,16 @@ resume: 게이트 ② 5차 = 2026-12-17 장중 · Release 247dda1 (pid 57594) �
 - 게이트 ② 3차 (2026-12-15 · Release 247dda1 · pid 57594 · 증거 `qa/evidence/g2e/` · 수정 전 기준 `qa/evidence/g2c/`): 09:21:02 맥 깨어남 → 09:21:17 네트워크 복구 → 09:21:24 `:21000` 자동 재수립 (클릭 없음 · NWPath 복구 경로 실관측). 09:22:05 아이콘 클릭 · 09:22:08 새로고침 약 1회 (sendAction 9줄 · 12-14 보정 1회 ≈ 6줄) → WS 52358 → 52362 교체 · 팝오버는 09:22:14 전 닫힘. 닫힘 8.8분 (09:22:28–09:31:17) CPU 평균 **0.34%** (max 2.9% · n=241 · 수정 전 8.78%) · `:21000` Established 54/54 샘플 정확히 1 · footprint 42–43MB (09:22:24 순간 163MB 1회 · 10 s 뒤 47MB · 수정 전에도 같은 꼴 144MB). 열림 참고치 = 09:22:05–26 CPU 3.2–18.3% (열기 + 새로고침 REST). 닫힌 상태 10 s sample `WatchlistRowView.body` 0 · `NSHostingView.layout` 0 (수정 전 같은 검사 14 · 13 → 검출기 유효). 새로고침 10회 연타는 미수행 (약 1회) → AC-14 해당 항목만 미검증 · 보강 계측 g2f (새 WS 포트 등장 시 0.6 s 간격 nettop · sendAction ≥ 30 세션 뒤 닫힘 5분 · sample).
 - 게이트 ② 3차 보강 (2026-12-15 · `qa/evidence/g2f/`): 연타 세션 미포착 (15:30 종료). 09:51 세션 = 새로고침 약 2–3회 · WS 52362 → 52480 교체 · 동시 Established 최대 1 (48 샘플) · 13:53 세션 = 약 1회 · 최대 1 (50 샘플). **감지기 결함**: `winlist` 는 화면에 있는 창을 `onscreen=1` 로 찍는데 계측 스크립트는 `onscreen=true` 를 셌다 → g2c · g2e · g2f 의 `popover_open` · `pop` 계수는 항상 0 (무효). 원시 출력 `onscreen=false` 를 직접 본 수동 확인만 유효. g2e 닫힘 근거 재구성 = 09:22:05 이후 09:51:03 까지 상태 항목 클릭 0건 (로그 `trackMouse`) · 09:35 원시 출력 `layer=25 onscreen=false` (닫힘) · CPU 가 09:22:28 부터 유휴 (콘텐츠 부착 상태 비용 8.78% 와 대비). 닫힌 시각 직접 증거는 없음 → 4차에서 고친 감지기로 직접 확인. g2c 의 «닫힘» 도 같은 감지기 근거라 무효이나 수정 전 코드는 열림 · 닫힘과 무관하게 콘텐츠가 붙어 있어 8.78% = 부착 상태 비용으로는 유효.
 - 게이트 ② 4차 (2026-12-16 · `qa/evidence/g2g/` · 고친 감지기): 연타 세션 미포착 (15:30 종료). 실사용 세션 10개 (아이콘 클릭 9 · 새로고침 0–약 4회/세션 · 10:21 세션 sendAction 25 = 약 4회) 전부 `:21000` 동시 Established 최대 1. 감지기 유효 확인 = 클릭 있는 9 세션 모두 `pop=1` 표본 (열림 8–24 s) · 닫힌 뒤 `pop=0`. 닫힘 5분 CPU · sample 은 연타 세션 뒤에만 돌게 짜여 있어 미측정 → 5차 g2h 에서 사용자 조작 없이 측정.
+- 게이트 ② 5차 (2026-12-17 · `qa/evidence/g2h/` · `g2i/`): 닫힘 직접 증거 = 09:34–09:39 감지기 30/30 닫힘 · CPU 0.34% (max 3.6%) · `:21000` 1 · footprint 46–48MB · sample 전후 닫힘 · `WatchlistRowView.body` 0. 연타 = 1차 11:22:29–42 약 27회 · 2차 11:28:54–11:29:27 약 85회 · 두 번 모두 옛 WS cancel → 0.6 · 1.2 s 뒤 새 WS start (unified log 연속 · 겹침 0) · 표본 최대 1. 1차 뒤 닫힘 5분 CPU 0.20%. 2차 중 열림 sample = `WatchlistRowView.body` 27 (열림 양성 대조). 연타 중 HTTP 500 = 1차 17/272 · 2차 120/852 (실사용 ≤ 약 4회 세션에서는 0) → Follow-up.
+- Q-1 r7 (2026-12-17 · `qa/q1-r7-verdict.md` · 발주 `orders/Q-1-r7-runtime.md`): **PASS** · AC-14 (정상 소켓 · 연타 · 닫힘 CPU · footprint) · AC-15 실측 · 측정 타당성 (장중 · 시세 흐름 · pid · 바이너리 UUID). HTTP 500 = 기존 Follow-up 분류. 미검증 = 500 응답 본문 (EGW00201 여부) · 배너 실제 노출 시간 · 관측창 밖 장시간 footprint.
 
-## /ship (GO 별도)
+## /release (GO 별도 · 옛 이름 /ship)
 - main 머지 · CHANGELOG `[0.1.1]` · 태그 `v0.1.1` · `tools/make-dmg.sh` · /Applications 교체 설치 · 로그인 항목 유지 여부 확인. GO = 사용자 2026-12-07 «2번 (게이트 ②) 통과 뒤 진행» (원격 push 는 이 GO 범위 밖 · 별도 확인).
 
 ## Follow-ups
 - Q-1 r2: REST 대기 중이던 옛 `start()` 의 초기 시세 · 오류 방출은 epoch 검사보다 앞섬 (WS 열기 · 닫기와 무관 · 옛 `.authFailed` 1회가 새 화면에 닿을 수 있음).
 - Q-1 F-01: 취소에 응답하지 않는 approval 발급기 (현행 URLSession 은 응답함) 가 끼면 옛 루프 Task 가 그 I/O 시간만큼 남음 · 재시도 · 연결은 만들지 않음. 필요 시 `connect()` 가 옛 루프 종료를 기다리는 방식 검토.
-- ThrottleQueue 재진입: 대기 중 다른 호출이 같은 lastCallAt 을 보고 함께 통과할 수 있음 (현행 · 범위 밖 · EGW00201 관측 시 직렬화). 2026-12-14 실관측: 새로고침 연타 시 `start()` 3개가 겹쳐 0.6 s 마다 3건 동시 발사 (초당 5건 · KIS 실전 한도 아래).
+- ThrottleQueue 재진입: 대기 중 다른 호출이 같은 lastCallAt 을 보고 함께 통과할 수 있음 (현행 · 범위 밖 · EGW00201 관측 시 직렬화). 2026-12-14 실관측: 새로고침 연타 시 `start()` 3개가 겹쳐 0.6 s 마다 3건 동시 발사 (초당 5건 · KIS 실전 한도 아래). 2026-12-17 실관측: 연타 약 27회 → HTTP 500 17/272 · 약 85회 → 120/852 (REST 동시 최대 6) · 본문 미확인 (EGW00201 추정) · 화면 영향 = 실패마다 네트워크 배너가 켜지고 다음 시세 (장중 WS 틱 포함) 에 꺼짐 · 장 외 연타는 마지막 이벤트가 실패면 배너가 남을 수 있음. 다음 유닛 후보 = REST 직렬화 (진행 중 `start()` 의 REST 취소 또는 큐 단일 소비자).
 - KIS 앱키 상태 확인 (루프가 approval 발급 요청을 실제로 얼마나 보냈는지 불명).
 - 로그인 항목: 2026-12-07 사용자 지시로 제거 (옛 v0.1.0 재기동 방지). 앱은 메뉴 토글 때만 SMAppService 등록 (자동 재등록 없음) · /ship 설치 뒤 재등록은 사용자 판단.
 - 장 마감 시 wsDisconnected 배너가 다음 날까지 남는 현행 동작 (범위 밖).
