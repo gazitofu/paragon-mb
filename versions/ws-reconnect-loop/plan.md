@@ -2,9 +2,9 @@
 unit: ws-reconnect-loop
 branch: fix/ws-reconnect-loop
 base: main d9bb407 (v0.1.0 + 앱 아이콘)
-status: built  # planning → ready-to-build → building → built → released
+status: released  # planning → ready-to-build → building → built → released
 decisions_resolved: true  # D-NN 0 (사용자 2026-12-07 «수정 진행 (A)» = 진단 보고의 수정안 승인)
-resume: /release 진행 중 (2026-12-17 · 사용자 2026-12-07 조건부 GO · 원격 push · 로그인 항목 재등록은 별도 확인)
+released_at: 2026-12-17 (main c13c010 · 태그 v0.1.1 · dist/PARAGON-v0.1.1.dmg · /Applications 교체 설치 · 원격 push 미실행 · 로그인 항목 재등록 = 사용자 판단)
 ---
 
 ## 근거
