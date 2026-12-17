@@ -1,0 +1,8 @@
+A closed_window 09:34:18 – 09:39:17 attempt=1
+A cpu_closed_5m avg=0.33 max=3.6 n=151
+A popover_open_samples 0/30
+A max_est21000_per_sample 1
+A footprint_minmax 46 48 
+A sample pop_before=0 pop_after=0 rowbody=0 hostlayout=0 header=0
+B burst_session 2026-12-17 11:22:29 – 2026-12-17 11:23:19 sendAction=166 ws_ports_seen=2 max_est21000_during=1 pop_open_samples=25 dir=/private/tmp/claude-501/s/811489037231/scratchpad/g2h/s-112229
+end 11:23:21 A=done B=done
